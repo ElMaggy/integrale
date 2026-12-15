@@ -687,6 +687,11 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
 .roulette-steuerung { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
 .aktionen { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 .aktionen .btn.klein { background: #00000055; border-color: var(--gold-dunkel); }
+.aktionen .btn.radierer.aktiv { background: var(--danger); border-color: #fff; color: #fff; }
+.tisch.radieren .feld, .tisch.radieren .hotspot { cursor: not-allowed; }
+.tisch.radieren .chip.gesetzt { animation: wackeln 0.35s ease-in-out infinite alternate; box-shadow: 0 0 0 2px var(--danger), 0 0 10px var(--danger); }
+.tisch.radieren .feld:has(.chip), .tisch.radieren .hotspot:has(.chip) { cursor: pointer; }
+@keyframes wackeln { from { transform: translate(-50%, -50%) rotate(-8deg); } to { transform: translate(-50%, -50%) rotate(8deg); } }
 .roulette-regeln { margin-top: 0.5rem; }
 .roulette-regeln .klein-text { margin: 0; }
 

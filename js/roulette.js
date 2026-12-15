@@ -16,6 +16,7 @@ const el = {
   drehen: $('drehen'),
   rueck: $('rueckgaengig'),
   loeschen: $('loeschen'),
+  radierer: $('radierer'),
   doppelt: $('verdoppeln'),
   wieder: $('wiederholen'),
 };
@@ -30,7 +31,8 @@ let bets = {};          // betId -> Betrag
 let history = [];       // Liste von [betId, betrag] zum Rückgängigmachen
 let lastBets = null;    // Einsätze der letzten Runde
 let spinning = false;
-let settled = false;    // Ergebnis der letzten Runde wird noch angezeigt
+let settled = false;
+let radieren = false;   // Einzeln-löschen-Modus    // Ergebnis der letzten Runde wird noch angezeigt
 let verlauf = JSON.parse(localStorage.getItem(HIST_KEY) || '[]').filter((n) => Number.isInteger(n) && n >= 0 && n <= 36);
 
 const totalBets = (b = bets) => Object.values(b).reduce((s, v) => s + v, 0);
@@ -267,6 +269,7 @@ el.chips.addEventListener('click', (e) => {
   const v = Number(e.target.closest('[data-wert]')?.dataset.wert);
   if (!v) return;
   chipValue = v;
+  setRadieren(false);
   localStorage.setItem(CHIP_KEY, String(v));
   renderChipSelector();
 });
@@ -318,9 +321,27 @@ function removeBet(id) {
   renderBets();
 }
 
+function setRadieren(on) {
+  radieren = on;
+  el.radierer.classList.toggle('aktiv', on);
+  el.radierer.setAttribute('aria-pressed', String(on));
+  el.tisch.classList.toggle('radieren', on);
+  if (on) {
+    el.text.textContent = 'Tippe auf einen Chip, um ihn zu entfernen.';
+    el.text.className = 'ergebnis-text';
+  }
+}
+el.radierer.addEventListener('click', () => setRadieren(!radieren));
+
 el.tisch.addEventListener('click', (e) => {
   const t = e.target.closest('[data-bet]');
-  if (t) placeBet(t.dataset.bet, chipValue);
+  if (!t) return;
+  if (radieren) {
+    removeBet(t.dataset.bet);
+    if (!totalBets()) setRadieren(false);
+  } else {
+    placeBet(t.dataset.bet, chipValue);
+  }
 });
 el.tisch.addEventListener('contextmenu', (e) => {
   const t = e.target.closest('[data-bet]');
@@ -374,6 +395,8 @@ function updateButtons() {
   el.drehen.disabled = spinning || sum <= 0 || sum > wallet.get();
   el.rueck.disabled = spinning || !history.length;
   el.loeschen.disabled = spinning || !sum;
+  el.radierer.disabled = spinning || !sum;
+  if (el.radierer.disabled && radieren) setRadieren(false);
   el.doppelt.disabled = spinning || !sum;
   el.wieder.disabled = spinning || !lastBets || sum > 0;
   el.tisch.classList.toggle('gesperrt', spinning);
