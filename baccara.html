@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baccara · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/style.css?v=mxol5911">
+  <script type="module" src="js/header.js?v=mxol5911"></script>
+  <script type="module" src="js/baccara.js?v=mxol5911"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="bj-main">
+    <section class="bac-tisch" id="bac-tisch">
+      <div class="bj-schlitten" id="schlitten" aria-hidden="true"><div class="karte-ruecken"></div><div class="karte-ruecken"></div><div class="karte-ruecken"></div></div>
+
+      <div class="bac-seiten">
+        <div class="bac-seite spieler" id="seite-spieler">
+          <div class="bac-titel">SPIELER <span class="bj-wert" id="wert-spieler"></span></div>
+          <div class="bac-hand" id="hand-spieler"></div>
+        </div>
+        <div class="bac-seite bank" id="seite-bank">
+          <div class="bac-titel">BANK <span class="bj-wert" id="wert-bank"></span></div>
+          <div class="bac-hand" id="hand-bank"></div>
+        </div>
+      </div>
+
+      <div class="bj-meldung" id="bac-meldung" aria-live="polite">Setz auf Spieler, Bank oder Unentschieden.</div>
+
+      <div class="bac-felder" id="bac-felder">
+        <button type="button" class="bac-feld paar" data-bet="spielerPaar"><span class="name">Spieler-Paar</span><span class="quote">11:1</span></button>
+        <button type="button" class="bac-feld spieler" data-bet="spieler"><span class="name">Spieler</span><span class="quote">1:1</span></button>
+        <button type="button" class="bac-feld tie" data-bet="unentschieden"><span class="name">Unentschieden</span><span class="quote">8:1</span></button>
+        <button type="button" class="bac-feld bank" data-bet="bank"><span class="name">Bank</span><span class="quote">0,95:1</span></button>
+        <button type="button" class="bac-feld paar" data-bet="bankPaar"><span class="name">Bank-Paar</span><span class="quote">11:1</span></button>
+      </div>
+    </section>
+
+    <section class="roulette-steuerung">
+      <div class="chips-wahl" id="bac-chips"></div>
+      <div class="aktionen">
+        <span class="bac-summe">Einsatz <span class="coin"></span> <strong id="bac-summe">0</strong></span>
+        <button type="button" class="btn klein" id="bac-rueck">Rückgängig</button>
+        <button type="button" class="btn klein" id="bac-loeschen">Löschen</button>
+        <button type="button" class="btn klein" id="bac-wieder">Wiederholen</button>
+        <button type="button" class="btn dreh-knopf" id="bac-austeilen">AUSTEILEN</button>
+      </div>
+    </section>
+
+    <section class="bac-unten">
+      <div class="panel">
+        <h2>Ergebnistafel</h2>
+        <div class="bac-tafel" id="bac-tafel"></div>
+        <div class="bac-zaehler" id="bac-zaehler"></div>
+      </div>
+      <div class="panel">
+        <h2>Regeln</h2>
+        <p class="klein-text">
+          Gespielt wird mit 8 Decks. Spieler und Bank bekommen je zwei Karten, es zählt nur die letzte Ziffer der Summe (Bildkarten und Zehnen zählen 0, Asse 1).
+          Hat eine Seite 8 oder 9 („Natural“), ist die Runde vorbei. Sonst zieht der Spieler bei 0–5 eine dritte Karte. Die Bank zieht danach nach festen Regeln,
+          abhängig von ihrer Summe und der dritten Spielerkarte. Du entscheidest nur, worauf du setzt.
+          Spieler zahlt 1:1, Bank 1:1 abzüglich 5 % Kommission, Unentschieden 8:1. Bei Unentschieden bekommst du Einsätze auf Spieler und Bank zurück.
+          Paar-Wetten gewinnen 11:1, wenn die ersten zwei Karten der Seite den gleichen Rang haben.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>

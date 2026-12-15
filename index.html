@@ -10,10 +10,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/style.css?v=mxokzwqe">
-  <script type="module" src="js/header.js?v=mxokzwqe"></script>
+  <link rel="stylesheet" href="css/style.css?v=mxol5911">
+  <script type="module" src="js/header.js?v=mxol5911"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxokzwqe';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxol5911';
     installSymbolDefs();
     document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
   </script>
@@ -24,7 +24,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack und Roulette. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette und Baccara. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -52,6 +52,17 @@
         <div class="text">
           <h2>Roulette</h2>
           <p>Europäisches Roulette mit einer Null.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="baccara.html">
+        <div class="bild">
+          <div class="spielkarte rot"><span>9</span><span class="mitte">♦</span><span class="unten">9</span></div>
+          <div class="spielkarte"><span>K</span><span class="mitte">♣</span><span class="unten">K</span></div>
+        </div>
+        <div class="text">
+          <h2>Baccara</h2>
+          <p>Spieler oder Bank? Wer näher an der 9 ist, gewinnt.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

@@ -1,11 +1,12 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxokzwqe';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxol5911';
 
 const LINKS = [
   { href: 'index.html', label: 'Start' },
   { href: 'slots.html', label: 'Slots' },
   { href: 'blackjack.html', label: 'Blackjack' },
   { href: 'roulette.html', label: 'Roulette' },
+  { href: 'baccara.html', label: 'Baccara' },
 ];
 
 export function renderHeader() {

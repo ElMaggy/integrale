@@ -1,6 +1,7 @@
 // Oberfläche und Animation für Blackjack.
-import { wallet, formatMuenzen } from './wallet.js?v=mxokzwqe';
-import { Blackjack, handValue } from './blackjack-logic.js?v=mxokzwqe';
+import { wallet, formatMuenzen } from './wallet.js?v=mxol5911';
+import { cardEl, dealCard } from './cards.js?v=mxol5911';
+import { Blackjack, handValue } from './blackjack-logic.js?v=mxol5911';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -43,49 +44,9 @@ let holeRevealed = false;
 let handEls = [];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
-const RED_SUITS = new Set(['♥', '♦']);
-
-// ---------- Karten ----------
-
-function cardFace(card) {
-  const red = RED_SUITS.has(card.suit) ? ' rot' : '';
-  const face = ['J', 'Q', 'K'].includes(card.rank);
-  const label = { J: 'B', Q: 'D', K: 'K', A: 'A' }[card.rank] || card.rank; // Bube, Dame, König
-  const center = face
-    ? `<div class="bild-karte"><span class="bild-buchstabe">${label}</span><span class="bild-farbe">${card.suit}</span></div>`
-    : card.rank === 'A'
-      ? `<span class="mitte gross">${card.suit}</span>`
-      : `<span class="mitte">${card.suit}</span>`;
-  return `<div class="spielkarte-bj vorne${red}">
-      <span class="ecke oben"><b>${label}</b>${card.suit}</span>
-      ${center}
-      <span class="ecke unten"><b>${label}</b>${card.suit}</span>
-    </div>`;
-}
-
-function cardEl(card, hidden = false) {
-  const wrap = document.createElement('div');
-  wrap.className = 'karte-bj' + (hidden ? ' verdeckt' : '');
-  wrap.innerHTML = `<div class="karte-innen">${cardFace(card)}<div class="karte-ruecken hinten"></div></div>`;
-  return wrap;
-}
-
-async function dealCardTo(container, card, { hidden = false, animate = true } = {}) {
-  const node = cardEl(card, hidden);
-  container.appendChild(node);
+async function dealCardTo(container, card, opts = {}) {
   shown.add(card);
-  if (!animate || reduceMotion) return;
-  const from = el.schlitten.getBoundingClientRect();
-  const to = node.getBoundingClientRect();
-  const dx = from.left + from.width / 2 - (to.left + to.width / 2);
-  const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-  await node.animate(
-    [
-      { transform: `translate(${dx}px, ${dy}px) rotate(-25deg) scale(.8)`, opacity: 0.6 },
-      { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
-    ],
-    { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' }
-  ).finished;
+  await dealCard(container, card, el.schlitten, opts);
 }
 
 function valueText(cards, isDealerHidden = false, split = false) {

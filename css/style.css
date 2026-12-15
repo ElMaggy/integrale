@@ -861,3 +861,73 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
   header.site .guthaben { margin-left: auto; }
   .guthaben .label { display: none; }
 }
+
+/* =================== Baccara =================== */
+.bac-tisch {
+  --kw: clamp(54px, 8vw, 86px); --kh: calc(var(--kw) * 1.42);
+  position: relative;
+  border-radius: 40px;
+  background: radial-gradient(ellipse at 50% 0%, #1a8a4c, #0b5a2e 55%, #063d1f);
+  box-shadow: 0 0 0 3px var(--gold-dunkel), 0 0 0 10px #3a1806, 0 0 0 12px var(--gold), 0 25px 60px #000c, inset 0 0 80px #0007;
+  padding: 28px 20px 26px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.bac-seiten { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 760px; margin-top: 10px; }
+.bac-seite {
+  border: 2px solid #f3e7c855; border-radius: 18px; padding: 12px 10px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: calc(var(--kh) + 70px);
+  transition: box-shadow 0.3s, border-color 0.3s, background 0.3s;
+}
+.bac-seite.spieler { background: #1f5fd11a; }
+.bac-seite.bank { background: #c8102e1a; }
+.bac-seite.sieger { border-color: var(--gold); background: #f5c54226; box-shadow: 0 0 24px #f5c54266; }
+.bac-titel { font-family: var(--display); font-size: clamp(1rem, 2.4vw, 1.35rem); letter-spacing: 0.15em; color: var(--gold); display: flex; align-items: center; gap: 0.6rem; }
+.bac-seite.spieler .bac-titel { color: #8fb6ff; }
+.bac-seite.bank .bac-titel { color: #ff8f9f; }
+.bac-hand { display: flex; gap: 6px; align-items: center; min-height: var(--kh); }
+.bac-hand .karte-bj.dritte { transform: rotate(90deg); margin: 0 calc(var(--kw) * 0.2); transition: transform 0.3s; }
+
+.bac-felder { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr 1.2fr 0.8fr; gap: 8px; width: 100%; max-width: 860px; }
+.bac-felder.gesperrt .bac-feld { pointer-events: none; }
+.bac-feld {
+  font: inherit; color: #fff; cursor: pointer;
+  border: 2px solid #f3e7c8aa; border-radius: 14px; background: #00000022;
+  min-height: 92px; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding: 10px 4px 0;
+  transition: background 0.15s, box-shadow 0.2s;
+}
+.bac-feld:hover { background: #ffffff1a; }
+.bac-feld .name { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: clamp(0.62rem, 1.5vw, 0.95rem); text-align: center; }
+.bac-feld .quote { font-size: 0.75rem; color: var(--gold-hell); }
+.bac-feld.spieler { border-color: #6f9dff; }
+.bac-feld.bank { border-color: #ff6b7d; }
+.bac-feld.tie { border-color: #4dff88; }
+.bac-feld .chip.gesetzt { top: 64%; }
+.bac-feld.treffer { box-shadow: inset 0 0 0 3px var(--gold), 0 0 22px var(--gold); background: #f5c54233; }
+.bac-summe { color: var(--gold-hell); font-weight: 700; margin-right: 0.4rem; }
+
+.bac-unten { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.bac-tafel { display: grid; grid-template-rows: repeat(6, 26px); grid-auto-flow: column; grid-auto-columns: 26px; gap: 3px; overflow-x: auto; background: #fbf7ee; padding: 6px; border-radius: 10px; min-height: 186px; }
+.perle { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: #fff; }
+.perle.S { background: #1f5fd1; }
+.perle.B { background: #c8102e; }
+.perle.U { background: #13883f; }
+.perle.neu { box-shadow: 0 0 0 2px var(--gold), 0 0 8px var(--gold); }
+.bac-zaehler { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.8rem; color: var(--muted); font-size: 0.85rem; }
+.bac-zaehler > span { display: flex; align-items: center; gap: 0.35rem; }
+
+@media (max-width: 760px) {
+  .bac-unten { grid-template-columns: 1fr; }
+  .bac-seiten { gap: 8px; }
+  .bac-tisch { padding: 20px 8px; border-radius: 24px; --kw: clamp(34px, 9.5vw, 60px); }
+  .bac-tisch .bj-schlitten { transform: scale(0.5); transform-origin: top right; top: 8px; right: 12px; }
+  .bac-seiten { margin-top: 40px; }
+  .bac-seite { padding: 10px 4px 12px; min-height: calc(var(--kh) + 60px); }
+  .bac-hand { gap: 3px; }
+  .bac-hand .karte-bj.dritte { margin: 0 calc(var(--kw) * 0.18); }
+  .bac-felder { grid-template-columns: 1fr 1fr; }
+  .bac-feld.tie { grid-column: 1 / -1; order: -1; min-height: 70px; }
+  .bac-feld.spieler { order: 0; }
+  .bac-feld.bank { order: 1; }
+  .bac-feld.paar { order: 2; min-height: 76px; }
+}
