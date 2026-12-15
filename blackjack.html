@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/header.js"></script>
+  <script type="module" src="js/blackjack.js"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="bj-main">
+    <section class="bj-tisch" id="bj-tisch">
+      <div class="bj-schlitten" id="schlitten" aria-hidden="true"><div class="karte-ruecken"></div><div class="karte-ruecken"></div><div class="karte-ruecken"></div></div>
+
+      <div class="bj-bereich dealer">
+        <div class="bj-hand" id="dealer-hand"></div>
+        <div class="bj-wert" id="dealer-wert" hidden></div>
+      </div>
+
+      <div class="bj-regeln-bogen">
+        <span class="gross">BLACKJACK ZAHLT 3 ZU 2</span>
+        <span>Dealer steht auf 17 · Versicherung zahlt 2 zu 1</span>
+      </div>
+
+      <div class="bj-meldung" id="bj-meldung" aria-live="polite">Setz deinen Einsatz und teil aus.</div>
+
+      <div class="bj-bereich spieler" id="spieler-haende"></div>
+
+      <div class="bj-einsatzfeld" id="einsatzfeld">
+        <div class="bj-kreis" id="einsatz-kreis"><span class="bj-kreis-label">Einsatz</span></div>
+      </div>
+    </section>
+
+    <section class="bj-steuerung">
+      <div class="bj-gruppe" id="gruppe-setzen">
+        <div class="chips-wahl" id="bj-chips"></div>
+        <div class="aktionen">
+          <button type="button" class="btn klein" id="bj-loeschen">Löschen</button>
+          <button type="button" class="btn klein" id="bj-verdoppeln-einsatz">×2</button>
+          <button type="button" class="btn dreh-knopf" id="austeilen">AUSTEILEN</button>
+        </div>
+      </div>
+
+      <div class="bj-gruppe" id="gruppe-spielen" hidden>
+        <div class="aktionen bj-aktionen">
+          <button type="button" class="btn bj-aktion" id="ziehen">Karte<small>Ziehen</small></button>
+          <button type="button" class="btn bj-aktion" id="halten">Halten<small>Stehen</small></button>
+          <button type="button" class="btn bj-aktion" id="verdoppeln">Verdoppeln<small>1 Karte, doppelter Einsatz</small></button>
+          <button type="button" class="btn bj-aktion" id="teilen">Teilen<small>Paar aufteilen</small></button>
+        </div>
+      </div>
+
+      <div class="bj-gruppe" id="gruppe-versicherung" hidden>
+        <div class="bj-frage">Der Dealer zeigt ein Ass. Versicherung für <strong id="vers-betrag">0</strong> abschließen?</div>
+        <div class="aktionen">
+          <button type="button" class="btn bj-aktion" id="vers-ja">Ja</button>
+          <button type="button" class="btn bj-aktion" id="vers-nein">Nein</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel roulette-regeln">
+      <h2>Regeln</h2>
+      <p class="klein-text">
+        Ziel ist, näher an 21 zu kommen als der Dealer, ohne 21 zu überschreiten. Bildkarten zählen 10, Asse 1 oder 11.
+        Ein Blackjack (Ass + Zehnerkarte als erste zwei Karten) zahlt 3:2, ein normaler Gewinn 1:1, bei Gleichstand bekommst du deinen Einsatz zurück.
+        Gespielt wird mit 6 Decks. Der Dealer zieht bis mindestens 17 und steht auf jeder 17.
+        Verdoppeln geht auf zwei beliebigen Karten, auch nach dem Teilen. Paare können bis zu drei Mal geteilt werden, geteilte Asse bekommen nur je eine Karte.
+        Zeigt der Dealer ein Ass, kannst du dich für den halben Einsatz gegen einen Dealer-Blackjack versichern (zahlt 2:1).
+        Tastatur: Leertaste teilt aus, Z zieht, H hält, V verdoppelt, T teilt.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>

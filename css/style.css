@@ -714,3 +714,150 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
   .aktionen { width: 100%; }
   .aktionen .dreh-knopf { flex: 1 1 100%; }
 }
+
+/* =================== Blackjack =================== */
+.bj-main { max-width: 1100px; }
+.bj-tisch {
+  position: relative;
+  min-height: 560px;
+  border-radius: 0 0 50% 50% / 0 0 30% 30%;
+  background: radial-gradient(ellipse at 50% 0%, #1a8a4c, #0b5a2e 55%, #063d1f);
+  box-shadow: 0 0 0 3px var(--gold-dunkel), 0 0 0 10px #3a1806, 0 0 0 12px var(--gold), 0 25px 60px #000c, inset 0 0 80px #0007;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.bj-tisch.feiern { animation: feiern 0.3s ease-in-out 5 alternate; }
+@keyframes feiern { to { box-shadow: 0 0 0 3px var(--gold), 0 0 0 10px #3a1806, 0 0 0 12px var(--gold-hell), 0 0 80px #ffcf3f, inset 0 0 80px #0007; } }
+
+.bj-schlitten { position: absolute; top: 18px; right: 22px; width: 64px; height: 88px; }
+.bj-schlitten .karte-ruecken { position: absolute; inset: 0; border-radius: 7px; }
+.bj-schlitten .karte-ruecken:nth-child(2) { transform: translate(-3px, 3px); }
+.bj-schlitten .karte-ruecken:nth-child(3) { transform: translate(-6px, 6px); }
+
+.bj-bereich { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: calc(var(--kh) + 30px); }
+.bj-bereich.spieler { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.bj-hand { display: flex; min-height: var(--kh); padding-right: calc(var(--kw) * 0.55); }
+.bj-hand .karte-bj + .karte-bj { margin-left: calc(var(--kw) * -0.55); }
+.bj-tisch { --kw: clamp(58px, 9vw, 92px); --kh: calc(var(--kw) * 1.42); }
+
+.bj-wert {
+  display: inline-block;
+  min-width: 2.4em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 99px;
+  background: #000000aa;
+  border: 1px solid var(--gold-dunkel);
+  color: var(--gold-hell);
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bj-wert:empty { visibility: hidden; }
+.bj-wert.bust { color: var(--danger); border-color: var(--danger); }
+
+.bj-regeln-bogen { text-align: center; color: #f3e7c8cc; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; display: flex; flex-direction: column; gap: 2px; margin: 4px 0; }
+.bj-regeln-bogen .gross { font-family: var(--display); font-size: clamp(1rem, 2.4vw, 1.4rem); letter-spacing: 0.12em; color: var(--gold); text-shadow: 0 2px 0 #0006; }
+
+.bj-meldung { min-height: 1.6em; font-weight: 700; color: #fff; text-align: center; background: #00000055; padding: 0.35rem 1rem; border-radius: 99px; }
+.bj-meldung.gewinn { color: var(--win); }
+.bj-meldung.verlust { color: #ffb3b3; }
+.bj-meldung.fehler { color: var(--danger); }
+
+.bj-spielerhand { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 14px; border: 2px solid transparent; transition: border-color 0.2s, background 0.2s; }
+.bj-spielerhand.aktiv { border-color: var(--gold); background: #f5c5421a; box-shadow: 0 0 20px #f5c54244; }
+.bj-hand-info { display: flex; gap: 8px; align-items: center; }
+.bj-handeinsatz { font-size: 0.85rem; color: var(--gold-hell); font-weight: 700; }
+.bj-ergebnis { font-weight: 800; padding: 0.2rem 0.8rem; border-radius: 99px; font-size: 0.9rem; animation: aufploppen 0.4s cubic-bezier(.3,1.6,.5,1); }
+.bj-ergebnis.gewinn { background: #0a3d1c; color: var(--win); border: 1px solid var(--win); }
+.bj-ergebnis.push { background: #00000088; color: var(--gold-hell); border: 1px solid var(--gold-dunkel); }
+.bj-ergebnis.verlust { background: #3d0a0a; color: #ffb3b3; border: 1px solid #ff6b6b88; }
+
+.bj-einsatzfeld { margin-top: auto; }
+.bj-kreis {
+  width: 108px; height: 108px; border-radius: 50%;
+  border: 3px solid #f3e7c8bb;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+  box-shadow: inset 0 0 20px #0005;
+}
+.bj-einsatzfeld.klickbar .bj-kreis { cursor: pointer; }
+.bj-einsatzfeld.klickbar .bj-kreis:hover { background: #ffffff14; }
+.bj-kreis-label { color: #f3e7c8bb; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.bj-kreis-betrag { position: absolute; bottom: -1.6rem; font-weight: 800; color: var(--gold-hell); background: #000000aa; border-radius: 99px; padding: 0.05rem 0.6rem; font-size: 0.9rem; }
+.stapel { position: relative; width: 46px; height: 46px; margin-top: 12px; }
+.chip.gesetzt-bj { position: absolute; left: 0; top: calc(var(--i) * -4px); width: 46px; height: 46px; cursor: default; pointer-events: none; }
+
+/* Karten */
+.karte-bj { width: var(--kw); height: var(--kh); perspective: 800px; flex: none; }
+.karte-innen { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.45s ease; }
+.karte-bj.verdeckt .karte-innen { transform: rotateY(180deg); }
+.spielkarte-bj, .karte-innen .karte-ruecken { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(var(--kw) * 0.09); }
+.karte-innen .karte-ruecken { transform: rotateY(180deg); }
+.spielkarte-bj {
+  background: linear-gradient(160deg, #ffffff, #f1ece0);
+  color: #111;
+  box-shadow: 0 4px 10px #0008, inset 0 0 0 1px #0002;
+  font-family: var(--display);
+}
+.spielkarte-bj.rot { color: #c8102e; }
+.spielkarte-bj .ecke { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1; font-size: calc(var(--kw) * 0.2); }
+.spielkarte-bj .ecke b { font-size: calc(var(--kw) * 0.24); font-family: var(--font); font-weight: 800; }
+.spielkarte-bj .ecke.oben { top: 5%; left: 7%; }
+.spielkarte-bj .ecke.unten { bottom: 5%; right: 7%; transform: rotate(180deg); }
+.spielkarte-bj .mitte { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--kw) * 0.52); }
+.spielkarte-bj .mitte.gross { font-size: calc(var(--kw) * 0.75); }
+.bild-karte {
+  position: absolute; inset: 20% 18%;
+  border: 2px solid currentColor; border-radius: 4px;
+  background: repeating-linear-gradient(45deg, #f5c54233 0 4px, transparent 4px 8px), #fff8e6;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.bild-buchstabe { font-size: calc(var(--kw) * 0.42); font-weight: 700; line-height: 1; }
+.bild-farbe { font-size: calc(var(--kw) * 0.28); line-height: 1; }
+.karte-ruecken {
+  background:
+    repeating-linear-gradient(45deg, #ffffff22 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, #ffffff22 0 2px, transparent 2px 7px),
+    linear-gradient(135deg, #b0102a, #6e0618);
+  border: 4px solid #fff;
+  box-shadow: 0 4px 10px #0008, inset 0 0 0 2px var(--gold);
+}
+
+/* Steuerung */
+.bj-steuerung { margin: 1.6rem 0; min-height: 70px; }
+.bj-gruppe { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.bj-gruppe[hidden] { display: none; }
+#gruppe-spielen, #gruppe-versicherung { justify-content: center; }
+.bj-aktionen { justify-content: center; }
+.bj-aktion {
+  min-width: 130px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #3a0f1d, #1a060d);
+  border: 2px solid var(--gold-dunkel);
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.bj-aktion small { font-size: 0.68rem; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.bj-aktion:not(:disabled):hover { border-color: var(--gold); }
+#ziehen { border-color: #2fd06b; }
+#halten { border-color: #ff6b6b; }
+.bj-frage { color: var(--gold-hell); font-weight: 600; width: 100%; text-align: center; }
+
+@media (max-width: 640px) {
+  .bj-tisch { min-height: 520px; padding: 18px 8px 36px; border-radius: 0 0 40% 40% / 0 0 18% 18%; }
+  .bj-schlitten { transform: scale(0.7); transform-origin: top right; right: 10px; top: 10px; }
+  .bj-aktion { min-width: 0; flex: 1 1 40%; }
+  .bj-regeln-bogen span:not(.gross) { display: none; }
+}
+
+@media (max-width: 640px) {
+  header.site nav { order: 3; width: 100%; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
+  header.site nav a { padding: 0.35rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.05em; white-space: nowrap; }
+  header.site .guthaben { margin-left: auto; }
+  .guthaben .label { display: none; }
+}
