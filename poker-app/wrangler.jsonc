@@ -1,0 +1,28 @@
+// Einstellungen für Cloudflare (Worker mit Seitendateien und einem Durable Object).
+// Veröffentlichen: cloudflare-veroeffentlichen.bat oder "npm run cf:deploy".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Name des Workers: daraus wird die Adresse potenzen.<konto>.workers.dev
+  "name": "potenzen",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // node:crypto für das Namensverzeichnis
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Nur diese Pfade laufen durch den Worker, alles andere wird direkt als Datei ausgeliefert.
+    "run_worker_first": ["/ws", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "PokerHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerHub"] }],
+  "vars": {
+    // "server" = der Server berechnet die Bots (Karten der Bots bleiben geheim).
+    // "geraet" = der Browser eines Mitspielers berechnet die Bots (spart Rechenzeit bei Cloudflare).
+    "BOT_RECHNEN": "server"
+  },
+  "observability": { "enabled": true }
+}

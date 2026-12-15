@@ -1,5 +1,5 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxol5911';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxoldk32';
 
 const LINKS = [
   { href: 'index.html', label: 'Start' },
@@ -7,24 +7,30 @@ const LINKS = [
   { href: 'blackjack.html', label: 'Blackjack' },
   { href: 'roulette.html', label: 'Roulette' },
   { href: 'baccara.html', label: 'Baccara' },
+  { href: 'poker/', label: 'Poker' },
 ];
+
+// Links relativ zum Wurzelordner der Seite, damit die Kopfzeile auch unter /poker/ stimmt.
+const ROOT = new URL('../', import.meta.url);
+const norm = (path) => path.replace(/index\.html$/, '');
 
 export function renderHeader() {
   const header = document.querySelector('header.site');
   if (!header) return;
-  const current = location.pathname.split('/').pop() || 'index.html';
+  const here = norm(location.pathname);
+  const url = (href) => new URL(href, ROOT);
 
   header.innerHTML = `
-    <a class="logo" href="index.html">integrale</a>
+    <a class="logo" href="${url('index.html').href}">integrale</a>
     <nav>
       ${LINKS.map(
-        (l) => `<a href="${l.href}"${l.href === current ? ' aria-current="page"' : ''}>${l.label}</a>`
+        (l) => `<a href="${url(l.href).href}"${norm(url(l.href).pathname) === here ? ' aria-current="page"' : ''}>${l.label}</a>`
       ).join('')}
     </nav>
     <div class="guthaben">
       <span class="label">Guthaben</span>
       <span class="coin" aria-hidden="true"></span><span class="wert" id="guthaben-wert"></span>
-      <button type="button" class="btn klein gold" id="auffuellen" title="Auf ${formatMuenzen(START_GUTHABEN)} Chips auffüllen">Auffüllen</button>
+      <button type="button" class="auffuellen-knopf" id="auffuellen" title="Auf ${formatMuenzen(START_GUTHABEN)} Chips auffüllen">Auffüllen</button>
     </div>
   `;
 

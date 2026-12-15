@@ -1,0 +1,92 @@
+/* Kopfzeile von integrale: eigenständig, damit sie auch auf der Poker-Seite (eigenes CSS) funktioniert. */
+header.site {
+  --display: Georgia, 'Times New Roman', serif;
+  --gold: #f5c542; --gold-hell: #ffe9a3; --gold-dunkel: #a8740d; --muted: #c4a98f; --text: #f8eedc;
+  --gold-grad: linear-gradient(180deg, #fff3c4 0%, #f5c542 45%, #c48a12 55%, #ffe08a 100%);
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+header.site * { box-sizing: border-box; }
+header.site {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(180deg, #2a0812, #12040a);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--gold), transparent) 1;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 24px #000a;
+}
+header.site .logo {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.7rem;
+  text-decoration: none;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px #f5c54255);
+}
+header.site nav { display: flex; gap: 0.3rem; flex: 1; }
+header.site nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+header.site nav a:hover { color: var(--text); background: #ffffff0d; }
+header.site nav a[aria-current='page'] { color: #3a2200; background: var(--gold-grad); }
+
+header.site .guthaben {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #00000066;
+  border: 1px solid var(--gold-dunkel);
+  border-radius: 99px;
+  padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+}
+header.site .guthaben .label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+header.site .guthaben .wert {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-hell);
+  font-size: 1.1rem;
+  min-width: 4ch;
+  text-align: right;
+}
+.coin {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  vertical-align: -0.14em;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, #f5c542 45%, #a8740d 100%);
+  box-shadow: inset 0 0 0 2px #c48a12, inset 0 0 0 3.5px #ffe08a;
+}
+
+
+header.site .auffuellen-knopf {
+  font: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+  padding: 0.3rem 0.75rem; border-radius: 99px;
+  background: var(--gold-grad); border: 1px solid #fff3c4; color: #3a2200;
+}
+header.site .auffuellen-knopf:hover { filter: brightness(1.1); }
+header.site .auffuellen-knopf[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  header.site nav { order: 3; width: 100%; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
+  header.site nav a { padding: 0.35rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.05em; white-space: nowrap; }
+  header.site .guthaben { margin-left: auto; }
+  header.site .guthaben .label { display: none; }
+}

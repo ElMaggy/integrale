@@ -10,10 +10,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/style.css?v=mxol5911">
-  <script type="module" src="js/header.js?v=mxol5911"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxoldk32">
+  <link rel="stylesheet" href="css/style.css?v=mxoldk32">
+  <script type="module" src="js/header.js?v=mxoldk32"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxol5911';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxoldk32';
     installSymbolDefs();
     document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
   </script>
@@ -24,7 +25,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette und Baccara. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara und Poker. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -63,6 +64,18 @@
         <div class="text">
           <h2>Baccara</h2>
           <p>Spieler oder Bank? Wer näher an der 9 ist, gewinnt.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="poker/">
+        <div class="bild">
+          <span class="chip chip-100" style="transform:rotate(-12deg)">100</span>
+          <span class="chip chip-25" style="width:58px;height:58px;font-size:1rem">25</span>
+          <span class="chip chip-5" style="transform:rotate(12deg)">5</span>
+        </div>
+        <div class="text">
+          <h2>Poker</h2>
+          <p>Texas Hold'em gegen Bots, Turniere und Pokerschule.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

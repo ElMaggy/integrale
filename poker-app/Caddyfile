@@ -1,0 +1,11 @@
+# HTTPS für den Poker-Server.
+# Caddy holt und erneuert das Zertifikat für die Adresse selbst und leitet
+# alle Anfragen (auch WebSockets) an den Poker-Server auf Port 8080 weiter.
+# Voraussetzung: Am Router sind TCP 80 und TCP 443 auf diesen Rechner freigegeben.
+#
+# Andere Adresse? Die erste Zeile anpassen.
+
+potenzen.duckdns.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}
