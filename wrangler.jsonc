@@ -1,0 +1,24 @@
+// Cloudflare: die ganze Seite (dist-site/) plus Poker-Online-Server in einem Worker.
+// Bauen: node tools/build-site.mjs · Veröffentlichen: npx wrangler deploy (oder automatisch über Cloudflare Builds).
+{
+  "$schema": "poker-app/node_modules/wrangler/config-schema.json",
+  "name": "integrale",
+  "main": "poker-app/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist-site",
+    "binding": "ASSETS",
+    // Nur Server-Pfade laufen durch den Worker, alles andere wird direkt als Datei ausgeliefert.
+    "run_worker_first": ["/ws", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "PokerHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerHub"] }],
+  "vars": {
+    // "server" = der Server berechnet die Bots (Karten bleiben geheim), "geraet" = ein Mitspieler-Browser rechnet.
+    "BOT_RECHNEN": "server"
+  },
+  "observability": { "enabled": true }
+}

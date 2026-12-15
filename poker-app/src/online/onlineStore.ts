@@ -8,6 +8,7 @@ import { REACTIONS, REACTIONS_EN, formatName } from './protocol';
 import { requestDecision } from '../ai/client';
 import { sayingText } from '../ai/sayings';
 import { fromServer, getLang, t } from '../i18n';
+import { ONLINE_AVAILABLE } from './available';
 import type { ClientMessage, GameUpdate, Identity, LobbyState, ServerMessage, TableSettings } from './protocol';
 
 const IDENTITY_KEY = 'poker.identity';
@@ -319,8 +320,8 @@ export const useOnline = create<OnlineStore>((set, get) => {
 
     init: () => {
       if (get().status !== 'idle') return;
-      // Auf integrale (GitHub Pages) gibt es noch keinen Spielserver: nicht verbinden.
-      if (import.meta.env.VITE_INTEGRALE === '1') return;
+      // Ohne Spielserver (integrale auf GitHub Pages) nicht verbinden.
+      if (!ONLINE_AVAILABLE) return;
       const code = new URLSearchParams(location.search).get('tisch');
       if (code) {
         set({ pendingCode: code.toUpperCase().slice(0, 5) });

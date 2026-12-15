@@ -4,3 +4,5 @@ poker-app/data/
 poker-app/impressum.txt
 poker-app/duckdns.txt
 poker-app/caddy.exe
+dist-site/
+.wrangler/

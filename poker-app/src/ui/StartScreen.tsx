@@ -9,6 +9,7 @@ import { myLabel, useOnline } from '../online/onlineStore';
 import { useGameStore } from '../state/gameStore';
 import { SNG_ENTRY, SNG_STACK, payoutShares } from '../state/tournament';
 import { REFILL_BELOW } from '../state/persistence';
+import { ONLINE_AVAILABLE } from '../online/available';
 
 export function StartScreen() {
   const startGame = useGameStore((s) => s.startGame);
@@ -157,8 +158,8 @@ export function StartScreen() {
       <button className="btn start-school" onClick={() => navigate('school')}>
         {t('Pokerschule: Poker lernen in Kapiteln', 'Poker school: learn poker chapter by chapter')}
       </button>
-      {/* Online-Tische brauchen den Spielserver; auf GitHub Pages (integrale) gibt es ihn noch nicht. */}
-      {import.meta.env.VITE_INTEGRALE !== '1' && (
+      {/* Online-Tische brauchen den Spielserver; auf GitHub Pages gibt es ihn nicht. */}
+      {ONLINE_AVAILABLE && (
         <button className="btn start-online" onClick={() => navigate('online')}>
           {t('Online mit Freunden spielen', 'Play online with friends')}{onlineName ? ` · ${onlineName}` : ''}
         </button>
