@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/header.js"></script>
+  <script type="module" src="js/roulette.js"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="roulette-main">
+    <section class="roulette-oben">
+      <div class="kessel-box">
+        <svg class="kessel" id="kessel" viewBox="0 0 400 400" aria-label="Roulette-Kessel"></svg>
+      </div>
+
+      <div class="roulette-info">
+        <div class="ergebnis-box">
+          <span class="label">Ergebnis</span>
+          <div class="ergebnis-zahl" id="ergebnis-zahl">–</div>
+          <div class="ergebnis-text" id="ergebnis-text">Setz deine Chips und dreh den Kessel.</div>
+        </div>
+
+        <div class="anzeige-leiste roulette-lcds">
+          <div class="lcd"><span class="label">Einsatz</span><span class="wert" id="einsatz-summe">0</span></div>
+          <div class="lcd mitte"><span class="label">Gewinn</span><span class="wert" id="gewinn-anzeige">0</span></div>
+        </div>
+
+        <div>
+          <span class="mini-label">Letzte Zahlen</span>
+          <div class="verlauf" id="verlauf"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tisch-box">
+      <div class="tisch" id="tisch"></div>
+    </section>
+
+    <section class="roulette-steuerung">
+      <div class="chips-wahl" id="chips-wahl" role="radiogroup" aria-label="Chip-Wert"></div>
+      <div class="aktionen">
+        <button type="button" class="btn klein" id="rueckgaengig">Rückgängig</button>
+        <button type="button" class="btn klein" id="loeschen">Löschen</button>
+        <button type="button" class="btn klein" id="verdoppeln">Verdoppeln</button>
+        <button type="button" class="btn klein" id="wiederholen">Wiederholen</button>
+        <button type="button" class="btn dreh-knopf" id="drehen">DREHEN</button>
+      </div>
+    </section>
+
+    <section class="panel roulette-regeln">
+      <h2>So wird gesetzt</h2>
+      <p class="klein-text">
+        Chip-Wert wählen und auf den Tisch klicken. Auf eine Zahl (Plein, 35:1), auf die Linie zwischen zwei Zahlen (Cheval, 17:1),
+        auf den unteren Rand einer Spalte (Transversale, 11:1), auf eine Kreuzung von vier Zahlen (Carré, 8:1) oder auf den unteren Rand
+        zwischen zwei Spalten (Sixain, 5:1). Dutzende und Kolonnen zahlen 2:1, Rot/Schwarz, Gerade/Ungerade und 1–18/19–36 zahlen 1:1.
+        Rechtsklick auf einen Chip nimmt ihn wieder weg.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>

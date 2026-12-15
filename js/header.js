@@ -4,7 +4,8 @@ import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js';
 const LINKS = [
   { href: 'index.html', label: 'Start' },
   { href: 'slots.html', label: 'Slots' },
-  // Blackjack und Roulette folgen in den nächsten Abschnitten.
+  { href: 'roulette.html', label: 'Roulette' },
+  // Blackjack folgt im nächsten Abschnitt.
 ];
 
 export function renderHeader() {

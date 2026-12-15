@@ -1,6 +1,6 @@
 # integrale
 
-Kleine Browser-Spielereien mit Spielgeld: Slots, später Blackjack und Roulette.
+Kleine Browser-Spielereien mit Spielgeld: Slots, Roulette und (bald) Blackjack.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -18,4 +18,5 @@ python3 -m http.server 8000
 ```sh
 node tools/slots-test.mjs   # Linienbewertung
 node tools/slots-sim.mjs    # Auszahlungsquote per Simulation (aktuell ca. 96 %)
+node tools/roulette-test.mjs # Roulette-Wetten und Auszahlungen
 ```
