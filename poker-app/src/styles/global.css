@@ -404,7 +404,7 @@ button.toast { cursor: pointer; }
 .daily-card small { color: var(--muted); }
 
 /* Pokerschule */
-.start-school { width: 100%; border: 1px solid var(--accent); }
+.start-school, .start-online { display: block; width: 100%; margin-top: 14px; white-space: normal; text-align: center; border: 1px solid var(--accent); }
 .school h2 em, .school-lesson small { font-style: normal; color: var(--muted); font-weight: 400; font-size: 0.8em; }
 .school-knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; }
 .school-choice, .school-lesson { font: inherit; color: var(--text); text-align: left; background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 4px; cursor: pointer; align-content: start; }
@@ -523,7 +523,7 @@ body > header.site { position: relative; z-index: 40; flex: none; }
 }
 .start-form { border-color: #a8740d; }
 .bankroll strong { color: #ffe9a3; }
-.start-online { border-color: var(--accent); }
+.start-school, .start-online { border-color: var(--accent); }
 .page h1, .page h2 { color: var(--accent); }
 
 .felt {

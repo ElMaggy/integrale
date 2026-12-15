@@ -1,7 +1,7 @@
 // Oberfläche und Animation für Blackjack.
-import { wallet, formatMuenzen } from './wallet.js?v=mxolpndg';
-import { cardEl, dealCard } from './cards.js?v=mxolpndg';
-import { Blackjack, handValue } from './blackjack-logic.js?v=mxolpndg';
+import { wallet, formatMuenzen } from './wallet.js?v=mxom4fh4';
+import { cardEl, dealCard } from './cards.js?v=mxom4fh4';
+import { Blackjack, handValue } from './blackjack-logic.js?v=mxom4fh4';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
