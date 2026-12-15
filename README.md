@@ -13,6 +13,12 @@ python3 -m http.server 8000
 # dann http://localhost:8000 öffnen
 ```
 
+## Vor jedem Commit
+
+```sh
+node tools/version.mjs     # Versionsnummer an CSS/JS hängen, damit Browser keine alten Dateien nutzen
+```
+
 ## Tests
 
 ```sh
