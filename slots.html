@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slots · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/header.js"></script>
+  <script type="module" src="js/slots.js"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main>
+    <h1>Slots</h1>
+    <p class="untertitel">Fünf Walzen, zehn Gewinnlinien. Gewertet wird von links nach rechts, ∞ ersetzt jedes Symbol.</p>
+
+    <div class="slots-layout">
+      <section class="automat" aria-label="Slot-Automat">
+        <div class="walzen" id="walzen"></div>
+
+        <div class="anzeige">
+          <div class="meldung" id="meldung" aria-live="polite">Viel Spaß!</div>
+          <div class="letzter-gewinn" id="letzter-gewinn"></div>
+        </div>
+
+        <div class="steuerung">
+          <div class="einsatz-wahl">
+            <span class="label">Einsatz pro Linie</span>
+            <div class="einsatz-knoepfe" id="einsatz-knoepfe"></div>
+            <span class="gesamteinsatz">Gesamteinsatz: <strong id="gesamteinsatz"></strong> ◈ (10 Linien)</span>
+          </div>
+          <div class="dreh-gruppe">
+            <button type="button" class="btn auto-knopf" id="auto">Auto</button>
+            <button type="button" class="btn primaer dreh-knopf" id="drehen">Drehen</button>
+          </div>
+        </div>
+
+        <ul class="gewinnliste" id="gewinnliste"></ul>
+      </section>
+
+      <aside class="panel">
+        <h2>Gewinntabelle</h2>
+        <table class="tabelle">
+          <thead><tr><th>Symbol</th><th>3×</th><th>4×</th><th>5×</th></tr></thead>
+          <tbody id="gewinntabelle"></tbody>
+        </table>
+        <p class="klein-text">Werte sind Vielfache des Einsatzes pro Linie. Pro Linie zählt nur der höchste Gewinn, Gewinne mehrerer Linien werden addiert.</p>
+
+        <h2 style="margin-top:1.4rem">Gewinnlinien</h2>
+        <div class="linien" id="linien"></div>
+        <p class="klein-text">Tipp: Leertaste dreht ebenfalls.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
