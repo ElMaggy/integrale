@@ -5,15 +5,15 @@ export const REELS = 5;
 export const ROWS = 3;
 
 // Symbole mit Gewicht (Häufigkeit) und Auszahlung als Vielfaches des Linieneinsatzes
-// für 3, 4 bzw. 5 gleiche Symbole von links. ∞ ist Joker und ersetzt jedes Symbol.
+// für 3, 4 bzw. 5 gleiche Symbole von links. Wild ist Joker und ersetzt jedes Symbol.
 export const SYMBOLS = [
-  { id: 'sqrt', glyph: '√', name: 'Wurzel', weight: 30, pays: [5, 15, 50] },
-  { id: 'e', glyph: 'e', name: 'Eulersche Zahl', weight: 27, pays: [6, 20, 60] },
-  { id: 'phi', glyph: 'φ', name: 'Goldener Schnitt', weight: 22, pays: [10, 30, 100] },
-  { id: 'pi', glyph: 'π', name: 'Kreiszahl', weight: 16, pays: [15, 50, 180] },
-  { id: 'sum', glyph: 'Σ', name: 'Summe', weight: 11, pays: [25, 100, 375] },
-  { id: 'int', glyph: '∫', name: 'Integral', weight: 7, pays: [50, 200, 1000] },
-  { id: 'inf', glyph: '∞', name: 'Unendlich (Joker)', weight: 4, pays: [100, 500, 2500], wild: true },
+  { id: 'cherry', name: 'Kirsche', weight: 30, pays: [5, 15, 50] },
+  { id: 'lemon', name: 'Zitrone', weight: 27, pays: [6, 20, 60] },
+  { id: 'grape', name: 'Trauben', weight: 22, pays: [10, 30, 100] },
+  { id: 'bell', name: 'Glocke', weight: 16, pays: [15, 50, 180] },
+  { id: 'bar', name: 'BAR', weight: 11, pays: [25, 100, 375] },
+  { id: 'seven', name: 'Sieben', weight: 7, pays: [50, 200, 1000] },
+  { id: 'wild', name: 'Wild (Joker)', weight: 4, pays: [100, 500, 2500], wild: true },
 ];
 
 const BY_ID = Object.fromEntries(SYMBOLS.map((s) => [s.id, s]));
@@ -60,11 +60,11 @@ export function evaluateLine(ids) {
   }
 
   const payFor = (id, count) => (count >= 3 ? BY_ID[id].pays[count - 3] : 0);
-  const wildPay = payFor('inf', wildRun);
+  const wildPay = payFor('wild', wildRun);
   const symPay = base ? payFor(base, symCount) : 0;
 
   if (wildPay === 0 && symPay === 0) return null;
-  if (wildPay >= symPay) return { symbol: 'inf', count: wildRun, multiplier: wildPay };
+  if (wildPay >= symPay) return { symbol: 'wild', count: wildRun, multiplier: wildPay };
   return { symbol: base, count: symCount, multiplier: symPay };
 }
 

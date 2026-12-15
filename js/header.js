@@ -13,7 +13,7 @@ export function renderHeader() {
   const current = location.pathname.split('/').pop() || 'index.html';
 
   header.innerHTML = `
-    <a class="logo" href="index.html"><span class="logo-sym">∫</span>integrale</a>
+    <a class="logo" href="index.html">integrale</a>
     <nav>
       ${LINKS.map(
         (l) => `<a href="${l.href}"${l.href === current ? ' aria-current="page"' : ''}>${l.label}</a>`
@@ -21,8 +21,8 @@ export function renderHeader() {
     </nav>
     <div class="guthaben">
       <span class="label">Guthaben</span>
-      <span class="wert" id="guthaben-wert"></span>
-      <button type="button" class="btn klein" id="auffuellen" title="Auf ${formatMuenzen(START_GUTHABEN)} Münzen auffüllen">Auffüllen</button>
+      <span class="coin" aria-hidden="true"></span><span class="wert" id="guthaben-wert"></span>
+      <button type="button" class="btn klein gold" id="auffuellen" title="Auf ${formatMuenzen(START_GUTHABEN)} Chips auffüllen">Auffüllen</button>
     </div>
   `;
 

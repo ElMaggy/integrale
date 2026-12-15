@@ -13,31 +13,43 @@
   <header class="site"></header>
 
   <main>
-    <h1>Slots</h1>
-    <p class="untertitel">Fünf Walzen, zehn Gewinnlinien. Gewertet wird von links nach rechts, ∞ ersetzt jedes Symbol.</p>
-
     <div class="slots-layout">
-      <section class="automat" aria-label="Slot-Automat">
-        <div class="walzen" id="walzen"></div>
+      <section class="automat" id="automat" aria-label="Slot-Automat">
+        <div class="lichter" aria-hidden="true"></div>
 
-        <div class="anzeige">
-          <div class="meldung" id="meldung" aria-live="polite">Viel Spaß!</div>
-          <div class="letzter-gewinn" id="letzter-gewinn"></div>
+        <div class="automat-kopf">
+          <div class="titel">LUCKY SEVENS</div>
+          <div class="zeile">★ 5 Walzen · 10 Linien ★</div>
+        </div>
+
+        <div class="walzen-rahmen">
+          <div class="walzen" id="walzen"></div>
+          <svg class="linien-overlay" id="linien-overlay" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+
+        <div class="anzeige-leiste">
+          <div class="lcd"><span class="label">Einsatz</span><span class="wert" id="gesamteinsatz">10</span></div>
+          <div class="lcd mitte"><span class="label">Gewinn</span><span class="wert info" id="meldung" aria-live="polite">Viel Glück!</span></div>
+          <div class="lcd"><span class="label">Letzter Gewinn</span><span class="wert" id="letzter-gewinn">0</span></div>
         </div>
 
         <div class="steuerung">
           <div class="einsatz-wahl">
             <span class="label">Einsatz pro Linie</span>
             <div class="einsatz-knoepfe" id="einsatz-knoepfe"></div>
-            <span class="gesamteinsatz">Gesamteinsatz: <strong id="gesamteinsatz"></strong> ◈ (10 Linien)</span>
           </div>
           <div class="dreh-gruppe">
             <button type="button" class="btn auto-knopf" id="auto">Auto</button>
-            <button type="button" class="btn primaer dreh-knopf" id="drehen">Drehen</button>
+            <button type="button" class="btn dreh-knopf" id="drehen">SPIN</button>
           </div>
         </div>
 
         <ul class="gewinnliste" id="gewinnliste"></ul>
+
+        <div class="grossgewinn" id="grossgewinn" role="status">
+          <div class="titel" id="gg-titel">BIG WIN</div>
+          <div class="betrag" id="gg-betrag">0</div>
+        </div>
       </section>
 
       <aside class="panel">
@@ -46,11 +58,11 @@
           <thead><tr><th>Symbol</th><th>3×</th><th>4×</th><th>5×</th></tr></thead>
           <tbody id="gewinntabelle"></tbody>
         </table>
-        <p class="klein-text">Werte sind Vielfache des Einsatzes pro Linie. Pro Linie zählt nur der höchste Gewinn, Gewinne mehrerer Linien werden addiert.</p>
+        <p class="klein-text">Werte sind Vielfache des Einsatzes pro Linie. Gewertet wird von links nach rechts. WILD ersetzt jedes Symbol. Gewinne mehrerer Linien werden addiert.</p>
 
         <h2 style="margin-top:1.4rem">Gewinnlinien</h2>
         <div class="linien" id="linien"></div>
-        <p class="klein-text">Tipp: Leertaste dreht ebenfalls.</p>
+        <p class="klein-text">Tipp: Die Leertaste startet ebenfalls eine Drehung.</p>
       </aside>
     </div>
   </main>

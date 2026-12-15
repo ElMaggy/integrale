@@ -4,42 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Kleine Browser-Spielereien mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack und Roulette mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/header.js"></script>
+  <script type="module">
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js';
+    installSymbolDefs();
+    document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
+  </script>
 </head>
 <body>
   <header class="site"></header>
 
   <main>
-    <h1>Willkommen bei integrale</h1>
-    <p class="untertitel">Drei kleine Spielereien mit einem gemeinsamen Spielgeld-Guthaben.</p>
+    <section class="hero">
+      <h1>integrale</h1>
+      <p>Slots, Blackjack und Roulette. Mit Spielgeld, ganz ohne Risiko.</p>
+    </section>
 
     <div class="karten">
       <a class="karte" href="slots.html">
-        <div class="sym">∫ π ∞</div>
-        <h2>Slots</h2>
-        <p>Fünf Walzen, zehn Gewinnlinien und ∞ als Joker.</p>
+        <div class="bild" id="slots-bild"></div>
+        <div class="text">
+          <h2>Slots</h2>
+          <p>5 Walzen, 10 Gewinnlinien und Wild-Symbole.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
       </a>
       <div class="karte bald" aria-disabled="true">
-        <div class="sym">♠ 21</div>
-        <h2>Blackjack</h2>
-        <p>Gegen den Dealer bis 21.</p>
-        <span class="tag">kommt bald</span>
+        <div class="bild">
+          <div class="spielkarte"><span>A</span><span class="mitte">♠</span><span class="unten">A</span></div>
+          <div class="spielkarte rot"><span>K</span><span class="mitte">♥</span><span class="unten">K</span></div>
+        </div>
+        <div class="text">
+          <h2>Blackjack</h2>
+          <p>Schlag den Dealer, ohne über 21 zu kommen.</p>
+          <span class="tag">Kommt bald</span>
+        </div>
       </div>
       <div class="karte bald" aria-disabled="true">
-        <div class="sym">0 – 36</div>
-        <h2>Roulette</h2>
-        <p>Europäischer Kessel mit einer Null.</p>
-        <span class="tag">kommt bald</span>
+        <div class="bild"><div class="mini-rad"></div></div>
+        <div class="text">
+          <h2>Roulette</h2>
+          <p>Europäisches Roulette mit einer Null.</p>
+          <span class="tag">Kommt bald</span>
+        </div>
       </div>
     </div>
 
     <p class="hinweis">
       Hier wird ausschließlich mit Spielgeld gespielt. Es gibt keine Einzahlungen, keine Auszahlungen und keine Gewinne mit echtem Wert.
-      Alle Zufallszahlen und Berechnungen laufen direkt in deinem Browser, das Guthaben wird nur lokal auf deinem Gerät gespeichert.
-      Ist es aufgebraucht, kannst du es jederzeit über „Auffüllen“ zurücksetzen.
+      Alle Berechnungen laufen direkt in deinem Browser, dein Guthaben wird nur lokal auf deinem Gerät gespeichert.
+      Ist es fast aufgebraucht, kannst du es oben über „Auffüllen“ jederzeit zurücksetzen.
     </p>
   </main>
 
