@@ -209,7 +209,7 @@ export const BUFFS = {
 
 // ---------------------------------------------------------------- Kartentricks (Minispiel 1)
 export const TRICKS = [
-  { id: 'ass', name: 'Ass im Ärmel', basis: 8, anteil: 0.2, text: 'Sofort 30 Minuten Produktion (höchstens 15 % deiner Chips).' },
+  { id: 'ass', name: 'Ass im Ärmel', basis: 8, anteil: 0.2, text: 'Gibt dir sofort so viele Chips, wie deine Fabrik in 30 Minuten produziert, aber höchstens 15 % der Chips, die du gerade hast.' },
   { id: 'hut', name: 'Klee aus dem Hut', basis: 15, anteil: 0.4, text: 'Lässt sofort einen Glücksklee erscheinen.' },
   { id: 'haende', name: 'Schnelle Hände', basis: 6, anteil: 0.1, text: 'Klicks ×10 für 60 Sekunden.' },
   { id: 'gezinkt', name: 'Gezinkte Würfel', basis: 10, anteil: 0.25, text: '70 %: Produktion ×3 für 90 s. 30 %: Produktion ×0,5 für 60 s.' },
