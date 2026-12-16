@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker und Billard.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard und Schiffe versenken.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -26,6 +26,7 @@ node tools/slots-test.mjs   # Linienbewertung
 node tools/slots-sim.mjs    # Auszahlungsquote per Simulation (aktuell ca. 96 %)
 node tools/roulette-test.mjs # Roulette-Wetten und Auszahlungen
 node tools/billard-test.mjs  # Billard: Physik, 8-Ball-Regeln, Bot-Partien
+node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-Stärken
 ```
 
 ## Poker
@@ -51,7 +52,15 @@ Online-Räume laufen über den Cloudflare-Worker (`poker-app/worker/billard.ts`,
 eins je 4-stelligem Raumcode). Wer stößt, rechnet den Stoß und schickt Stoß und neuen Spielstand,
 der Gegner spielt denselben Stoß ab. Auf GitHub Pages ist Online ausgeblendet (`/api/billard` fehlt dort).
 
-## Cloudflare (mit Online-Poker und Online-Billard)
+## Schiffe versenken
+
+`schiffe.html` mit Regeln (`js/schiffe-regeln.js`), Bot (`js/schiffe-bot.js`, drei Stärken) und Seite (`js/schiffe.js`).
+Gegen den Bot und zu zweit läuft alles im Browser. Online-Räume laufen über den Cloudflare-Worker
+(`poker-app/worker/schiffe.ts`, Durable Object `SchiffeRaum`). Anders als beim Billard rechnet hier der Server:
+Er kennt beide Flotten, prüft jeden Schuss und schickt jedem Spieler nur seine eigene Sicht, damit niemand die
+gegnerische Flotte auslesen kann. Die Regeldatei wird dafür vom Worker mit importiert.
+
+## Cloudflare (mit Online-Poker, Online-Billard und Online-Schiffe-versenken)
 
 Die ganze Seite läuft als ein Cloudflare Worker (`wrangler.jsonc`): Dateien aus `dist-site/` plus der
 Poker-Online-Server (Durable Object `PokerHub`). GitHub Pages bleibt parallel bestehen, dort ohne Online-Tische.
