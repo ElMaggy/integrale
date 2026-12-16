@@ -1,5 +1,5 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq1oehc';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq2dvbs';
 
 const LINKS = [
   { href: 'index.html', label: 'Start' },
@@ -36,6 +36,11 @@ export function renderHeader() {
       <button type="button" class="auffuellen-knopf" id="auffuellen" title="Auf ${formatMuenzen(START_GUTHABEN)} Chips auffüllen">Auffüllen</button>
     </div>
   `;
+
+  // Aktuelles Spiel in der wischbaren Navigation sichtbar machen.
+  const nav = header.querySelector('nav');
+  const aktiv = nav.querySelector('[aria-current]');
+  if (aktiv && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = aktiv.offsetLeft - nav.offsetLeft - nav.clientWidth / 2 + aktiv.offsetWidth / 2;
 
   const wert = header.querySelector('#guthaben-wert');
   const btn = header.querySelector('#auffuellen');

@@ -1,6 +1,6 @@
 // Chipfabrik: Oberfläche des Klickspiels.
-import * as L from './chipfabrik-logic.js?v=mxq1oehc';
-import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq1oehc';
+import * as L from './chipfabrik-logic.js?v=mxq2dvbs';
+import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq2dvbs';
 
 const KEY = 'integrale.chipfabrik';
 const f = L.formatZahl;
@@ -137,6 +137,24 @@ function zeichneBuffs() {
   });
 }
 
+// ---------------------------------------------------------------- Lage des Jeton-Felds
+const LAGE_KEY = 'integrale.chipfabrik.lage';
+function setzeLage(pos) {
+  if (!['links', 'mitte', 'rechts'].includes(pos)) pos = 'links';
+  $('cf-layout').dataset.pos = pos;
+  for (const b of $('cf-lage').children) b.classList.toggle('aktiv', b.dataset.pos === pos);
+  try {
+    localStorage.setItem(LAGE_KEY, pos);
+  } catch {
+    /* egal */
+  }
+}
+$('cf-lage').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) setzeLage(b.dataset.pos);
+});
+setzeLage(localStorage.getItem(LAGE_KEY));
+
 // ---------------------------------------------------------------- Gebäude
 let menge = '1';
 $('cf-menge').addEventListener('click', (e) => {
@@ -182,7 +200,7 @@ function zeichneGebaeude() {
     b.classList.toggle('versteckt', !sichtbar);
     b.classList.toggle('teuer', preis > s.chips);
     b.querySelector('.name').textContent = sichtbar ? g.name : '???';
-    b.querySelector('.preis span').textContent = (anzahl > 1 ? `${anzahl}× ` : '') + f(preis);
+    b.querySelector('.preis span').textContent = (anzahl > 1 ? `${anzahl} Stück: ` : '') + f(preis);
     b.querySelector('.anzahl').textContent = n || '';
     const je = L.proStueck(s, id) * gm;
     b.querySelector('.prod').textContent = sichtbar

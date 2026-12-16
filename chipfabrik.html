@@ -9,17 +9,17 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxq1oehc">
-  <link rel="stylesheet" href="css/style.css?v=mxq1oehc">
-  <link rel="stylesheet" href="css/chipfabrik.css?v=mxq1oehc">
-  <script type="module" src="js/header.js?v=mxq1oehc"></script>
-  <script type="module" src="js/chipfabrik.js?v=mxq1oehc"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq2dvbs">
+  <link rel="stylesheet" href="css/style.css?v=mxq2dvbs">
+  <link rel="stylesheet" href="css/chipfabrik.css?v=mxq2dvbs">
+  <script type="module" src="js/header.js?v=mxq2dvbs"></script>
+  <script type="module" src="js/chipfabrik.js?v=mxq2dvbs"></script>
 </head>
 <body>
   <header class="site"></header>
 
   <main class="cf-main">
-    <div class="cf-layout">
+    <div class="cf-layout" id="cf-layout">
       <section class="cf-fabrik" aria-label="Fabrik">
         <h1 class="cf-titel">Chipfabrik</h1>
         <div class="cf-zaehler">
@@ -29,6 +29,13 @@
         <button type="button" class="cf-jeton" id="cf-jeton" aria-label="Jeton klicken"></button>
         <div class="cf-klickwert">Pro Klick: <b id="cf-klickwert">1</b></div>
         <ul class="cf-buffs" id="cf-buffs" aria-live="polite"></ul>
+        <div class="cf-lage-zeile">Feld
+        <div class="cf-lage" id="cf-lage" role="group" aria-label="Lage des Jeton-Felds">
+          <button type="button" data-pos="links" title="Jeton-Feld links" aria-label="Links"><i class="an"></i><i></i><i></i></button>
+          <button type="button" data-pos="mitte" title="Jeton-Feld in der Mitte" aria-label="Mitte"><i></i><i class="an"></i><i></i></button>
+          <button type="button" data-pos="rechts" title="Jeton-Feld rechts" aria-label="Rechts"><i></i><i></i><i class="an"></i></button>
+        </div>
+        </div>
       </section>
 
       <section class="cf-mitte" aria-label="Extras">
