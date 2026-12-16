@@ -9,10 +9,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxpyggoe">
-  <link rel="stylesheet" href="css/style.css?v=mxpyggoe">
-  <script type="module" src="js/header.js?v=mxpyggoe"></script>
-  <script type="module" src="js/slots.js?v=mxpyggoe"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxpymq7u">
+  <link rel="stylesheet" href="css/style.css?v=mxpymq7u">
+  <script type="module" src="js/header.js?v=mxpymq7u"></script>
+  <script type="module" src="js/slots.js?v=mxpymq7u"></script>
 </head>
 <body>
   <header class="site"></header>
@@ -24,7 +24,7 @@
 
         <div class="automat-kopf">
           <div class="titel">LUCKY SEVENS</div>
-          <div class="zeile">★ 5 Walzen · 10 Linien ★</div>
+          <div class="zeile" id="automat-zeile">★ 5 Walzen · 10 Linien ★</div>
         </div>
 
         <div class="walzen-rahmen">
@@ -39,9 +39,15 @@
         </div>
 
         <div class="steuerung">
-          <div class="einsatz-wahl">
-            <span class="label">Einsatz pro Linie</span>
-            <div class="einsatz-knoepfe" id="einsatz-knoepfe"></div>
+          <div class="wahl-gruppe">
+            <div class="einsatz-wahl">
+              <span class="label">Linien</span>
+              <div class="einsatz-knoepfe" id="linien-knoepfe"></div>
+            </div>
+            <div class="einsatz-wahl">
+              <span class="label">Einsatz pro Linie</span>
+              <div class="einsatz-knoepfe" id="einsatz-knoepfe"></div>
+            </div>
           </div>
           <div class="dreh-gruppe">
             <button type="button" class="btn auto-knopf" id="auto">Auto</button>
@@ -63,10 +69,12 @@
           <thead><tr><th>Symbol</th><th>3×</th><th>4×</th><th>5×</th></tr></thead>
           <tbody id="gewinntabelle"></tbody>
         </table>
+        <p class="klein-text" id="faktor-text"></p>
         <p class="klein-text">Werte sind Vielfache des Einsatzes pro Linie. Gewertet wird von links nach rechts. WILD ersetzt jedes Symbol. Gewinne mehrerer Linien werden addiert.</p>
 
         <h2 style="margin-top:1.4rem">Gewinnlinien</h2>
         <div class="linien" id="linien"></div>
+        <p class="klein-text">Je mehr Linien du spielst, desto öfter gewinnst du. Dafür zahlt jede Linie etwas weniger aus: 1 Linie 100 %, 3 Linien 98 %, 5 Linien 97 %, 7 Linien 96 %, 10 Linien 95 % der Gewinntabelle.</p>
         <p class="klein-text">Tipp: Die Leertaste startet ebenfalls eine Drehung.</p>
       </aside>
     </div>

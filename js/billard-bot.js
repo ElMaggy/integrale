@@ -1,7 +1,7 @@
 // Computergegner für 8-Ball. Sucht Stöße über Geisterkugel-Geometrie und prüft die besten
 // Kandidaten mit der echten Physik-Simulation. Je nach Stärke zielt er ungenauer.
-import { Simulation, TASCHEN, R, W, H, KOPFPUNKT, FUSSPUNKT, platzFrei } from './billard-physik.js?v=mxpyggoe';
-import { auswerten, erlaubteZiele, restKugeln } from './billard-regeln.js?v=mxpyggoe';
+import { Simulation, TASCHEN, R, W, H, KOPFPUNKT, FUSSPUNKT, platzFrei } from './billard-physik.js?v=mxpymq7u';
+import { auswerten, erlaubteZiele, restKugeln } from './billard-regeln.js?v=mxpymq7u';
 
 export const STAERKEN = {
   leicht: { streuung: 0.02, kandidaten: 5, auswahl: 3 },
