@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker und Billard mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard und Plinko mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxq1hsne">
-  <link rel="stylesheet" href="css/style.css?v=mxq1hsne">
-  <script type="module" src="js/header.js?v=mxq1hsne"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq1i4ss">
+  <link rel="stylesheet" href="css/style.css?v=mxq1i4ss">
+  <script type="module" src="js/header.js?v=mxq1i4ss"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq1hsne';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq1hsne';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq1i4ss';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq1i4ss';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -28,7 +28,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -91,6 +91,22 @@
         <div class="text">
           <h2>Billard</h2>
           <p>8-Ball-Pool gegen den Bot, zu zweit oder online.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="plinko.html">
+        <div class="bild">
+          <div class="plinko-mini">
+            <span class="kugel"></span>
+            <div class="reihe"><i></i><i></i><i></i></div>
+            <div class="reihe"><i></i><i></i><i></i><i></i></div>
+            <div class="reihe"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="faecher"><b style="background:#dc1834"></b><b style="background:#e65a3c"></b><b style="background:#ef9a49"></b><b style="background:#f5c542"></b><b style="background:#ef9a49"></b><b style="background:#e65a3c"></b><b style="background:#dc1834"></b></div>
+          </div>
+        </div>
+        <div class="text">
+          <h2>Plinko</h2>
+          <p>Kugel fallen lassen und auf die Ränder hoffen.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

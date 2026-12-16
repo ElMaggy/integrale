@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxq1i4ss">
+  <link rel="stylesheet" href="css/style.css?v=mxq1i4ss">
+  <script type="module" src="js/header.js?v=mxq1i4ss"></script>
+  <script type="module" src="js/plinko.js?v=mxq1i4ss"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="pl-main">
+    <div class="pl-layout">
+      <section class="pl-brett-box" id="pl-brett-box">
+        <canvas id="pl-brett" aria-label="Plinko-Brett"></canvas>
+        <button type="button" class="btn klein pl-ton" id="pl-ton" title="Ton an/aus">🔊</button>
+        <ol class="pl-verlauf" id="pl-verlauf" aria-label="Letzte Ergebnisse"></ol>
+      </section>
+
+      <section class="panel pl-steuerung">
+        <div class="pl-gruppe">
+          <div class="pl-label">Einsatz pro Kugel</div>
+          <div class="pl-einsatz">
+            <button type="button" class="btn klein" id="pl-halb">½</button>
+            <span class="pl-einsatz-wert"><span class="coin"></span> <strong id="pl-einsatz">10</strong></span>
+            <button type="button" class="btn klein" id="pl-doppelt">×2</button>
+          </div>
+          <div class="chips-wahl pl-chips" id="pl-chips"></div>
+        </div>
+
+        <div class="pl-gruppe">
+          <div class="pl-label">Risiko</div>
+          <div class="pl-segment" id="pl-risiko">
+            <button type="button" class="btn klein" data-wert="niedrig">Niedrig</button>
+            <button type="button" class="btn klein" data-wert="mittel">Mittel</button>
+            <button type="button" class="btn klein" data-wert="hoch">Hoch</button>
+          </div>
+        </div>
+
+        <div class="pl-gruppe">
+          <div class="pl-label">Reihen</div>
+          <div class="pl-segment" id="pl-reihen">
+            <button type="button" class="btn klein" data-wert="8">8</button>
+            <button type="button" class="btn klein" data-wert="12">12</button>
+            <button type="button" class="btn klein" data-wert="16">16</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn dreh-knopf pl-los" id="pl-los">KUGEL</button>
+
+        <div class="pl-gruppe">
+          <div class="pl-label">Serie (Kugeln nacheinander)</div>
+          <div class="pl-segment" id="pl-serie">
+            <button type="button" class="btn klein" data-wert="10">10</button>
+            <button type="button" class="btn klein" data-wert="25">25</button>
+            <button type="button" class="btn klein" data-wert="50">50</button>
+          </div>
+        </div>
+
+        <div class="bj-meldung pl-meldung" id="pl-meldung" aria-live="polite">Wähl Einsatz und Risiko, dann lass die Kugel fallen.</div>
+
+        <dl class="pl-statistik">
+          <div><dt>Kugeln</dt><dd id="st-kugeln">0</dd></div>
+          <div><dt>Eingesetzt</dt><dd id="st-einsatz">0</dd></div>
+          <div><dt>Ausgezahlt</dt><dd id="st-gewinn">0</dd></div>
+          <div><dt>Bester Treffer</dt><dd id="st-best">–</dd></div>
+        </dl>
+
+      </section>
+    </div>
+
+    <section class="panel pl-regeln">
+      <h2>Regeln</h2>
+      <p class="klein-text">
+        Die Kugel fällt durch das Nagelbrett und prallt an jeder Reihe zufällig nach links oder rechts ab.
+        Unten landet sie in einem Fach, dein Einsatz wird mit dessen Multiplikator ausgezahlt.
+        Die Mitte trifft man am häufigsten, die äußeren Fächer selten, dafür zahlen sie am meisten.
+        Mit mehr Reihen und höherem Risiko werden die Ränder wertvoller und die Mitte schwächer.
+        Du kannst mehrere Kugeln gleichzeitig fallen lassen. Je nach Einstellung fließen im Schnitt 97,5 bis 98,6 % der Einsätze zurück.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
