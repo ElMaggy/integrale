@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und Chipfabrik mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik und das Block-Puzzle Tresor mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxq2mo1s">
-  <link rel="stylesheet" href="css/style.css?v=mxq2mo1s">
-  <script type="module" src="js/header.js?v=mxq2mo1s"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq4bvim">
+  <link rel="stylesheet" href="css/style.css?v=mxq4bvim">
+  <link rel="stylesheet" href="css/tresor.css?v=mxq4bvim">
+  <script type="module" src="js/header.js?v=mxq4bvim"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq2mo1s';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq2mo1s';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq4bvim';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq4bvim';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -28,7 +29,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, die Chipfabrik und das Block-Puzzle Tresor. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -130,6 +131,14 @@
         <div class="text">
           <h2>Chipfabrik</h2>
           <p>Klick dich vom Chip-Stapler bis zum Mondcasino.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="tresor.html">
+        <div class="bild"><div class="tresor-mini"><i class="stein f4"></i><i></i><i></i><i class="stein f1"></i><i class="stein f1"></i><i></i><i></i><i></i><i class="stein f1"></i><i></i><i class="stein f3"></i><i class="stein f3"></i><i></i><i class="stein f5"></i><i class="stein f5"></i><i class="stein f2"></i><i class="stein f2"></i><i class="stein f2"></i><i class="stein f2"></i><i class="stein f2"></i><i class="stein f6"></i><i></i><i class="stein f7"></i><i class="stein f7"></i><i></i></div></div>
+        <div class="text">
+          <h2>Tresor</h2>
+          <p>Block-Puzzle: Edelsteine ablegen und volle Reihen knacken.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

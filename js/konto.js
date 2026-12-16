@@ -6,7 +6,7 @@
 // Spielwert ändert, und lädt dann den ganzen Stand hoch. Beim Öffnen einer Seite (und wenn der
 // Tab wieder sichtbar wird) wird geprüft, ob ein anderes Gerät inzwischen weitergespielt hat.
 
-import { formatMuenzen } from './wallet.js?v=mxq2mo1s';
+import { formatMuenzen } from './wallet.js?v=mxq4bvim';
 
 const API = new URL('../api/konto', import.meta.url).href;
 const META_NAME = 'integrale-konto.name';
