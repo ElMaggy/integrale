@@ -211,6 +211,10 @@ export class Hub implements RoomHost {
         return room?.sitIn(me.id);
       case 'reaction':
         return room?.reaction(me.id, msg.reaction);
+      case 'chat':
+        return needRoom().chat(me.id, msg.text);
+      case 'chatDelete':
+        return room?.chatDelete(me.id, msg.id);
       case 'botAction':
         return room?.botAction(me.id, msg.id, msg.action);
       default:

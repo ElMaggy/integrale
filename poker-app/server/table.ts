@@ -9,8 +9,8 @@ import type { DecisionInput } from '../src/ai/strategy';
 import { findSayings } from '../src/ai/sayings';
 import { TILT_SHOWN, applyTilt, isBigLoss, nextTilt } from '../src/ai/tilt';
 import { presentationTime } from '../src/state/presenter';
-import { REACTIONS } from '../src/online/protocol';
-import type { GameUpdate, LobbyState, Member, ServerMessage, TableSettings } from '../src/online/protocol';
+import { CHAT_MAX_LENGTH, REACTIONS } from '../src/online/protocol';
+import type { ChatMessage, GameUpdate, LobbyState, Member, ServerMessage, TableSettings } from '../src/online/protocol';
 
 export interface Scheduler {
   now(): number;
@@ -40,9 +40,15 @@ export const TIMING = {
   /** Tisch schließt, wenn so lange kein Mensch verbunden ist. */
   emptyClose: 5 * 60_000,
   reactionGap: 3_000,
+  /** Höchstens chatBurst Chatnachrichten je Spieler in diesem Zeitraum. */
+  chatWindow: 10_000,
+  chatBurst: 6,
   /** So lange wartet der Server nach der Bedenkzeit eines Bots noch auf die Antwort des rechnenden Browsers. */
   botAnswerWait: 3_000,
 };
+
+/** So viele Chatnachrichten merkt sich ein Tisch. */
+const CHAT_HISTORY = 60;
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -73,6 +79,7 @@ interface MemberState {
   sittingOut: boolean;
   timeBank: number;
   lastReaction: number;
+  chatTimes: number[];
   wantsRebuy: boolean;
   graceTimer: unknown;
 }
@@ -134,6 +141,8 @@ export class TableRoom {
   private handStacks: number[] = [];
   private spoke = new Set<number>();
   private seq = 0;
+  private chatLog: ChatMessage[] = [];
+  private chatCounter = 0;
   private botJob: BotJob | null = null;
   private botJobId = 0;
   private turnTimer: unknown = null;
@@ -178,6 +187,7 @@ export class TableRoom {
     if (existing) {
       existing.label = label;
       this.setConnected(id, true);
+      this.host.send(id, { type: 'chatHistory', messages: this.chatLog });
       return;
     }
     if (!this.started) {
@@ -197,11 +207,13 @@ export class TableRoom {
       sittingOut: false,
       timeBank: TIMING.timeBank,
       lastReaction: -Infinity,
+      chatTimes: [],
       wantsRebuy: false,
       graceTimer: null,
     });
     this.cancelClose();
     this.broadcastLobby();
+    this.host.send(id, { type: 'chatHistory', messages: this.chatLog });
     if (this.started && this.waiting) this.beginHand();
   }
 
@@ -652,6 +664,31 @@ export class TableRoom {
     for (const other of this.members.values()) {
       if (other.connected && other.seat !== null) this.host.send(other.id, { type: 'reaction', seat: m.seat, reaction: reaction as number });
     }
+  }
+
+  /** Chatnachricht an alle am Tisch (auch im Warteraum und an Wartende). */
+  chat(id: string, raw: unknown): void {
+    const m = this.members.get(id);
+    if (!m || this.closed) return;
+    // Zeilenumbrüche und Steuerzeichen werden zu Leerzeichen.
+    // eslint-disable-next-line no-control-regex
+    const text = typeof raw === 'string' ? raw.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, CHAT_MAX_LENGTH) : '';
+    if (!text) return;
+    const now = this.sched.now();
+    m.chatTimes = m.chatTimes.filter((t) => now - t < TIMING.chatWindow);
+    if (m.chatTimes.length >= TIMING.chatBurst) throw new TableError('Nicht so schnell. Warte kurz, bevor du weiterschreibst.');
+    m.chatTimes.push(now);
+    const message: ChatMessage = { id: `${now.toString(36)}-${++this.chatCounter}`, from: id, label: m.label, text, time: now };
+    this.chatLog = [...this.chatLog, message].slice(-CHAT_HISTORY);
+    for (const other of this.members.values()) if (other.connected) this.host.send(other.id, { type: 'chat', message });
+  }
+
+  /** Löscht eine eigene Chatnachricht für alle. */
+  chatDelete(id: string, messageId: unknown): void {
+    const message = this.chatLog.find((x) => x.id === messageId);
+    if (!message || message.from !== id) return;
+    this.chatLog = this.chatLog.filter((x) => x !== message);
+    for (const other of this.members.values()) if (other.connected) this.host.send(other.id, { type: 'chatDeleted', id: message.id });
   }
 
   private seatLabels(): (string | null)[] {

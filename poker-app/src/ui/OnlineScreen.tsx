@@ -6,6 +6,7 @@ import { REACTIONS, REACTIONS_EN } from '../online/protocol';
 import type { LobbyState, TableSettings } from '../online/protocol';
 import { useGameStore } from '../state/gameStore';
 import { TableTools } from './SoloTable';
+import { ChatPanel } from './ChatPanel';
 import { Table } from './Table';
 
 function SettingsForm({ value, onChange, disabled, minSeats = 2 }: { value: TableSettings; onChange: (s: TableSettings) => void; disabled?: boolean; minSeats?: number }) {
@@ -264,6 +265,16 @@ function OnlineTable({ lobby }: { lobby: LobbyState }) {
 }
 
 export function OnlineScreen() {
+  const code = useOnline((s) => (s.identity ? s.lobby?.code : undefined));
+  return (
+    <>
+      <OnlineContent />
+      {code && <ChatPanel key={code} />}
+    </>
+  );
+}
+
+function OnlineContent() {
   const status = useOnline((s) => s.status);
   const lobby = useOnline((s) => s.lobby);
   const update = useOnline((s) => s.update);
