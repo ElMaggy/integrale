@@ -74,3 +74,17 @@ Einstellungen in Cloudflare (Workers & Pages → Repository importieren):
 - Projektname: `integrale` (muss zu `name` in `wrangler.jsonc` passen)
 
 Lokal testen: `node tools/build-site.mjs && poker-app/node_modules/.bin/wrangler dev` (http://localhost:8787).
+
+## Konten (Login mit gespeicherten Spielständen)
+
+Nur auf Cloudflare: Knopf „Anmelden“ rechts in der Kopfzeile. Konto mit Nutzername und Passwort
+(PBKDF2-SHA256, 100 000 Runden, eigenes Salz), Sitzung als HttpOnly-Cookie (180 Tage).
+Gespeichert wird in der D1-Datenbank `integrale-konten` (Binding `DB`); `wrangler deploy` legt sie beim
+ersten Mal selbst an, die Tabellen erstellt der Worker (`poker-app/worker/konto.ts`).
+
+`js/konto.js` (von `header.js` geladen) lädt alle localStorage-Werte mit `integrale.` oder `poker.`
+hoch, sobald sich einer ändert (Geräte-Kennungen und offene Räume ausgenommen). Beim Öffnen einer Seite
+und beim Zurückwechseln in den Tab wird geprüft, ob ein anderes Gerät weitergespielt hat; dann wird
+dessen Stand eingespielt und die Seite neu geladen. Haben beide Geräte gleichzeitig gespielt, fragt
+die Seite, welcher Stand gilt. Beim Erstellen eines Kontos wird der Stand des Geräts übernommen.
+Auf GitHub Pages gibt es kein Login, dort bleibt alles nur im Browser.

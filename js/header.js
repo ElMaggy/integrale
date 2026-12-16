@@ -1,5 +1,9 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq2i677';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq2mo1s';
+import { kontoKnopf, start as kontoStart } from './konto.js?v=mxq2mo1s';
+
+// Konto-Abgleich so früh wie möglich starten (beobachtet ab jetzt alle Spielstand-Änderungen).
+kontoStart();
 
 const LINKS = [
   { href: 'index.html', label: 'Start' },
@@ -50,6 +54,7 @@ export function renderHeader() {
     btn.hidden = !wallet.canRefill();
   };
   btn.addEventListener('click', () => wallet.refill());
+  kontoKnopf(header);
   wallet.subscribe(update);
   update();
 }

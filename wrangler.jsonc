@@ -24,6 +24,8 @@
     { "tag": "v2", "new_sqlite_classes": ["BillardRaum"] },
     { "tag": "v3", "new_sqlite_classes": ["SchiffeRaum"] }
   ],
+  // Konten und Spielstände. Ohne database_id legt "wrangler deploy" die Datenbank beim ersten Mal selbst an.
+  "d1_databases": [{ "binding": "DB", "database_name": "integrale-konten" }],
   "vars": {
     // "server" = der Server berechnet die Bots (Karten bleiben geheim), "geraet" = ein Mitspieler-Browser rechnet.
     "BOT_RECHNEN": "server"
