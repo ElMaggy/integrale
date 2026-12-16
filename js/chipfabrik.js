@@ -1,6 +1,6 @@
 // Chipfabrik: Oberfläche des Klickspiels.
-import * as L from './chipfabrik-logic.js?v=mxq2fc4t';
-import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq2fc4t';
+import * as L from './chipfabrik-logic.js?v=mxq2i677';
+import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq2i677';
 
 const KEY = 'integrale.chipfabrik';
 const f = L.formatZahl;
