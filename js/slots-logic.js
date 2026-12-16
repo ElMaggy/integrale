@@ -1,5 +1,5 @@
 // Reine Spiellogik für den Slot-Automaten (ohne DOM), damit sie testbar ist.
-import { weightedPick } from './rng.js?v=mxom4fh4';
+import { weightedPick } from './rng.js?v=mxpy7ye5';
 
 export const REELS = 5;
 export const ROWS = 3;
@@ -35,6 +35,13 @@ export const PAYLINES = [
 
 export const LINE_BETS = [1, 2, 5, 10, 25, 50];
 
+// Wählbare Anzahl gespielter Linien (es zählen immer die ersten N Linien) und der
+// Auszahlungsfaktor dafür: Mit mehr Linien trifft man öfter, dafür zahlt jede
+// Linie etwas weniger aus.
+export const LINE_COUNTS = [1, 3, 5, 7, 10];
+export const LINE_FACTORS = { 1: 1, 3: 0.98, 5: 0.97, 7: 0.96, 10: 0.95 };
+export const lineFactor = (lines) => LINE_FACTORS[lines] ?? 1;
+
 /** Erzeugt ein Raster grid[walze][zeile] mit Symbol-IDs. */
 export function spinGrid(pick = weightedPick) {
   const grid = [];
@@ -68,17 +75,21 @@ export function evaluateLine(ids) {
   return { symbol: base, count: symCount, multiplier: symPay };
 }
 
-/** Bewertet alle Linien. Gibt Gewinne und Gesamtgewinn in Münzen zurück. */
-export function evaluateGrid(grid, lineBet) {
+/**
+ * Bewertet die ersten `lines` Gewinnlinien. Gibt Gewinne und Gesamtgewinn in Münzen
+ * zurück. Jeder Liniengewinn wird mit dem Linienfaktor verrechnet und gerundet.
+ */
+export function evaluateGrid(grid, lineBet, lines = PAYLINES.length) {
   const wins = [];
-  PAYLINES.forEach((line, i) => {
+  const factor = lineFactor(lines);
+  PAYLINES.slice(0, lines).forEach((line, i) => {
     const ids = line.map((row, reel) => grid[reel][row]);
     const res = evaluateLine(ids);
     if (res) {
       wins.push({
         line: i + 1,
         ...res,
-        amount: res.multiplier * lineBet,
+        amount: Math.max(1, Math.round(res.multiplier * lineBet * factor)),
         cells: line.slice(0, res.count).map((row, reel) => [reel, row]),
       });
     }

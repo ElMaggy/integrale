@@ -1,15 +1,16 @@
 // Oberfläche und Animation des Slot-Automaten.
-import { wallet, formatMuenzen } from './wallet.js?v=mxom4fh4';
-import { weightedPick } from './rng.js?v=mxom4fh4';
-import { SYMBOL_SVG, installSymbolDefs } from './symbols.js?v=mxom4fh4';
+import { wallet, formatMuenzen } from './wallet.js?v=mxpy7ye5';
+import { weightedPick } from './rng.js?v=mxpy7ye5';
+import { SYMBOL_SVG, installSymbolDefs } from './symbols.js?v=mxpy7ye5';
 import {
-  REELS, ROWS, SYMBOLS, PAYLINES, LINE_BETS,
+  REELS, ROWS, SYMBOLS, PAYLINES, LINE_BETS, LINE_COUNTS, lineFactor,
   spinGrid, evaluateGrid, symbolById,
-} from './slots-logic.js?v=mxom4fh4';
+} from './slots-logic.js?v=mxpy7ye5';
 
 installSymbolDefs();
 
 const BET_KEY = 'integrale.slots.linieneinsatz';
+const LINES_KEY = 'integrale.slots.linien';
 const LINE_COLORS = ['#ffd23f', '#ff4d6d', '#4dd2ff', '#7cff6b', '#ff9f1c', '#c77dff', '#ff66c4', '#3cffd0', '#fff36b', '#ff7b54'];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,6 +22,9 @@ const el = {
   meldung: $('meldung'),
   letzter: $('letzter-gewinn'),
   knoepfe: $('einsatz-knoepfe'),
+  linienKnoepfe: $('linien-knoepfe'),
+  zeile: $('automat-zeile'),
+  faktor: $('faktor-text'),
   gesamt: $('gesamteinsatz'),
   drehen: $('drehen'),
   auto: $('auto'),
@@ -34,11 +38,13 @@ const el = {
 
 let lineBet = Number(localStorage.getItem(BET_KEY));
 if (!LINE_BETS.includes(lineBet)) lineBet = LINE_BETS[0];
+let lines = Number(localStorage.getItem(LINES_KEY));
+if (!LINE_COUNTS.includes(lines)) lines = PAYLINES.length;
 let spinning = false;
 let autoplay = false;
 let lineCycleTimer = null;
 
-const totalBet = () => lineBet * PAYLINES.length;
+const totalBet = () => lineBet * lines;
 const symbolHtml = (id) => `<div class="symbol" data-id="${id}" title="${symbolById(id).name}">${SYMBOL_SVG[id]}</div>`;
 const randomId = () => weightedPick(SYMBOLS).id;
 
@@ -63,6 +69,26 @@ function renderBetButtons() {
   ).join('');
   el.gesamt.textContent = formatMuenzen(totalBet());
 }
+function renderLineButtons() {
+  el.linienKnoepfe.innerHTML = LINE_COUNTS.map(
+    (n) => `<button type="button" class="btn klein${n === lines ? ' aktiv' : ''}" data-lines="${n}">${n}</button>`
+  ).join('');
+  el.gesamt.textContent = formatMuenzen(totalBet());
+  el.zeile.textContent = `★ 5 Walzen · ${lines} ${lines === 1 ? 'Linie' : 'Linien'} ★`;
+  renderPaytable();
+  for (const [i, mini] of [...el.linien.children].entries()) mini.classList.toggle('aus', i >= lines);
+}
+el.linienKnoepfe.addEventListener('click', (e) => {
+  const n = Number(e.target.dataset.lines);
+  if (!n || spinning || autoplay) return;
+  lines = n;
+  localStorage.setItem(LINES_KEY, String(n));
+  clearWinDisplay();
+  el.liste.innerHTML = '';
+  renderLineButtons();
+  updateButtons();
+});
+
 el.knoepfe.addEventListener('click', (e) => {
   const b = Number(e.target.dataset.bet);
   if (!b || spinning || autoplay) return;
@@ -72,10 +98,15 @@ el.knoepfe.addEventListener('click', (e) => {
   updateButtons();
 });
 
-el.tabelle.innerHTML = [...SYMBOLS]
-  .reverse()
-  .map((s) => `<tr><td><span class="sym" title="${s.name}">${SYMBOL_SVG[s.id]}</span></td>${s.pays.map((p) => `<td>${p}</td>`).join('')}</tr>`)
-  .join('');
+const fmtFaktor = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+function renderPaytable() {
+  const f = lineFactor(lines);
+  el.tabelle.innerHTML = [...SYMBOLS]
+    .reverse()
+    .map((s) => `<tr><td><span class="sym" title="${s.name}">${SYMBOL_SVG[s.id]}</span></td>${s.pays.map((p) => `<td>${fmtFaktor.format(p * f)}</td>`).join('')}</tr>`)
+    .join('');
+  el.faktor.textContent = `Auszahlung bei ${lines} ${lines === 1 ? 'Linie' : 'Linien'}: ${Math.round(f * 100)} % (Werte schon eingerechnet, Gewinne werden gerundet).`;
+}
 
 el.linien.innerHTML = PAYLINES.map((line, i) => {
   const cells = [];
@@ -98,7 +129,7 @@ function updateButtons() {
   el.auto.disabled = !affordable && !autoplay;
   el.auto.classList.toggle('aktiv', autoplay);
   el.auto.textContent = autoplay ? 'Stopp' : 'Auto';
-  for (const b of el.knoepfe.querySelectorAll('button')) b.disabled = spinning || autoplay;
+  for (const b of el.automat.querySelectorAll('.einsatz-knoepfe button')) b.disabled = spinning || autoplay;
   if (!spinning && !affordable) {
     setMessage(wallet.canRefill() ? 'Zu wenig Chips. Oben auffüllen!' : 'Zu wenig Chips. Kleineren Einsatz wählen.', 'fehler');
   }
@@ -257,7 +288,7 @@ async function spin() {
   updateButtons();
 
   const grid = spinGrid();
-  const result = evaluateGrid(grid, lineBet);
+  const result = evaluateGrid(grid, lineBet, lines);
   wallet.add(result.total); // sofort gutschreiben, die Anzeige zieht nach
 
   await Promise.all(grid.map((col, r) => animateReel(r, col, 1100 + r * 280)));
@@ -310,4 +341,5 @@ wallet.subscribe(() => {
 });
 
 renderBetButtons();
+renderLineButtons();
 updateButtons();
