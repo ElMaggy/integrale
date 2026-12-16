@@ -6,7 +6,7 @@
 // Spielwert ändert, und lädt dann den ganzen Stand hoch. Beim Öffnen einer Seite (und wenn der
 // Tab wieder sichtbar wird) wird geprüft, ob ein anderes Gerät inzwischen weitergespielt hat.
 
-import { formatMuenzen } from './wallet.js?v=mxq2mo1s';
+import { formatMuenzen } from './wallet.js?v=mxq300j2';
 
 const API = new URL('../api/konto', import.meta.url).href;
 const META_NAME = 'integrale-konto.name';
@@ -128,7 +128,8 @@ function exklusiv(fn) {
 // ---------------------------------------------------------------- Zustand
 
 const zustand = {
-  verfuegbar: false,
+  // Auf Cloudflare gibt es Konten; erst eine klare Antwort "keine Datenbank" blendet den Knopf aus.
+  verfuegbar: MOEGLICH,
   name: null,
   status: 'aus', // aus | ok | laedt | fehler | konflikt
 };
@@ -208,10 +209,13 @@ async function abgleichen() {
   try {
     r = await api('');
   } catch {
-    if (zustand.name) {
-      zustand.status = 'fehler';
-      melden();
-    }
+    r = null;
+  }
+  if (!r || r.status >= 500) {
+    // Server gerade nicht erreichbar: Knopf trotzdem zeigen und gleich noch einmal versuchen.
+    if (zustand.name) zustand.status = 'fehler';
+    melden();
+    setTimeout(abgleichen, 5000);
     return;
   }
   zustand.verfuegbar = r.ok && r.body.online === true;
@@ -350,6 +354,35 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
+const AUGE_AUF =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const AUGE_ZU =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>';
+
+/** Kleines Auge im Passwortfeld, das das Eingegebene sichtbar macht. */
+function augeAnhaengen(input) {
+  const huelle = document.createElement('span');
+  huelle.className = 'konto-pw-feld';
+  input.replaceWith(huelle);
+  huelle.appendChild(input);
+  const auge = document.createElement('button');
+  auge.type = 'button';
+  auge.className = 'konto-auge';
+  const setzen = (sichtbar) => {
+    input.type = sichtbar ? 'text' : 'password';
+    auge.innerHTML = sichtbar ? AUGE_ZU : AUGE_AUF;
+    auge.setAttribute('aria-label', sichtbar ? 'Passwort verbergen' : 'Passwort anzeigen');
+    auge.setAttribute('aria-pressed', String(sichtbar));
+  };
+  // Fokus im Feld lassen, damit die Tastatur auf iPad/Handy offen bleibt.
+  auge.addEventListener('pointerdown', (e) => e.preventDefault());
+  auge.addEventListener('click', () => setzen(input.type === 'password'));
+  setzen(false);
+  huelle.appendChild(auge);
+  // Vor dem Absenden wieder verbergen, damit der Browser das Passwort korrekt speichern kann.
+  input.form?.addEventListener('submit', () => setzen(false), true);
+}
+
 let offen = null;
 function schliessen() {
   offen?.remove();
@@ -367,6 +400,7 @@ function fenster(inhalt, { schliessbar = true } = {}) {
       if (e.target === el) schliessen();
     });
   }
+  for (const input of el.querySelectorAll('input[type=password]')) augeAnhaengen(input);
   document.body.appendChild(el);
   offen = el;
   return el;
