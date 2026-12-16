@@ -1,6 +1,6 @@
 // Oberfläche, Kessel-Animation und Spieltisch für Roulette.
-import { wallet, formatMuenzen } from './wallet.js?v=mxq1i4ss';
-import { WHEEL_ORDER, BETS, colorOf, spinResult, settle } from './roulette-logic.js?v=mxq1i4ss';
+import { wallet, formatMuenzen } from './wallet.js?v=mxq1o489';
+import { WHEEL_ORDER, BETS, colorOf, spinResult, settle } from './roulette-logic.js?v=mxq1o489';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -24,6 +24,7 @@ const el = {
 const CHIP_VALUES = [1, 5, 10, 25, 100, 500];
 const CHIP_KEY = 'integrale.roulette.chip';
 const HIST_KEY = 'integrale.roulette.verlauf';
+const OFFEN_KEY = 'integrale.roulette.offen'; // Runde, deren Ball noch rollt
 let chipValue = Number(localStorage.getItem(CHIP_KEY));
 if (!CHIP_VALUES.includes(chipValue)) chipValue = 10;
 
@@ -36,6 +37,27 @@ let radieren = false;   // Einzeln-löschen-Modus    // Ergebnis der letzten Run
 let verlauf = JSON.parse(localStorage.getItem(HIST_KEY) || '[]').filter((n) => Number.isInteger(n) && n >= 0 && n <= 36);
 
 const totalBets = (b = bets) => Object.values(b).reduce((s, v) => s + v, 0);
+
+// Verrechnet Einsatz und Auszahlung einer Runde in einem Schritt.
+// Erst wenn der Ball liegt, damit das Guthaben das Ergebnis nicht vorher verrät.
+function verrechnen(einsatz, auszahlung) {
+  const netto = auszahlung - einsatz;
+  if (netto > 0) wallet.add(netto);
+  else if (netto < 0 && !wallet.take(-netto)) wallet.take(wallet.get());
+  localStorage.removeItem(OFFEN_KEY);
+}
+
+// Wurde die Seite während einer Drehung verlassen, wird die Runde jetzt verrechnet.
+try {
+  const offen = JSON.parse(localStorage.getItem(OFFEN_KEY) || 'null');
+  if (offen && Number.isFinite(offen.einsatz) && Number.isFinite(offen.auszahlung)) {
+    verrechnen(offen.einsatz, offen.auszahlung);
+  } else {
+    localStorage.removeItem(OFFEN_KEY);
+  }
+} catch {
+  localStorage.removeItem(OFFEN_KEY);
+}
 
 // =====================================================================
 // Kessel (SVG)
@@ -419,7 +441,7 @@ function showResult(n) {
 async function spin() {
   const sum = totalBets();
   if (spinning || sum <= 0) return;
-  if (!wallet.take(sum)) {
+  if (!wallet.canAfford(sum)) {
     el.text.textContent = 'Zu wenig Chips für diesen Einsatz.';
     el.text.className = 'ergebnis-text fehler';
     return;
@@ -434,9 +456,12 @@ async function spin() {
 
   const result = spinResult();
   const res = settle(bets, result);
-  wallet.add(res.total); // Rückzahlung sofort sichern, die Anzeige folgt nach der Animation
+  // Runde vormerken (falls die Seite während der Drehung geschlossen wird),
+  // das Guthaben ändert sich aber erst, wenn der Ball liegt.
+  localStorage.setItem(OFFEN_KEY, JSON.stringify({ einsatz: sum, auszahlung: res.total }));
 
   await animateSpin(result);
+  verrechnen(sum, res.total);
 
   const beschreibung = showResult(result);
   verlauf = [result, ...verlauf].slice(0, 14);
