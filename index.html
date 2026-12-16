@@ -10,12 +10,15 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxq19e5z">
-  <link rel="stylesheet" href="css/style.css?v=mxq19e5z">
-  <script type="module" src="js/header.js?v=mxq19e5z"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq1oehc">
+  <link rel="stylesheet" href="css/style.css?v=mxq1oehc">
+  <script type="module" src="js/header.js?v=mxq1oehc"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq19e5z';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq1oehc';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq1oehc';
     installSymbolDefs();
+    installiereDefs();
+    document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
     document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
   </script>
 </head>
@@ -25,7 +28,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard und Plinko. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -104,6 +107,14 @@
         <div class="text">
           <h2>Plinko</h2>
           <p>Kugel fallen lassen und auf die Ränder hoffen.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="chipfabrik.html">
+        <div class="bild" id="chipfabrik-bild"></div>
+        <div class="text">
+          <h2>Chipfabrik</h2>
+          <p>Klick dich vom Chip-Stapler bis zum Mondcasino.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

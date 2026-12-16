@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chipfabrik · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxq1oehc">
+  <link rel="stylesheet" href="css/style.css?v=mxq1oehc">
+  <link rel="stylesheet" href="css/chipfabrik.css?v=mxq1oehc">
+  <script type="module" src="js/header.js?v=mxq1oehc"></script>
+  <script type="module" src="js/chipfabrik.js?v=mxq1oehc"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="cf-main">
+    <div class="cf-layout">
+      <section class="cf-fabrik" aria-label="Fabrik">
+        <h1 class="cf-titel">Chipfabrik</h1>
+        <div class="cf-zaehler">
+          <div class="cf-chips"><span id="cf-chips">0</span> <small>Chips</small></div>
+          <div class="cf-cps"><span id="cf-cps">0</span> pro Sekunde</div>
+        </div>
+        <button type="button" class="cf-jeton" id="cf-jeton" aria-label="Jeton klicken"></button>
+        <div class="cf-klickwert">Pro Klick: <b id="cf-klickwert">1</b></div>
+        <ul class="cf-buffs" id="cf-buffs" aria-live="polite"></ul>
+      </section>
+
+      <section class="cf-mitte" aria-label="Extras">
+        <nav class="cf-tabs" id="cf-tabs">
+          <button type="button" data-tab="tricks">Kartentricks</button>
+          <button type="button" data-tab="boerse">Chipbörse</button>
+          <button type="button" data-tab="erfolge">Erfolge</button>
+          <button type="button" data-tab="neu">Neueröffnung</button>
+          <button type="button" data-tab="statistik">Statistik</button>
+        </nav>
+        <div class="cf-panel" id="cf-panel"></div>
+      </section>
+
+      <aside class="cf-shop" aria-label="Laden">
+        <div class="cf-shop-kopf">
+          <h2>Upgrades</h2>
+          <button type="button" class="btn klein" id="cf-alle-upgrades">Alle kaufen</button>
+        </div>
+        <div class="cf-upgrades" id="cf-upgrades"></div>
+        <div class="cf-shop-kopf">
+          <h2>Gebäude</h2>
+          <div class="cf-menge" id="cf-menge" role="group" aria-label="Kaufmenge">
+            <button type="button" data-menge="1" class="aktiv">1</button>
+            <button type="button" data-menge="10">10</button>
+            <button type="button" data-menge="100">100</button>
+            <button type="button" data-menge="max">Max</button>
+          </div>
+        </div>
+        <div class="cf-gebaeude" id="cf-gebaeude"></div>
+      </aside>
+    </div>
+
+    <p class="hinweis">
+      Die Chips der Chipfabrik sind eine eigene Spielwährung und haben nichts mit deinem Guthaben zu tun.
+      Der Spielstand wird automatisch auf deinem Gerät gespeichert. Auch wenn die Seite geschlossen ist, läuft die Fabrik langsamer weiter.
+    </p>
+  </main>
+
+  <button type="button" class="cf-klee" id="cf-klee" hidden aria-label="Glücksklee"></button>
+  <a class="cf-minibar" href="#cf-jeton"><b id="cf-mini-chips">0</b> Chips · <span id="cf-mini-cps">0</span>/s</a>
+  <div class="cf-toasts" id="cf-toasts" aria-live="polite"></div>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
