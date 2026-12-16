@@ -10,10 +10,12 @@ import { Registry } from '../server/registry';
 import type { RegistryData, RegistryStore, StoredPlayer } from '../server/registry';
 import type { ServerMessage } from '../src/online/protocol';
 import { BillardRaum, RAUMCODE } from './billard';
+import { kontoAnfrage } from './konto';
+import type { KontoEnv } from './konto';
 
 export { BillardRaum };
 
-export interface Env {
+export interface Env extends KontoEnv {
   HUB: DurableObjectNamespace<PokerHub>;
   /** Online-Billard: ein Durable Object je Raum. Fehlt in der reinen Poker-Konfiguration. */
   BILLARD?: DurableObjectNamespace<BillardRaum>;
@@ -159,6 +161,14 @@ export default {
       return Response.json(parseImpressum(env.IMPRESSUM ?? ''), {
         headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
       });
+    }
+    if (url.pathname === '/api/konto' || url.pathname.startsWith('/api/konto/')) {
+      try {
+        return await kontoAnfrage(request, env, url);
+      } catch (e) {
+        console.error('Konto-Fehler', e);
+        return Response.json({ fehler: 'Serverfehler. Bitte gleich noch einmal versuchen.' }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
+      }
     }
     if (url.pathname.startsWith('/api/')) return new Response('Nicht gefunden.', { status: 404 });
 
