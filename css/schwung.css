@@ -1,0 +1,171 @@
+/* =================== Schwung: eigener heller Pastell-Stil =================== */
+body.sw-seite {
+  --sw-tinte: #23324a;
+  --sw-tinte-2: #4a5a78;
+  --sw-mint: #c9f2e6;
+  --sw-pfirsich: #ffe1cc;
+  --sw-koralle: #ff7a59;
+  --sw-tuerkis: #17a398;
+  --sw-violett: #8b5cf6;
+  --sw-rund: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Varela Round', 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(180deg, #dff6ef 0%, #fdf1e6 100%);
+  color: var(--sw-tinte);
+}
+body.sw-seite::before { display: none; }
+body.sw-seite footer.site { background: #f3ebe2; color: var(--sw-tinte-2); border-top-color: #e6d8c8; }
+
+.sw-main { max-width: 1200px; padding: 0.9rem 0.9rem 1.2rem; font-family: var(--sw-rund); }
+
+.sw-buehne {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, calc(100svh - 150px), 780px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #cfeee6;
+  box-shadow: 0 0 0 3px #fff, 0 18px 40px #23324a2e;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.sw-buehne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Kopfleiste im Spiel */
+.sw-hud {
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  pointer-events: none;
+}
+.sw-hud > * { pointer-events: auto; }
+.sw-knopf {
+  flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: none; background: #ffffffd9; color: var(--sw-tinte);
+  font: 700 1.15rem/1 var(--sw-rund); cursor: pointer;
+  box-shadow: 0 3px 0 #23324a22, 0 4px 12px #23324a1a;
+  display: grid; place-items: center;
+}
+.sw-knopf:active { transform: translateY(2px); box-shadow: 0 1px 0 #23324a22; }
+.sw-levelname {
+  pointer-events: none !important;
+  display: flex; align-items: center; gap: 0.5rem;
+  background: #ffffffd9; border-radius: 99px; padding: 0.3rem 0.9rem 0.3rem 0.35rem;
+  box-shadow: 0 4px 12px #23324a1a; min-width: 0;
+}
+.sw-levelname span {
+  flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sw-koralle); color: #fff; font-weight: 800; font-size: 0.9rem;
+}
+.sw-levelname strong { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw-zeit {
+  pointer-events: none !important;
+  margin-left: auto; text-align: right;
+  background: #ffffffd9; border-radius: 16px; padding: 0.25rem 0.8rem;
+  box-shadow: 0 4px 12px #23324a1a;
+}
+.sw-zeit strong { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sw-zeit span { display: block; font-size: 0.68rem; color: var(--sw-tinte-2); white-space: nowrap; }
+
+/* Start-Hinweis */
+.sw-hinweis {
+  position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+  text-align: center; pointer-events: none; width: min(90%, 460px);
+  transition: opacity 0.25s;
+}
+.sw-hinweis.weg { opacity: 0; }
+.sw-hinweis-gross {
+  display: inline-block; padding: 0.55rem 1.3rem; border-radius: 99px;
+  background: var(--sw-tinte); color: #fff; font-weight: 800; font-size: 1.1rem;
+  box-shadow: 0 6px 18px #23324a44;
+  animation: sw-wippen 1.4s ease-in-out infinite;
+}
+.sw-hinweis-tipp { margin-top: 0.6rem; font-weight: 700; color: var(--sw-tinte); text-shadow: 0 1px 0 #fff; }
+.sw-hinweis-quer { display: none; margin-top: 0.35rem; font-size: 0.8rem; color: var(--sw-tinte-2); }
+@media (orientation: portrait) and (max-width: 600px) { .sw-hinweis-quer { display: block; } }
+@keyframes sw-wippen { 50% { transform: translateY(-5px); } }
+
+/* Fenster (Geschafft, Levelauswahl) */
+.sw-fenster {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: #23324a55; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  padding: 1rem; cursor: default; z-index: 5;
+  animation: sw-ein 0.25s ease-out;
+}
+.sw-fenster[hidden] { display: none; }
+@keyframes sw-ein { from { opacity: 0; } }
+.sw-karte-gross {
+  width: min(100%, 380px); max-height: 100%; overflow: auto;
+  background: #fffdf9; border-radius: 24px; padding: 1.3rem 1.3rem 1rem;
+  text-align: center; box-shadow: 0 20px 50px #23324a55;
+  animation: sw-plopp 0.35s cubic-bezier(.3,1.5,.5,1);
+}
+.sw-karte-gross.breit { width: min(100%, 640px); }
+@keyframes sw-plopp { from { transform: scale(0.85); opacity: 0; } }
+.sw-titel { font-size: 1.8rem; font-weight: 900; color: var(--sw-tinte); letter-spacing: -0.01em; }
+.sw-unter { margin: 0.3rem 0 1rem; color: var(--sw-tinte-2); font-size: 0.92rem; }
+.sw-medaille { font-size: 3.2rem; line-height: 1.2; margin: 0.3rem 0; }
+.sw-medaille small { display: block; font-size: 0.9rem; font-weight: 800; color: var(--sw-tinte-2); }
+.sw-g-zeit span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sw-tinte-2); font-weight: 700; }
+.sw-g-zeit strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.sw-g-info { min-height: 1.3em; margin: 0.3rem 0 0.9rem; font-size: 0.88rem; color: var(--sw-tinte-2); }
+.sw-g-info b { color: var(--sw-tuerkis); }
+.sw-reihe { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.sw-btn {
+  border: none; border-radius: 99px; padding: 0.7rem 1.3rem; cursor: pointer;
+  font: 800 1rem var(--sw-rund); color: #fff; background: var(--sw-koralle);
+  box-shadow: 0 4px 0 #c8553a;
+}
+.sw-btn.zweit { background: #e9eef6; color: var(--sw-tinte); box-shadow: 0 4px 0 #c3ccdb; }
+.sw-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c8553a; }
+.sw-btn.zweit:active { box-shadow: 0 1px 0 #c3ccdb; }
+.sw-link { margin-top: 0.8rem; background: none; border: none; color: var(--sw-tinte-2); font: 700 0.9rem var(--sw-rund); text-decoration: underline; cursor: pointer; }
+
+.sw-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; }
+.sw-level {
+  position: relative; border: none; border-radius: 16px; padding: 0.7rem 0.5rem 0.6rem;
+  background: #eef6f4; color: var(--sw-tinte); cursor: pointer; text-align: center;
+  font: 700 0.82rem var(--sw-rund); box-shadow: 0 3px 0 #cfe0dc;
+}
+.sw-level:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #cfe0dc; }
+.sw-level b { display: block; font-size: 1.5rem; font-weight: 900; color: var(--sw-koralle); }
+.sw-level .sw-l-name { display: block; min-height: 2.2em; line-height: 1.1; }
+.sw-level .sw-l-zeit { display: block; font-size: 0.75rem; color: var(--sw-tinte-2); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.sw-level .sw-l-med { position: absolute; top: 0.3rem; right: 0.4rem; font-size: 1.1rem; }
+.sw-level.aktuell { outline: 3px solid var(--sw-koralle); }
+.sw-level:disabled { opacity: 0.45; cursor: not-allowed; }
+.sw-level:disabled b { color: var(--sw-tinte-2); }
+.sw-summe { margin-top: 0.9rem; font-size: 0.85rem; color: var(--sw-tinte-2); font-weight: 700; }
+
+/* Legende unter dem Spielfeld */
+.sw-legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; justify-content: center; margin: 0.8rem 0 0; font-size: 0.82rem; color: var(--sw-tinte-2); font-weight: 700; }
+.sw-legende span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.sw-legende i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.l-haken { background: #fff; box-shadow: inset 0 0 0 3px var(--sw-tinte); }
+.l-polster { border-radius: 4px !important; background: #34c38f; }
+.l-prall { background: #4c8dff; }
+.l-stachel { border-radius: 0 !important; background: none !important; width: 0 !important; height: 0 !important; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 13px solid #ef4b5c; }
+.l-ziel { background: none; box-shadow: inset 0 0 0 3px var(--sw-violett); }
+@media (hover: none) { .sw-tasten { display: none !important; } }
+
+@media (max-width: 600px) {
+  .sw-main { padding: 0.5rem 0.4rem 0.8rem; }
+  .sw-buehne { border-radius: 16px; height: calc(100svh - 140px); min-height: 300px; }
+  .sw-hud { padding: 0.45rem; gap: 0.35rem; }
+  .sw-knopf { width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+  .sw-levelname strong { font-size: 0.82rem; }
+  .sw-zeit strong { font-size: 1.1rem; }
+  .sw-legende { font-size: 0.75rem; }
+}
+
+/* Karte auf der Startseite */
+.karte .bild svg.schwung-mini { width: 100%; height: 100%; display: block; filter: none; }
+
+/* Handy quer: Spielfeld füllt den Bildschirm, Kopfzeile wird weggescrollt */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.sw-seite header.site { position: relative; }
+  .sw-main { padding: 0.3rem 0.4rem 0.6rem; }
+  .sw-buehne { height: calc(100svh - 0.6rem); min-height: 0; border-radius: 14px; }
+  .sw-hud { padding: 0.35rem; }
+  .sw-knopf { width: 2.1rem; height: 2.1rem; }
+}

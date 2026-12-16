@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik und das Block-Puzzle Tresor.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor und das Schwing-Spiel Schwung.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -30,6 +30,7 @@ node tools/plinko-test.mjs   # Plinko: Auszahlungstabellen und Zufallsverteilung
 node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-Stärken
 node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca. 1 Minute)
 node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simulation
+node tools/schwung-test.mjs  # Schwung: Seilphysik, Polster, Stacheln; ein Such-Bot muss jedes Level lösen
 ```
 
 ## Poker
@@ -96,3 +97,15 @@ Block-Puzzle in `tresor.html`: 8×8-Wand, je drei Teile zum Ziehen (Finger oder 
 werden geknackt, Serien erhöhen den Multiplikator. Logik in `js/tresor-logic.js`, Seite in `js/tresor.js`,
 Aussehen in `css/tresor.css`. Rekord, Statistik und laufende Partie liegen unter `integrale.tresor` und werden
 damit vom Konto-Abgleich automatisch mitgenommen. Kein Einsatz, das Guthaben bleibt unberührt.
+
+## Schwung
+
+Schwing-Spiel in `schwung.html` mit der Figur Flix: Halten (Finger, Maus oder Leertaste) greift den nächsten Haken
+in Reichweite, Loslassen lässt Flix fliegen. Zwölf Levels mit Sprungpolstern, Mauern, Stacheln, Prallkugeln und
+bewegten Haken. Physik mit festem Zeitschritt in `js/schwung-logic.js`, Levels in `js/schwung-levels.js`,
+Darstellung und Steuerung in `js/schwung.js`, eigener heller Stil in `css/schwung.css`.
+Freigeschaltete Levels, Bestzeiten und Medaillen liegen unter `integrale.schwung` und werden mit dem Konto abgeglichen.
+
+Neue oder geänderte Levels mit `node tools/schwung-test.mjs` prüfen: Der Bot sucht per Strahlsuche eine
+Halten/Loslassen-Folge bis ins Ziel und meldet seine Zeit. Die Gold-Zeit eines Levels muss für den Bot erreichbar sein.
+

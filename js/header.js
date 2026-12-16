@@ -1,6 +1,6 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq4d75h';
-import { kontoKnopf, start as kontoStart } from './konto.js?v=mxq4d75h';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq6320g';
+import { kontoKnopf, start as kontoStart } from './konto.js?v=mxq6320g';
 
 // Konto-Abgleich so früh wie möglich starten (beobachtet ab jetzt alle Spielstand-Änderungen).
 kontoStart();
@@ -17,6 +17,7 @@ const LINKS = [
   { href: 'schiffe.html', label: 'Schiffe' },
   { href: 'chipfabrik.html', label: 'Chipfabrik' },
   { href: 'tresor.html', label: 'Tresor' },
+  { href: 'schwung.html', label: 'Schwung' },
 ];
 
 // Links relativ zum Wurzelordner der Seite, damit die Kopfzeile auch unter /poker/ stimmt.
