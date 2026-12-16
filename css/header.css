@@ -165,3 +165,12 @@ header.site .konto-knopf[hidden] { display: none; }
 .konto-wahl { display: grid; gap: 0.7rem; }
 .konto-wahl button { display: grid; gap: 0.2rem; text-align: left; border-radius: 14px; padding: 0.8rem 1rem; }
 .konto-wahl button span { font-weight: 400; font-size: 0.88rem; opacity: 0.85; }
+.konto-pw-feld { position: relative; display: block; }
+.konto-form .konto-pw-feld input { width: 100%; padding-right: 2.9rem; }
+.konto-box .konto-auge {
+  position: absolute; top: 50%; right: 0.35rem; transform: translateY(-50%);
+  width: 2.3rem; height: 2.3rem; display: grid; place-items: center; padding: 0;
+  background: none; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer;
+}
+.konto-box .konto-auge:hover, .konto-box .konto-auge[aria-pressed='true'] { color: var(--gold-hell); }
+.konto-auge svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
