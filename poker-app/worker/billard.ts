@@ -15,6 +15,21 @@ interface Platz {
   ws: WebSocket | null;
 }
 
+/** Chatnachricht im Raum. */
+interface ChatNachricht {
+  id: string;
+  sitz: number;
+  name: string;
+  text: string;
+  zeit: number;
+}
+
+/** So viele Nachrichten merkt sich der Raum (für Wiederverbinden). */
+const CHAT_MERKEN = 60;
+const CHAT_LAENGE = 200;
+/** Höchstens so viele Chatnachrichten je Spieler in 10 Sekunden. */
+const CHAT_PRO_10S = 6;
+
 interface Stand {
   amZug: number;
   sieger: number | null;
@@ -27,6 +42,12 @@ function text(v: unknown, max: number): string {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
+/** Wie text(), aber Zeilenumbrüche und Steuerzeichen werden zu Leerzeichen. */
+function text_(v: unknown, max: number): string {
+  // eslint-disable-next-line no-control-regex
+  return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max) : '';
+}
+
 function istStand(v: unknown): v is Stand {
   if (!v || typeof v !== 'object') return false;
   const s = v as Stand;
@@ -36,6 +57,9 @@ function istStand(v: unknown): v is Stand {
 export class BillardRaum extends DurableObject {
   private plaetze: Platz[] = [];
   private stand: Stand | null = null;
+  private chat: ChatNachricht[] = [];
+  private chatZeiten: number[][] = [[], []];
+  private chatZaehler = 0;
 
   async fetch(request: Request): Promise<Response> {
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
@@ -70,6 +94,8 @@ export class BillardRaum extends DurableObject {
       if (this.plaetze.every((x) => !x.ws)) {
         this.plaetze = [];
         this.stand = null;
+        this.chat = [];
+        this.chatZeiten = [[], []];
       }
     };
     ws.addEventListener('close', weg);
@@ -119,6 +145,7 @@ export class BillardRaum extends DurableObject {
       namen: this.plaetze.map((p) => p.name),
       gegnerOnline: !!andere?.ws,
       stand: this.stand,
+      chat: this.chat,
     });
     this.an(1 - sitz, { t: 'gegner', name, online: true });
     return sitz;
@@ -149,6 +176,31 @@ export class BillardRaum extends DurableObject {
         this.stand = { ...s, sieger: 1 - sitz, meldung: `${name} gibt auf.` };
         this.an(0, { t: 'stand', stand: this.stand });
         this.an(1, { t: 'stand', stand: this.stand });
+        return;
+      }
+      case 'chat': {
+        const text = text_(msg.text, CHAT_LAENGE);
+        if (!text) return;
+        const jetzt = Date.now();
+        const zeiten = (this.chatZeiten[sitz] = this.chatZeiten[sitz].filter((t) => jetzt - t < 10_000));
+        if (zeiten.length >= CHAT_PRO_10S) {
+          this.an(sitz, { t: 'chatFehler', text: 'Nicht so schnell. Warte kurz.' });
+          return;
+        }
+        zeiten.push(jetzt);
+        const n: ChatNachricht = { id: `${jetzt.toString(36)}-${++this.chatZaehler}`, sitz, name: this.plaetze[sitz]?.name ?? 'Spieler', text, zeit: jetzt };
+        this.chat = [...this.chat, n].slice(-CHAT_MERKEN);
+        this.an(0, { t: 'chat', nachricht: n });
+        this.an(1, { t: 'chat', nachricht: n });
+        return;
+      }
+      case 'chatLoeschen': {
+        const n = this.chat.find((x) => x.id === msg.id);
+        // Nur eigene Nachrichten dürfen gelöscht werden.
+        if (!n || n.sitz !== sitz) return;
+        this.chat = this.chat.filter((x) => x !== n);
+        this.an(0, { t: 'chatWeg', id: n.id });
+        this.an(1, { t: 'chatWeg', id: n.id });
         return;
       }
       case 'revanche':

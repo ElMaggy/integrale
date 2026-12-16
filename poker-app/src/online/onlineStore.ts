@@ -9,7 +9,7 @@ import { requestDecision } from '../ai/client';
 import { sayingText } from '../ai/sayings';
 import { fromServer, getLang, t } from '../i18n';
 import { ONLINE_AVAILABLE } from './available';
-import type { ClientMessage, GameUpdate, Identity, LobbyState, ServerMessage, TableSettings } from './protocol';
+import type { ChatMessage, ClientMessage, GameUpdate, Identity, LobbyState, ServerMessage, TableSettings } from './protocol';
 
 const IDENTITY_KEY = 'poker.identity';
 const ASKED_KEY = 'poker.nameAsked';
@@ -57,6 +57,8 @@ interface OnlineStore {
   /** Ende der Bedenkzeit nach der Uhr dieses Browsers. */
   turnEndsAt: number | null;
   reactions: Record<number, string>;
+  /** Chat des aktuellen Tisches. */
+  chat: ChatMessage[];
   reactionsMuted: boolean;
   /** Spieler (Name#123), deren Kurzreaktionen nicht angezeigt werden. */
   mutedPlayers: string[];
@@ -83,6 +85,8 @@ interface OnlineStore {
   rebuy: () => void;
   sitIn: () => void;
   react: (reaction: number) => void;
+  sendChat: (text: string) => void;
+  deleteChat: (id: string) => void;
   toggleReactions: () => void;
   dismissInvite: (code: string) => void;
   clearNotice: () => void;
@@ -117,7 +121,7 @@ export const useOnline = create<OnlineStore>((set, get) => {
 
   const resetTable = () => {
     generation++;
-    set({ lobby: null, update: null, log: [], lastActions: {}, reveal: { board: 0, done: false }, busy: false, turnEndsAt: null, reactions: {} });
+    set({ lobby: null, update: null, log: [], lastActions: {}, reveal: { board: 0, done: false }, busy: false, turnEndsAt: null, reactions: {}, chat: [] });
   };
 
   /** Übernimmt einen Spielstand vom Server; Ereignisse werden wie im Solo-Spiel in Etappen gezeigt. */
@@ -232,6 +236,15 @@ export const useOnline = create<OnlineStore>((set, get) => {
         }, 3500);
         break;
       }
+      case 'chatHistory':
+        set({ chat: m.messages });
+        break;
+      case 'chat':
+        if (!get().chat.some((x) => x.id === m.message.id)) set({ chat: [...get().chat, m.message].slice(-200) });
+        break;
+      case 'chatDeleted':
+        set({ chat: get().chat.filter((x) => x.id !== m.id) });
+        break;
       case 'botTurn': {
         // Der Server lässt die Bots auf einem Gerät rechnen: im Hintergrund entscheiden und den Zug zurückmelden.
         const jobId = m.id;
@@ -304,6 +317,7 @@ export const useOnline = create<OnlineStore>((set, get) => {
     busy: false,
     turnEndsAt: null,
     reactions: {},
+    chat: [],
     reactionsMuted: false,
     mutedPlayers: readJson<string[]>(MUTED_KEY) ?? [],
     toggleMutePlayer: (label) => {
@@ -354,6 +368,8 @@ export const useOnline = create<OnlineStore>((set, get) => {
     rebuy: () => send({ type: 'rebuy' }),
     sitIn: () => send({ type: 'sitIn' }),
     react: (reaction) => send({ type: 'reaction', reaction }),
+    sendChat: (text) => send({ type: 'chat', text }),
+    deleteChat: (id) => send({ type: 'chatDelete', id }),
     toggleReactions: () => set({ reactionsMuted: !get().reactionsMuted, reactions: {} }),
     dismissInvite: (code) => set({ invites: get().invites.filter((i) => i.code !== code) }),
     clearNotice: () => set({ notice: null }),

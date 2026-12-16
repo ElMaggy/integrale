@@ -51,6 +51,19 @@ export interface GameUpdate {
   sittingOut: boolean;
 }
 
+/** Chatnachricht an einem Online-Tisch. */
+export interface ChatMessage {
+  id: string;
+  /** Spieler-ID des Absenders (um eigene Nachrichten zu erkennen). */
+  from: string;
+  /** Name#123 des Absenders. */
+  label: string;
+  text: string;
+  /** Zeitpunkt in Millisekunden. */
+  time: number;
+}
+export const CHAT_MAX_LENGTH = 200;
+
 export const REACTIONS = ['Gut gespielt', 'Puh', 'Glück gehabt', 'Schöne Hand', 'Autsch', 'Danke'];
 /** Dieselben Kurzreaktionen auf Englisch (gleiche Reihenfolge). */
 export const REACTIONS_EN = ['Well played', 'Phew', 'Got lucky', 'Nice hand', 'Ouch', 'Thanks'];
@@ -71,6 +84,9 @@ export type ClientMessage =
   | { type: 'rebuy' }
   | { type: 'sitIn' }
   | { type: 'reaction'; reaction: number }
+  | { type: 'chat'; text: string }
+  /** Eigene Chatnachricht für alle löschen. */
+  | { type: 'chatDelete'; id: string }
   /** Antwort auf eine Bot-Anfrage des Servers (nur wenn der Server die Bots auf einem Gerät rechnen lässt). */
   | { type: 'botAction'; id: number; action: Action }
   /** Lebenszeichen; der Server antwortet mit "pong". */
@@ -85,6 +101,10 @@ export type ServerMessage =
   | { type: 'lobby'; lobby: LobbyState }
   | { type: 'game'; update: GameUpdate }
   | { type: 'reaction'; seat: number; reaction: number }
+  /** Alle gemerkten Chatnachrichten des Tisches (beim Betreten oder Wiederverbinden). */
+  | { type: 'chatHistory'; messages: ChatMessage[] }
+  | { type: 'chat'; message: ChatMessage }
+  | { type: 'chatDeleted'; id: string }
   /** Spruch eines Bots: Nummer aus der gemeinsamen Spruchliste. */
   | { type: 'saying'; seat: number; saying: number }
   | { type: 'left'; reason: string }

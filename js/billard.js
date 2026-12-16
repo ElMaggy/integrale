@@ -1,11 +1,12 @@
 // Billard (8-Ball): Spielablauf, Eingabe, Bot, zu zweit an einem Gerät und online.
-import { wallet, formatMuenzen } from './wallet.js?v=mxpymq7u';
-import { randomInt } from './rng.js?v=mxpymq7u';
-import { Simulation, R, W, H, kopie, platzFrei, zielLinie, gruppeVon } from './billard-physik.js?v=mxpymq7u';
-import { neuesSpiel, auswerten, erlaubteZiele, restKugeln, GRUPPEN_NAME } from './billard-regeln.js?v=mxpymq7u';
-import { botZug } from './billard-bot.js?v=mxpymq7u';
-import { Zeichner, miniKugel } from './billard-zeichnen.js?v=mxpymq7u';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './billard-online.js?v=mxpymq7u';
+import { wallet, formatMuenzen } from './wallet.js?v=mxpzob8t';
+import { randomInt } from './rng.js?v=mxpzob8t';
+import { Simulation, R, W, H, kopie, platzFrei, zielLinie, gruppeVon } from './billard-physik.js?v=mxpzob8t';
+import { neuesSpiel, auswerten, erlaubteZiele, restKugeln, GRUPPEN_NAME } from './billard-regeln.js?v=mxpzob8t';
+import { botZug } from './billard-bot.js?v=mxpzob8t';
+import { Zeichner, miniKugel } from './billard-zeichnen.js?v=mxpzob8t';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './billard-online.js?v=mxpzob8t';
+import { Chat } from './chat.js?v=mxpzob8t';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -386,6 +387,7 @@ function zurLobby() {
     raum.schliessen();
     raum = null;
   }
+  chatWeg();
   clearTimeout(botTimer);
   sim = null;
   stossAnim = null;
@@ -456,6 +458,11 @@ function starteOnline(code, neu) {
   gegnerOnline = false;
   if (raum) raum.schliessen();
   raum = new OnlineRaum(code, meinName, neu, { nachricht: onlineNachricht, status: onlineStatus });
+  chatWeg();
+  chat = new Chat({
+    senden: (text) => raum?.senden({ t: 'chat', text }),
+    loeschen: (id) => raum?.senden({ t: 'chatLoeschen', id }),
+  }).einhaengen();
   history.replaceState(null, '', `${location.pathname}?raum=${code}`);
   sessionStorage.setItem('integrale.billard.raum', JSON.stringify({ code, neu }));
   el.codeAnzeige.textContent = `Raum ${code}`;
@@ -499,10 +506,32 @@ function onlineNeuePartie() {
   nachZug();
 }
 
+// ---------- Chat (nur online) ----------
+let chat = null;
+
+function chatWeg() {
+  chat?.entfernen();
+  chat = null;
+}
+
+function chatNachricht(n) {
+  return { id: n.id, von: n.name, text: n.text, zeit: n.zeit, eigen: n.sitz === meinSitz };
+}
+
 function onlineNachricht(msg) {
   switch (msg.t) {
+    case 'chat':
+      chat?.hinzufuegen(chatNachricht(msg.nachricht));
+      return;
+    case 'chatWeg':
+      chat?.weg(msg.id);
+      return;
+    case 'chatFehler':
+      chat?.hinweis(msg.text);
+      return;
     case 'platz': {
       meinSitz = msg.sitz;
+      chat?.setzen((msg.chat ?? []).map(chatNachricht));
       const andere = msg.namen?.[1 - meinSitz];
       if (andere) gegnerName = andere;
       gegnerOnline = !!msg.gegnerOnline;
