@@ -1,6 +1,6 @@
 // Zeichnet Tisch, Kugeln, Queue und Hilfslinien auf ein Canvas.
 // Auf schmalen Hochkant-Bildschirmen wird der Tisch um 90° gedreht dargestellt.
-import { W, H, R, TASCHEN, BANDEN } from './billard-physik.js?v=mxpzob8t';
+import { W, H, R, TASCHEN, BANDEN } from './billard-physik.js?v=mxq1hsne';
 
 const RAND = 15; // Holzrahmen in cm
 const X0 = -RAND;
