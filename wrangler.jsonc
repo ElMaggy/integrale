@@ -20,5 +20,9 @@
     // "server" = der Server berechnet die Bots (Karten bleiben geheim), "geraet" = ein Mitspieler-Browser rechnet.
     "BOT_RECHNEN": "server"
   },
+  // Vorschau-Builds für Pull Requests (wrangler preview) brauchen eigene Werte.
+  "previews": {
+    "vars": { "BOT_RECHNEN": "server" }
+  },
   "observability": { "enabled": true }
 }
