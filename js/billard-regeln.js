@@ -1,6 +1,6 @@
 // Regeln für 8-Ball (vereinfacht, ohne Taschenansage).
 // Reine Funktionen: aus Spielstand und Stoßergebnis wird der neue Spielstand.
-import { aufbauen, kopie, freierPlatzNahe, gruppeVon, FUSSPUNKT, KOPFPUNKT } from './billard-physik.js?v=mxq1f9ad';
+import { aufbauen, kopie, freierPlatzNahe, gruppeVon, FUSSPUNKT, KOPFPUNKT } from './billard-physik.js?v=mxq1gf8b';
 
 export const GRUPPEN_NAME = { voll: 'Volle', halb: 'Halbe' };
 
