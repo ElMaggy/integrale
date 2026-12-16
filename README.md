@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und das Klickspiel Chipfabrik.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik und das Block-Puzzle Tresor.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -29,6 +29,7 @@ node tools/billard-test.mjs  # Billard: Physik, 8-Ball-Regeln, Bot-Partien
 node tools/plinko-test.mjs   # Plinko: Auszahlungstabellen und Zufallsverteilung
 node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-Stärken
 node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca. 1 Minute)
+node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simulation
 ```
 
 ## Poker
@@ -88,3 +89,10 @@ und beim Zurückwechseln in den Tab wird geprüft, ob ein anderes Gerät weiterg
 dessen Stand eingespielt und die Seite neu geladen. Haben beide Geräte gleichzeitig gespielt, fragt
 die Seite, welcher Stand gilt. Beim Erstellen eines Kontos wird der Stand des Geräts übernommen.
 Auf GitHub Pages gibt es kein Login, dort bleibt alles nur im Browser.
+
+## Tresor
+
+Block-Puzzle in `tresor.html`: 8×8-Wand, je drei Teile zum Ziehen (Finger oder Maus), volle Reihen und Spalten
+werden geknackt, Serien erhöhen den Multiplikator. Logik in `js/tresor-logic.js`, Seite in `js/tresor.js`,
+Aussehen in `css/tresor.css`. Rekord, Statistik und laufende Partie liegen unter `integrale.tresor` und werden
+damit vom Konto-Abgleich automatisch mitgenommen. Kein Einsatz, das Guthaben bleibt unberührt.

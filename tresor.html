@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tresor · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxq4d75h">
+  <link rel="stylesheet" href="css/style.css?v=mxq4d75h">
+  <link rel="stylesheet" href="css/tresor.css?v=mxq4d75h">
+  <script type="module" src="js/header.js?v=mxq4d75h"></script>
+  <script type="module" src="js/tresor.js?v=mxq4d75h"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="tr-main">
+    <div class="tr-layout">
+      <section class="tr-spiel">
+        <div class="tr-anzeige">
+          <div class="tr-wert"><span class="tr-label">Punkte</span><strong id="tr-punkte">0</strong></div>
+          <div class="tr-serie" id="tr-serie" hidden>Serie <strong>×1</strong></div>
+          <div class="tr-wert rechts"><span class="tr-label">♛ Rekord</span><strong id="tr-rekord">0</strong></div>
+        </div>
+
+        <div class="tr-tresor">
+          <div class="tr-feld" id="tr-feld" aria-label="Tresor-Raster 8 mal 8"></div>
+          <div class="tr-effekte" id="tr-effekte" aria-hidden="true"></div>
+          <div class="tr-ende" id="tr-ende" hidden>
+            <div class="tr-ende-box">
+              <div class="tr-ende-titel">Tresor voll!</div>
+              <div class="tr-ende-text">Keins der Teile passt mehr.</div>
+              <div class="tr-ende-punkte"><span class="tr-label">Punkte</span><strong id="tr-ende-punkte">0</strong></div>
+              <div class="tr-ende-rekord" id="tr-ende-rekord"></div>
+              <button type="button" class="btn gold" id="tr-nochmal">Nochmal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tr-ablage" id="tr-ablage" aria-label="Teile zum Ablegen">
+          <div class="tr-platz" data-i="0"></div>
+          <div class="tr-platz" data-i="1"></div>
+          <div class="tr-platz" data-i="2"></div>
+        </div>
+      </section>
+
+      <aside class="panel tr-seite">
+        <div class="tr-knoepfe">
+          <button type="button" class="btn klein" id="tr-neu">Neues Spiel</button>
+          <button type="button" class="btn klein" id="tr-ton" title="Ton an/aus">🔊</button>
+        </div>
+        <dl class="tr-statistik">
+          <div><dt>Partien</dt><dd id="st-partien">0</dd></div>
+          <div><dt>Linien geknackt</dt><dd id="st-linien">0</dd></div>
+          <div><dt>Längste Serie</dt><dd id="st-serie">0</dd></div>
+          <div><dt>Schnitt</dt><dd id="st-schnitt">–</dd></div>
+        </dl>
+        <h2>So geht's</h2>
+        <p class="klein-text">
+          Zieh die drei Teile von unten in die Tresorwand. Ist eine Reihe oder Spalte voll, wird sie geknackt und verschwindet.
+          Mehrere Linien auf einmal bringen deutlich mehr Punkte. Knackst du in mehreren Zügen hintereinander Linien, steigt die Serie
+          und damit der Multiplikator. Ein Zug ohne Linie beendet die Serie. Räumst du die ganze Wand leer, gibt es 300 Extrapunkte.
+          Neue Teile kommen erst, wenn alle drei abgelegt sind. Passt keins mehr, ist die Partie vorbei.
+        </p>
+        <p class="klein-text">Rekord und laufende Partie werden gespeichert, mit Konto auch geräteübergreifend.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
