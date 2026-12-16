@@ -1,6 +1,6 @@
 // Schiffe versenken: Draufsicht der Schiffe als SVG, für jeden Typ eigen.
 // Gezeichnet waagerecht mit dem Bug nach rechts, 100 Einheiten je Feld. Hochkant wird gedreht (Bug nach unten).
-import { FLOTTE } from './schiffe-regeln.js?v=mxq4bvim';
+import { FLOTTE } from './schiffe-regeln.js?v=mxq4d75h';
 
 /** Rumpf von oben: hinten stumpf, vorne spitz. b = halbe Breite (Mitte bei y = 50). */
 function rumpf(W, b, spitze = 70) {
