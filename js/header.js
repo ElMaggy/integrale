@@ -1,5 +1,5 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq1gf8b';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxq1gxii';
 
 const LINKS = [
   { href: 'index.html', label: 'Start' },
