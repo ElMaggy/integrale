@@ -1,7 +1,7 @@
 // Spiellogik für Plinko: Auszahlungstabellen und Fallweg der Kugel.
 // Der Weg wird vorab mit dem Zufallsgenerator des Geräts bestimmt (pro Reihe 50 % links, 50 % rechts),
 // die Animation zeichnet ihn danach nur nach. Dadurch ist jede Kugel fair und unabhängig.
-import { randomInt } from './rng.js?v=mxq2f7mz';
+import { randomInt } from './rng.js?v=mxq2fc4t';
 
 export const REIHEN = [8, 12, 16];
 export const RISIKEN = ['niedrig', 'mittel', 'hoch'];

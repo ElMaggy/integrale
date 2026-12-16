@@ -6,6 +6,22 @@
   gap: 1.25rem;
   align-items: start;
 }
+.cf-layout { grid-template-areas: 'fabrik mitte shop'; }
+.cf-layout[data-pos='mitte'] { grid-template-columns: minmax(0, 1fr) 320px 360px; grid-template-areas: 'mitte fabrik shop'; }
+.cf-layout[data-pos='rechts'] { grid-template-columns: minmax(0, 1fr) 360px 320px; grid-template-areas: 'mitte shop fabrik'; }
+.cf-fabrik { grid-area: fabrik; }
+.cf-mitte { grid-area: mitte; }
+.cf-shop { grid-area: shop; }
+
+/* Umschalter für die Lage des Jeton-Felds */
+.cf-lage-zeile { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.cf-lage { display: flex; gap: 2px; background: #00000066; border: 1px solid var(--line); border-radius: 8px; padding: 2px; z-index: 2; }
+.cf-lage button { width: 38px; height: 28px; padding: 3px; border: 0; border-radius: 6px; background: none; cursor: pointer; display: flex; gap: 2px; }
+.cf-lage button i { flex: 1; border-radius: 2px; background: #ffffff30; }
+.cf-lage button i.an { background: var(--gold); }
+.cf-lage button.aktiv { background: #ffffff1a; }
+.cf-lage button:hover i:not(.an) { background: #ffffff55; }
+
 .cf-layout > section, .cf-layout > aside {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--line);
@@ -320,15 +336,16 @@
 
 /* ---------- Kleinere Bildschirme ---------- */
 @media (max-width: 1150px) {
-  .cf-layout { grid-template-columns: 300px minmax(0, 1fr); }
-  .cf-fabrik { grid-column: 1; grid-row: 1 / span 2; }
-  .cf-shop { grid-column: 2; grid-row: 1; }
-  .cf-mitte { grid-column: 2; grid-row: 2; }
+  .cf-layout, .cf-layout[data-pos='mitte'] { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: 'fabrik shop' 'fabrik mitte'; }
+  .cf-layout[data-pos='rechts'] { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: 'shop fabrik' 'mitte fabrik'; }
+  .cf-layout .cf-mitte { align-self: start; }
+  .cf-lage [data-pos='mitte'] { display: none; }
 }
 @media (max-width: 720px) {
   .cf-main { padding: 0.8rem 0.6rem 2rem; }
   .cf-layout { grid-template-columns: 1fr; gap: 0.8rem; }
-  .cf-fabrik, .cf-shop, .cf-mitte { grid-column: auto; grid-row: auto; }
+  .cf-layout, .cf-layout[data-pos] { grid-template-columns: 1fr; grid-template-areas: 'fabrik' 'shop' 'mitte'; }
+  .cf-lage-zeile { display: none; }
   .cf-fabrik { position: static; }
   .cf-jeton { width: min(200px, 55vw); }
   .cf-titel { font-size: 1.5rem; }

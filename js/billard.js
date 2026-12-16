@@ -1,12 +1,12 @@
 // Billard (8-Ball): Spielablauf, Eingabe, Bot, zu zweit an einem Gerät und online.
-import { wallet, formatMuenzen } from './wallet.js?v=mxq2f7mz';
-import { randomInt } from './rng.js?v=mxq2f7mz';
-import { Simulation, R, W, H, kopie, platzFrei, zielLinie, gruppeVon } from './billard-physik.js?v=mxq2f7mz';
-import { neuesSpiel, auswerten, erlaubteZiele, restKugeln, GRUPPEN_NAME } from './billard-regeln.js?v=mxq2f7mz';
-import { botZug } from './billard-bot.js?v=mxq2f7mz';
-import { Zeichner, miniKugel } from './billard-zeichnen.js?v=mxq2f7mz';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './billard-online.js?v=mxq2f7mz';
-import { Chat } from './chat.js?v=mxq2f7mz';
+import { wallet, formatMuenzen } from './wallet.js?v=mxq2fc4t';
+import { randomInt } from './rng.js?v=mxq2fc4t';
+import { Simulation, R, W, H, kopie, platzFrei, zielLinie, gruppeVon } from './billard-physik.js?v=mxq2fc4t';
+import { neuesSpiel, auswerten, erlaubteZiele, restKugeln, GRUPPEN_NAME } from './billard-regeln.js?v=mxq2fc4t';
+import { botZug } from './billard-bot.js?v=mxq2fc4t';
+import { Zeichner, miniKugel } from './billard-zeichnen.js?v=mxq2fc4t';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './billard-online.js?v=mxq2fc4t';
+import { Chat } from './chat.js?v=mxq2fc4t';
 
 const $ = (id) => document.getElementById(id);
 const el = {
