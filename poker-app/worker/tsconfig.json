@@ -12,5 +12,5 @@
     "noEmit": true,
     "types": ["@cloudflare/workers-types", "node"]
   },
-  "include": ["index.ts", "billard.ts", "konto.ts"]
+  "include": ["index.ts", "billard.ts", "schiffe.ts", "konto.ts"]
 }

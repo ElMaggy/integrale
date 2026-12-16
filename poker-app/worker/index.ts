@@ -12,13 +12,16 @@ import type { ServerMessage } from '../src/online/protocol';
 import { BillardRaum, RAUMCODE } from './billard';
 import { kontoAnfrage } from './konto';
 import type { KontoEnv } from './konto';
+import { SchiffeRaum } from './schiffe';
 
-export { BillardRaum };
+export { BillardRaum, SchiffeRaum };
 
 export interface Env extends KontoEnv {
   HUB: DurableObjectNamespace<PokerHub>;
   /** Online-Billard: ein Durable Object je Raum. Fehlt in der reinen Poker-Konfiguration. */
   BILLARD?: DurableObjectNamespace<BillardRaum>;
+  /** Online-Schiffe-versenken: ein Durable Object je Raum. */
+  SCHIFFE?: DurableObjectNamespace<SchiffeRaum>;
   ASSETS: Fetcher;
   /** Inhalt der Datei impressum.txt, als geheimer Wert hinterlegt (steht nicht im Repository). */
   IMPRESSUM?: string;
@@ -155,6 +158,17 @@ export default {
       const raum = (url.searchParams.get('raum') ?? '').toUpperCase();
       if (!RAUMCODE.test(raum)) return new Response('Ungültiger Raumcode.', { status: 400 });
       return env.BILLARD.get(env.BILLARD.idFromName(`billard-${raum}`)).fetch(request);
+    }
+
+    if (url.pathname === '/schiffe-ws' || url.pathname === '/api/schiffe') {
+      if (!env.SCHIFFE) return new Response('Nicht gefunden.', { status: 404 });
+      if (url.pathname === '/api/schiffe') {
+        return Response.json({ online: true }, { headers: { 'Cache-Control': 'no-store' } });
+      }
+      if (!fremdeHerkunftOk(request, url)) return new Response('Fremde Herkunft.', { status: 403 });
+      const raum = (url.searchParams.get('raum') ?? '').toUpperCase();
+      if (!RAUMCODE.test(raum)) return new Response('Ungültiger Raumcode.', { status: 400 });
+      return env.SCHIFFE.get(env.SCHIFFE.idFromName(`schiffe-${raum}`)).fetch(request);
     }
 
     if (url.pathname === '/api/impressum') {

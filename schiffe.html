@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schiffe versenken · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxq2mo1s">
+  <link rel="stylesheet" href="css/style.css?v=mxq2mo1s">
+  <link rel="stylesheet" href="css/chat.css?v=mxq2mo1s">
+  <script type="module" src="js/header.js?v=mxq2mo1s"></script>
+  <script type="module" src="js/schiffe.js?v=mxq2mo1s"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="bil-main sv-main">
+    <!-- Auswahl des Spielmodus -->
+    <section class="bil-lobby" id="sv-lobby">
+      <div class="bil-kopf">
+        <h1>Schiffe versenken</h1>
+        <p>Stell deine Flotte auf und versenke die gegnerischen Schiffe, bevor es deine trifft.</p>
+      </div>
+
+      <div class="panel sv-regelwahl">
+        <span class="label">Regeln</span>
+        <label class="sv-haken"><input type="checkbox" id="sv-regel-abstand" checked> Schiffe dürfen sich nicht berühren</label>
+        <label class="sv-haken"><input type="checkbox" id="sv-regel-nochmal" checked> Nach einem Treffer nochmal schießen</label>
+      </div>
+
+      <div class="bil-modi">
+        <div class="panel bil-modus">
+          <h2>Gegen den Computer</h2>
+          <div class="bil-feld">
+            <span class="label">Stärke</span>
+            <div class="einsatz-knoepfe" id="sv-staerke">
+              <button type="button" class="btn klein" data-wert="leicht">Leicht</button>
+              <button type="button" class="btn klein aktiv" data-wert="mittel">Mittel</button>
+              <button type="button" class="btn klein" data-wert="schwer">Schwer</button>
+            </div>
+          </div>
+          <div class="bil-feld">
+            <span class="label">Einsatz (Gewinn ×2)</span>
+            <div class="einsatz-knoepfe" id="sv-einsatz">
+              <button type="button" class="btn klein aktiv" data-wert="0">Ohne</button>
+              <button type="button" class="btn klein" data-wert="25">25</button>
+              <button type="button" class="btn klein" data-wert="50">50</button>
+              <button type="button" class="btn klein" data-wert="100">100</button>
+              <button type="button" class="btn klein" data-wert="250">250</button>
+            </div>
+          </div>
+          <button type="button" class="btn gold" id="sv-start-bot">Spiel starten</button>
+        </div>
+
+        <div class="panel bil-modus">
+          <h2>Zu zweit an diesem Gerät</h2>
+          <div class="bil-feld">
+            <label class="label" for="sv-name1">Spieler 1</label>
+            <input class="bil-eingabe" id="sv-name1" maxlength="16" value="Spieler 1">
+          </div>
+          <div class="bil-feld">
+            <label class="label" for="sv-name2">Spieler 2</label>
+            <input class="bil-eingabe" id="sv-name2" maxlength="16" value="Spieler 2">
+          </div>
+          <p class="bil-klein">Das Gerät wird nach jedem Zug weitergegeben, die Flotten bleiben dabei verdeckt.</p>
+          <button type="button" class="btn gold" id="sv-start-lokal">Spiel starten</button>
+        </div>
+
+        <div class="panel bil-modus" id="sv-online-panel">
+          <h2>Online mit Freunden</h2>
+          <div class="bil-feld">
+            <label class="label" for="sv-name-online">Dein Name</label>
+            <input class="bil-eingabe" id="sv-name-online" maxlength="16" placeholder="Name">
+          </div>
+          <button type="button" class="btn gold" id="sv-raum-neu">Raum erstellen</button>
+          <div class="bil-feld bil-beitreten">
+            <label class="label" for="sv-code">Raumcode</label>
+            <div class="bil-zeile">
+              <input class="bil-eingabe bil-code" id="sv-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
+              <button type="button" class="btn" id="sv-beitreten">Beitreten</button>
+            </div>
+          </div>
+          <p class="bil-klein" id="sv-online-info"></p>
+        </div>
+      </div>
+
+      <div class="panel bil-regeln">
+        <h2>So wird gespielt</h2>
+        <ul>
+          <li><strong>Flotte:</strong> Flugzeugträger (5), Schlachtschiff (4), Kreuzer (3), U-Boot (3) und Zerstörer (2) auf einem Feld von 10 × 10.</li>
+          <li><strong>Aufstellen:</strong> Schiff unten antippen, dann ein Feld wählen. „Drehen“ (oder Taste R) stellt es quer oder hochkant. Ein gesetztes Schiff nimmst du durch Antippen wieder hoch. „Zufällig“ stellt alles auf einmal auf.</li>
+          <li><strong>Schießen:</strong> Abwechselnd ein Feld im gegnerischen Gewässer antippen. ○ ist Wasser, ✸ ein Treffer. Sind alle Felder eines Schiffs getroffen, ist es versenkt.</li>
+          <li><strong>Regeln:</strong> Wer alle Schiffe des Gegners versenkt, gewinnt. Ohne Berühren-Regel dürfen Schiffe direkt nebeneinander liegen. Beim Online-Spiel gelten die Regeln dessen, der den Raum erstellt.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Das Spiel -->
+    <section class="sv-spiel" id="sv-spiel" hidden>
+      <div class="bil-anzeige">
+        <div class="bil-spieler sv-spieler" id="sv-sp0"><div class="bil-name"></div><div class="bil-gruppe"></div><div class="sv-flotte-mini"></div></div>
+        <div class="bil-mitte">
+          <div class="bil-code-anzeige" id="sv-code-anzeige" hidden></div>
+        </div>
+        <div class="bil-spieler sv-spieler rechts" id="sv-sp1"><div class="bil-name"></div><div class="bil-gruppe"></div><div class="sv-flotte-mini"></div></div>
+      </div>
+
+      <div class="bj-meldung bil-meldung" id="sv-meldung" aria-live="polite"></div>
+
+      <div class="sv-bretter" id="sv-bretter">
+        <div class="sv-seite sv-ziel" id="sv-seite-ziel">
+          <div class="sv-titel">Gegnerische Gewässer</div>
+          <div class="sv-brett-box" id="sv-brett-ziel"></div>
+        </div>
+        <div class="sv-seite sv-heim" id="sv-seite-heim">
+          <div class="sv-titel" id="sv-titel-heim">Deine Flotte</div>
+          <div class="sv-brett-box" id="sv-brett-heim"></div>
+          <div class="sv-dock" id="sv-dock"></div>
+        </div>
+      </div>
+
+      <div class="bil-steuerung sv-steuerung">
+        <div class="sv-setzen-knoepfe" id="sv-setzen-knoepfe">
+          <button type="button" class="btn klein" id="sv-drehen">⟲ Drehen</button>
+          <button type="button" class="btn klein" id="sv-zufall">🎲 Zufällig</button>
+          <button type="button" class="btn klein" id="sv-leeren">Leeren</button>
+          <button type="button" class="btn gold" id="sv-fertig">Fertig</button>
+          <button type="button" class="btn klein" id="sv-aendern" hidden>Aufstellung ändern</button>
+        </div>
+        <div class="bil-menue">
+          <button type="button" class="btn klein bil-ton" id="sv-ton" title="Ton an/aus">🔊</button>
+          <button type="button" class="btn klein" id="sv-aufgeben">Aufgeben</button>
+          <button type="button" class="btn klein" id="sv-zurueck">Menü</button>
+        </div>
+      </div>
+    </section>
+    <div class="sv-overlay" id="sv-overlay" hidden></div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>

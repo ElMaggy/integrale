@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard und Plinko mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und Chipfabrik mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxq2hv3a">
-  <link rel="stylesheet" href="css/style.css?v=mxq2hv3a">
-  <script type="module" src="js/header.js?v=mxq2hv3a"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq2mo1s">
+  <link rel="stylesheet" href="css/style.css?v=mxq2mo1s">
+  <script type="module" src="js/header.js?v=mxq2mo1s"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq2hv3a';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq2hv3a';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq2mo1s';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq2mo1s';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -28,7 +28,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -107,6 +107,21 @@
         <div class="text">
           <h2>Plinko</h2>
           <p>Kugel fallen lassen und auf die Ränder hoffen.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="schiffe.html">
+        <div class="bild schiffe-bild">
+          <div class="schiffe-raster">
+            <span class="sv-k wasser"></span><span></span><span class="sv-k treffer"></span><span></span>
+            <span></span><span class="sv-k treffer"></span><span></span><span class="sv-k wasser"></span>
+            <span></span><span></span><span></span><span></span>
+            <svg class="sv-svg schiffe-rumpf" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="rumpf" d="M12 32 Q12 24 24 24 L220 24 Q278 26 294 50 Q278 74 220 76 L24 76 Q12 76 12 68 Z"/><path class="deck" d="M12 38 Q12 30 24 30 L214 30 Q278 32 294 50 Q278 68 214 70 L24 70 Q12 70 12 62 Z"/><rect class="rohr" x="205" y="44.4" width="30" height="3.2" rx="1.2"/><rect class="rohr" x="205" y="52.4" width="30" height="3.2" rx="1.2"/><circle class="turm" cx="205" cy="50" r="11"/><circle class="turm-licht" cx="202" cy="47" r="4"/><rect class="rohr" x="30" y="44.4" width="30" height="3.2" rx="1.2"/><rect class="rohr" x="30" y="52.4" width="30" height="3.2" rx="1.2"/><circle class="turm" cx="60" cy="50" r="11"/><circle class="turm-licht" cx="63" cy="47" r="4"/><rect class="aufbau" x="114" y="37" width="60" height="26" rx="5"/><ellipse class="schlot" cx="99" cy="50" rx="8" ry="6.5"/><ellipse class="schlot-loch" cx="99" cy="50" rx="4.5" ry="3.4"/><ellipse class="schlot" cx="192" cy="50" rx="8" ry="6.5"/><ellipse class="schlot-loch" cx="192" cy="50" rx="4.5" ry="3.4"/></svg>
+          </div>
+        </div>
+        <div class="text">
+          <h2>Schiffe versenken</h2>
+          <p>Flotte aufstellen und zielen: gegen den Bot, zu zweit oder online mit Chat.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>
