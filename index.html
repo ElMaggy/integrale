@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker und Billard mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard und Plinko mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxpzob8t">
-  <link rel="stylesheet" href="css/style.css?v=mxpzob8t">
-  <script type="module" src="js/header.js?v=mxpzob8t"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq118za">
+  <link rel="stylesheet" href="css/style.css?v=mxq118za">
+  <script type="module" src="js/header.js?v=mxq118za"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxpzob8t';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq118za';
     installSymbolDefs();
     document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
   </script>
@@ -25,7 +25,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker und Billard. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard und Plinko. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -88,6 +88,22 @@
         <div class="text">
           <h2>Billard</h2>
           <p>8-Ball-Pool gegen den Bot, zu zweit oder online.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="plinko.html">
+        <div class="bild">
+          <div class="plinko-mini">
+            <span class="kugel"></span>
+            <div class="reihe"><i></i><i></i><i></i></div>
+            <div class="reihe"><i></i><i></i><i></i><i></i></div>
+            <div class="reihe"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="faecher"><b style="background:#dc1834"></b><b style="background:#e65a3c"></b><b style="background:#ef9a49"></b><b style="background:#f5c542"></b><b style="background:#ef9a49"></b><b style="background:#e65a3c"></b><b style="background:#dc1834"></b></div>
+          </div>
+        </div>
+        <div class="text">
+          <h2>Plinko</h2>
+          <p>Kugel fallen lassen und auf die Ränder hoffen.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>
