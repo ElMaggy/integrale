@@ -1005,3 +1005,73 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
   box-shadow: inset -6px -8px 14px #0008, inset 5px 5px 10px #fff6, 0 8px 16px #000a; margin: 0 -6px;
 }
 .karte .bild .billard-kugel b { background: #fffdf6; color: #111; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-family: Arial, sans-serif; }
+
+/* =================== Plinko =================== */
+.pl-main { max-width: 1180px; }
+.pl-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.25rem; align-items: start; }
+.pl-brett-box {
+  position: relative;
+  border-radius: var(--radius);
+  border: 2px solid var(--gold-dunkel);
+  background:
+    radial-gradient(600px 380px at 50% 0%, #6a0d2833, transparent 70%),
+    linear-gradient(180deg, #1a0710, #0d0307);
+  box-shadow: inset 0 0 40px #000c, 0 0 0 4px #00000066, 0 10px 30px #000a;
+  padding: 0.4rem 0;
+  overflow: hidden;
+}
+.pl-brett-box canvas { display: block; width: 100%; }
+.pl-verlauf {
+  position: absolute; top: 0.6rem; right: 0.6rem; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+}
+.pl-pille {
+  font-size: 0.72rem; font-weight: 800; padding: 0.12rem 0.5rem; border-radius: 99px; text-align: center; min-width: 3.4rem;
+  background: #00000099; border: 1px solid var(--line); color: var(--muted);
+  animation: aufploppen 0.35s cubic-bezier(.3,1.6,.5,1);
+}
+.pl-pille:nth-child(n+7) { opacity: 0.55; }
+.pl-pille.mittel { color: var(--gold-hell); border-color: var(--gold-dunkel); }
+.pl-pille.gut { color: #3a2200; background: var(--gold-grad); border-color: #fff3c4; }
+.pl-pille.top { color: #fff; background: linear-gradient(180deg, #ff4d5e, #a0001a); border-color: #ffd0d6; box-shadow: 0 0 12px #ff4d5e; }
+
+.pl-steuerung { display: flex; flex-direction: column; gap: 1rem; position: relative; }
+.pl-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.45rem; font-weight: 700; }
+.pl-einsatz { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: #00000066; border: 1px solid var(--gold-dunkel); border-radius: 99px; padding: 0.3rem; }
+.pl-einsatz .btn { min-width: 2.8rem; background: #00000055; border-color: var(--gold-dunkel); }
+.pl-einsatz-wert { font-size: 1.25rem; color: var(--gold-hell); display: flex; align-items: center; gap: 0.35rem; }
+.pl-chips { margin-top: 0.7rem; justify-content: space-between; gap: 0.2rem; flex-wrap: nowrap; }
+.pl-chips .chip { width: 38px; height: 38px; font-size: 0.78rem; flex: none; }
+.pl-segment { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.pl-segment .btn { flex: 1; background: #00000055; border-color: var(--gold-dunkel); }
+.pl-segment .btn.aktiv { background: var(--gold-grad); border-color: #fff3c4; color: #3a2200; }
+.pl-segment .btn.pl-stopp { background: var(--danger); border-color: #fff; color: #fff; flex: 1 1 100%; }
+.pl-los { width: 100%; }
+.pl-meldung { font-size: 0.85rem; }
+.pl-statistik { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+.pl-statistik div { background: #00000055; border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 0.6rem; }
+.pl-statistik dt { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.pl-statistik dd { margin: 0.1rem 0 0; font-weight: 800; color: var(--gold-hell); }
+.pl-ton { position: absolute; bottom: 0.6rem; left: 0.6rem; background: #00000088; border-color: var(--gold-dunkel); z-index: 1; }
+.pl-regeln { margin-top: 1.25rem; }
+.pl-regeln .klein-text { margin: 0; }
+
+@media (max-width: 860px) {
+  .pl-layout { grid-template-columns: 1fr; }
+  .pl-main { padding: 0.8rem 0.5rem 2rem; }
+  .pl-steuerung { gap: 0.8rem; padding: 0.9rem; }
+  .pl-los { order: -1; }
+  .pl-statistik dd { font-size: 0.9rem; }
+  .pl-ton { bottom: auto; top: 0.4rem; left: auto; right: 0.4rem; padding: 0.2rem 0.5rem; }
+  .pl-verlauf { flex-direction: row; top: 0.4rem; left: 0.4rem; right: 3rem; flex-wrap: nowrap; overflow: hidden; }
+  .pl-pille { min-width: 0; font-size: 0.65rem; }
+  .pl-pille:nth-child(n+7) { display: none; }
+}
+
+/* Startseite: Plinko-Karte */
+.karte .bild .plinko-mini { display: grid; justify-items: center; gap: 7px; position: relative; padding-top: 4px; }
+.karte .bild .plinko-mini .reihe { display: flex; gap: 14px; }
+.karte .bild .plinko-mini .reihe i { width: 7px; height: 7px; border-radius: 50%; background: #e9dcc4; display: block; }
+.karte .bild .plinko-mini .kugel { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #ff4d5e 50%, #8b0a1e); box-shadow: 0 0 12px #ff4d5e; top: 14px; left: calc(50% + 4px); }
+.karte .bild .plinko-mini .faecher { display: flex; gap: 3px; margin-top: 2px; }
+.karte .bild .plinko-mini .faecher b { width: 18px; height: 12px; border-radius: 3px; }
