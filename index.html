@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko und Schiffe versenken mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und Chipfabrik mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxq1o0ex">
-  <link rel="stylesheet" href="css/style.css?v=mxq1o0ex">
-  <script type="module" src="js/header.js?v=mxq1o0ex"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxq1t54b">
+  <link rel="stylesheet" href="css/style.css?v=mxq1t54b">
+  <script type="module" src="js/header.js?v=mxq1t54b"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq1o0ex';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxq1t54b';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxq1t54b';
     installSymbolDefs();
+    installiereDefs();
+    document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
     document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
   </script>
 </head>
@@ -25,7 +28,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko und Schiffe versenken. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und die Chipfabrik. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -119,6 +122,14 @@
         <div class="text">
           <h2>Schiffe versenken</h2>
           <p>Flotte aufstellen und zielen: gegen den Bot, zu zweit oder online mit Chat.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="chipfabrik.html">
+        <div class="bild" id="chipfabrik-bild"></div>
+        <div class="text">
+          <h2>Chipfabrik</h2>
+          <p>Klick dich vom Chip-Stapler bis zum Mondcasino.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

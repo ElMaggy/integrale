@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko und Schiffe versenken.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken und das Klickspiel Chipfabrik.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -28,6 +28,7 @@ node tools/roulette-test.mjs # Roulette-Wetten und Auszahlungen
 node tools/billard-test.mjs  # Billard: Physik, 8-Ball-Regeln, Bot-Partien
 node tools/plinko-test.mjs   # Plinko: Auszahlungstabellen und Zufallsverteilung
 node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-Stärken
+node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca. 1 Minute)
 ```
 
 ## Poker
