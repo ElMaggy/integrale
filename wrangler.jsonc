@@ -1,4 +1,4 @@
-// Cloudflare: die ganze Seite (dist-site/) plus Poker-Online-Server in einem Worker.
+// Cloudflare: die ganze Seite (dist-site/) plus Online-Server für Poker und Billard in einem Worker.
 // Bauen: node tools/build-site.mjs · Veröffentlichen: npx wrangler deploy (oder automatisch über Cloudflare Builds).
 {
   "$schema": "poker-app/node_modules/wrangler/config-schema.json",
@@ -10,12 +10,18 @@
     "directory": "./dist-site",
     "binding": "ASSETS",
     // Nur Server-Pfade laufen durch den Worker, alles andere wird direkt als Datei ausgeliefert.
-    "run_worker_first": ["/ws", "/api/*"]
+    "run_worker_first": ["/ws", "/billard-ws", "/api/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "HUB", "class_name": "PokerHub" }]
+    "bindings": [
+      { "name": "HUB", "class_name": "PokerHub" },
+      { "name": "BILLARD", "class_name": "BillardRaum" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerHub"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["PokerHub"] },
+    { "tag": "v2", "new_sqlite_classes": ["BillardRaum"] }
+  ],
   "vars": {
     // "server" = der Server berechnet die Bots (Karten bleiben geheim), "geraet" = ein Mitspieler-Browser rechnet.
     "BOT_RECHNEN": "server"

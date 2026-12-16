@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack und Roulette mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker und Billard mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxom4fh4">
-  <link rel="stylesheet" href="css/style.css?v=mxom4fh4">
-  <script type="module" src="js/header.js?v=mxom4fh4"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxpyggoe">
+  <link rel="stylesheet" href="css/style.css?v=mxpyggoe">
+  <script type="module" src="js/header.js?v=mxpyggoe"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxom4fh4';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxpyggoe';
     installSymbolDefs();
     document.getElementById('slots-bild').innerHTML = ['cherry', 'seven', 'bell'].map((id) => SYMBOL_SVG[id]).join('');
   </script>
@@ -25,7 +25,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara und Poker. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker und Billard. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -76,6 +76,18 @@
         <div class="text">
           <h2>Poker</h2>
           <p>Texas Hold'em gegen Bots, Turniere und Pokerschule.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="billard.html">
+        <div class="bild">
+          <span class="billard-kugel" style="background:linear-gradient(180deg,#f8f5ea 0 24%,#d4211c 24% 76%,#f8f5ea 76%);transform:rotate(-10deg)"><b>11</b></span>
+          <span class="billard-kugel" style="background:#111;width:66px;height:66px;z-index:1"><b>8</b></span>
+          <span class="billard-kugel" style="background:#f2c200;transform:rotate(10deg)"><b>1</b></span>
+        </div>
+        <div class="text">
+          <h2>Billard</h2>
+          <p>8-Ball-Pool gegen den Bot, zu zweit oder online.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

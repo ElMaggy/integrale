@@ -1,11 +1,11 @@
 // Oberfläche und Animation des Slot-Automaten.
-import { wallet, formatMuenzen } from './wallet.js?v=mxom4fh4';
-import { weightedPick } from './rng.js?v=mxom4fh4';
-import { SYMBOL_SVG, installSymbolDefs } from './symbols.js?v=mxom4fh4';
+import { wallet, formatMuenzen } from './wallet.js?v=mxpyggoe';
+import { weightedPick } from './rng.js?v=mxpyggoe';
+import { SYMBOL_SVG, installSymbolDefs } from './symbols.js?v=mxpyggoe';
 import {
   REELS, ROWS, SYMBOLS, PAYLINES, LINE_BETS,
   spinGrid, evaluateGrid, symbolById,
-} from './slots-logic.js?v=mxom4fh4';
+} from './slots-logic.js?v=mxpyggoe';
 
 installSymbolDefs();
 

@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara und Poker.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker und Billard.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -25,6 +25,7 @@ node tools/version.mjs     # Versionsnummer an CSS/JS hängen, damit Browser kei
 node tools/slots-test.mjs   # Linienbewertung
 node tools/slots-sim.mjs    # Auszahlungsquote per Simulation (aktuell ca. 96 %)
 node tools/roulette-test.mjs # Roulette-Wetten und Auszahlungen
+node tools/billard-test.mjs  # Billard: Physik, 8-Ball-Regeln, Bot-Partien
 ```
 
 ## Poker
@@ -40,7 +41,17 @@ cd poker-app && npm test    # Poker-Tests
 Die Poker-Bankroll ist das gemeinsame integrale-Guthaben (`poker-app/src/state/wallet.ts`).
 Online-Tische brauchen den Spielserver (`poker-app/server`, `poker-app/worker`) und sind auf GitHub Pages ausgeblendet.
 
-## Cloudflare (mit Online-Poker)
+## Billard
+
+8-Ball-Pool in `billard.html`: Physik (`js/billard-physik.js`), Regeln (`js/billard-regeln.js`), Bot
+(`js/billard-bot.js`) und Zeichnung (`js/billard-zeichnen.js`) laufen komplett im Browser.
+Modi: gegen den Bot (mit optionalem Einsatz, Gewinn ×2), zu zweit an einem Gerät und online.
+
+Online-Räume laufen über den Cloudflare-Worker (`poker-app/worker/billard.ts`, Durable Object `BillardRaum`,
+eins je 4-stelligem Raumcode). Wer stößt, rechnet den Stoß und schickt Stoß und neuen Spielstand,
+der Gegner spielt denselben Stoß ab. Auf GitHub Pages ist Online ausgeblendet (`/api/billard` fehlt dort).
+
+## Cloudflare (mit Online-Poker und Online-Billard)
 
 Die ganze Seite läuft als ein Cloudflare Worker (`wrangler.jsonc`): Dateien aus `dist-site/` plus der
 Poker-Online-Server (Durable Object `PokerHub`). GitHub Pages bleibt parallel bestehen, dort ohne Online-Tische.

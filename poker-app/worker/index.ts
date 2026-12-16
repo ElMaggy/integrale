@@ -9,9 +9,14 @@ import { parseImpressum } from '../server/impressum';
 import { Registry } from '../server/registry';
 import type { RegistryData, RegistryStore, StoredPlayer } from '../server/registry';
 import type { ServerMessage } from '../src/online/protocol';
+import { BillardRaum, RAUMCODE } from './billard';
+
+export { BillardRaum };
 
 export interface Env {
   HUB: DurableObjectNamespace<PokerHub>;
+  /** Online-Billard: ein Durable Object je Raum. Fehlt in der reinen Poker-Konfiguration. */
+  BILLARD?: DurableObjectNamespace<BillardRaum>;
   ASSETS: Fetcher;
   /** Inhalt der Datei impressum.txt, als geheimer Wert hinterlegt (steht nicht im Repository). */
   IMPRESSUM?: string;
@@ -119,23 +124,35 @@ export class PokerHub extends DurableObject<Env> {
   }
 }
 
+/** Nur Verbindungen von der eigenen Seite annehmen. */
+function fremdeHerkunftOk(request: Request, url: URL): boolean {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  try {
+    return new URL(origin).host === url.host;
+  } catch {
+    return false;
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === '/ws') {
-      // Nur Verbindungen von der eigenen Seite annehmen.
-      const origin = request.headers.get('Origin');
-      if (origin) {
-        let host = '';
-        try {
-          host = new URL(origin).host;
-        } catch {
-          host = '';
-        }
-        if (host !== url.host) return new Response('Fremde Herkunft.', { status: 403 });
-      }
+      if (!fremdeHerkunftOk(request, url)) return new Response('Fremde Herkunft.', { status: 403 });
       return env.HUB.get(env.HUB.idFromName('hub')).fetch(request);
+    }
+
+    if (url.pathname === '/billard-ws' || url.pathname === '/api/billard') {
+      if (!env.BILLARD) return new Response('Nicht gefunden.', { status: 404 });
+      if (url.pathname === '/api/billard') {
+        return Response.json({ online: true }, { headers: { 'Cache-Control': 'no-store' } });
+      }
+      if (!fremdeHerkunftOk(request, url)) return new Response('Fremde Herkunft.', { status: 403 });
+      const raum = (url.searchParams.get('raum') ?? '').toUpperCase();
+      if (!RAUMCODE.test(raum)) return new Response('Ungültiger Raumcode.', { status: 400 });
+      return env.BILLARD.get(env.BILLARD.idFromName(`billard-${raum}`)).fetch(request);
     }
 
     if (url.pathname === '/api/impressum') {
