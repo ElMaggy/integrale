@@ -1,5 +1,5 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxpy7ye5';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxpymq7u';
 
 const LINKS = [
   { href: 'index.html', label: 'Start' },
@@ -8,6 +8,7 @@ const LINKS = [
   { href: 'roulette.html', label: 'Roulette' },
   { href: 'baccara.html', label: 'Baccara' },
   { href: 'poker/', label: 'Poker' },
+  { href: 'billard.html', label: 'Billard' },
 ];
 
 // Links relativ zum Wurzelordner der Seite, damit die Kopfzeile auch unter /poker/ stimmt.

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billard · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxpymq7u">
+  <link rel="stylesheet" href="css/style.css?v=mxpymq7u">
+  <script type="module" src="js/header.js?v=mxpymq7u"></script>
+  <script type="module" src="js/billard.js?v=mxpymq7u"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="bil-main">
+    <!-- Auswahl des Spielmodus -->
+    <section class="bil-lobby" id="bil-lobby">
+      <div class="bil-kopf">
+        <h1>Billard</h1>
+        <p>8-Ball-Pool: Spiele deine Gruppe (Volle oder Halbe) ab und versenke zum Schluss die 8.</p>
+      </div>
+
+      <div class="bil-modi">
+        <div class="panel bil-modus">
+          <h2>Gegen den Computer</h2>
+          <div class="bil-feld">
+            <span class="label">Stärke</span>
+            <div class="einsatz-knoepfe" id="bil-staerke">
+              <button type="button" class="btn klein" data-wert="leicht">Leicht</button>
+              <button type="button" class="btn klein aktiv" data-wert="mittel">Mittel</button>
+              <button type="button" class="btn klein" data-wert="schwer">Schwer</button>
+            </div>
+          </div>
+          <div class="bil-feld">
+            <span class="label">Einsatz (Gewinn ×2)</span>
+            <div class="einsatz-knoepfe" id="bil-einsatz">
+              <button type="button" class="btn klein aktiv" data-wert="0">Ohne</button>
+              <button type="button" class="btn klein" data-wert="25">25</button>
+              <button type="button" class="btn klein" data-wert="50">50</button>
+              <button type="button" class="btn klein" data-wert="100">100</button>
+              <button type="button" class="btn klein" data-wert="250">250</button>
+            </div>
+          </div>
+          <button type="button" class="btn gold" id="bil-start-bot">Spiel starten</button>
+        </div>
+
+        <div class="panel bil-modus">
+          <h2>Zu zweit an diesem Gerät</h2>
+          <div class="bil-feld">
+            <label class="label" for="bil-name1">Spieler 1</label>
+            <input class="bil-eingabe" id="bil-name1" maxlength="16" value="Spieler 1">
+          </div>
+          <div class="bil-feld">
+            <label class="label" for="bil-name2">Spieler 2</label>
+            <input class="bil-eingabe" id="bil-name2" maxlength="16" value="Spieler 2">
+          </div>
+          <button type="button" class="btn gold" id="bil-start-lokal">Spiel starten</button>
+        </div>
+
+        <div class="panel bil-modus" id="bil-online-panel">
+          <h2>Online mit Freunden</h2>
+          <div class="bil-feld">
+            <label class="label" for="bil-name-online">Dein Name</label>
+            <input class="bil-eingabe" id="bil-name-online" maxlength="16" placeholder="Name">
+          </div>
+          <button type="button" class="btn gold" id="bil-raum-neu">Raum erstellen</button>
+          <div class="bil-feld bil-beitreten">
+            <label class="label" for="bil-code">Raumcode</label>
+            <div class="bil-zeile">
+              <input class="bil-eingabe bil-code" id="bil-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
+              <button type="button" class="btn" id="bil-beitreten">Beitreten</button>
+            </div>
+          </div>
+          <p class="bil-klein" id="bil-online-info"></p>
+        </div>
+      </div>
+
+      <div class="panel bil-regeln">
+        <h2>So wird gespielt</h2>
+        <ul>
+          <li><strong>Zielen:</strong> Auf den Tisch tippen oder klicken und ziehen. Mit ◀ ▶ fein ausrichten (am Computer auch mit den Pfeiltasten).</li>
+          <li><strong>Stoßen:</strong> Kraft am Regler wählen, dann „Stoß“ (oder Leertaste). Mit dem Effet-Ball unten setzt du Nachläufer oder Rückläufer.</li>
+          <li><strong>Gruppen:</strong> Wer nach dem Anstoß zuerst eine Kugel versenkt, spielt diese Gruppe (Volle 1–7 oder Halbe 9–15).</li>
+          <li><strong>Fouls:</strong> Weiße versenkt, nichts oder zuerst eine fremde Kugel getroffen, oder danach keine Bande berührt. Der Gegner bekommt dann die Weiße in die Hand und darf sie frei hinlegen.</li>
+          <li><strong>Die 8:</strong> Erst nach der eigenen Gruppe versenken. Fällt sie zu früh oder zusammen mit der Weißen, ist die Partie verloren. Eine Ansage der Tasche ist nicht nötig.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Das Spiel -->
+    <section class="bil-spiel" id="bil-spiel" hidden>
+      <div class="bil-anzeige">
+        <div class="bil-spieler" id="bil-sp0"><div class="bil-name"></div><div class="bil-gruppe"></div><div class="bil-kugeln"></div></div>
+        <div class="bil-mitte">
+          <div class="bil-code-anzeige" id="bil-code-anzeige" hidden></div>
+        </div>
+        <div class="bil-spieler rechts" id="bil-sp1"><div class="bil-name"></div><div class="bil-gruppe"></div><div class="bil-kugeln"></div></div>
+      </div>
+
+      <div class="bj-meldung bil-meldung" id="bil-meldung" aria-live="polite"></div>
+
+      <div class="bil-tisch-box" id="bil-tisch-box">
+        <canvas id="bil-canvas" aria-label="Billardtisch"></canvas>
+        <div class="bil-overlay" id="bil-overlay" hidden></div>
+      </div>
+
+      <div class="bil-steuerung" id="bil-steuerung">
+        <div class="bil-kraft">
+          <label class="label" for="bil-kraft">Kraft <strong id="bil-kraft-wert">40</strong></label>
+          <input type="range" id="bil-kraft" min="3" max="100" value="40">
+        </div>
+        <div class="bil-effet">
+          <span class="label">Effet</span>
+          <div class="bil-effet-ball" id="bil-effet" title="Nachläufer (oben) oder Rückläufer (unten)"><span></span></div>
+        </div>
+        <div class="bil-fein">
+          <button type="button" class="btn klein" id="bil-links" title="Fein nach links">◀</button>
+          <button type="button" class="btn klein" id="bil-rechts" title="Fein nach rechts">▶</button>
+        </div>
+        <button type="button" class="btn dreh-knopf" id="bil-stoss">STOSS</button>
+        <div class="bil-menue">
+          <button type="button" class="btn klein bil-ton" id="bil-ton" title="Ton an/aus">🔊</button>
+          <button type="button" class="btn klein" id="bil-aufgeben">Aufgeben</button>
+          <button type="button" class="btn klein" id="bil-zurueck">Menü</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
