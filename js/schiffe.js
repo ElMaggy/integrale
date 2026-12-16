@@ -1,13 +1,14 @@
 // Schiffe versenken: Aufstellen, Schießen, Bot, zu zweit an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxq1t54b';
-import { randomInt } from './rng.js?v=mxq1t54b';
+import { wallet, formatMuenzen } from './wallet.js?v=mxq2f7mz';
+import { randomInt } from './rng.js?v=mxq2f7mz';
 import {
   FLOTTE, GROESSE, SPALTEN, STANDARD_REGELN, felder, passt, zufallsFlotte, neuesBrett, schiessen,
   naechsterAmZug, sicht, sicherFrei, feldName, istVersenkt,
-} from './schiffe-regeln.js?v=mxq1t54b';
-import { botSchuss } from './schiffe-bot.js?v=mxq1t54b';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxq1t54b';
-import { Chat } from './chat.js?v=mxq1t54b';
+} from './schiffe-regeln.js?v=mxq2f7mz';
+import { schiffSvg } from './schiffe-grafik.js?v=mxq2f7mz';
+import { botSchuss } from './schiffe-bot.js?v=mxq2f7mz';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxq2f7mz';
+import { Chat } from './chat.js?v=mxq2f7mz';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -171,7 +172,7 @@ const heim = baueBrett($('sv-brett-heim'));
 function schiffHtml(s, klasse) {
   const w = (s.quer ? s.laenge : 1) * 10;
   const h = (s.quer ? 1 : s.laenge) * 10;
-  return `<div class="sv-schiff ${s.quer ? 'quer' : 'hoch'} ${klasse}" style="left:${s.x * 10}%;top:${s.y * 10}%;width:${w}%;height:${h}%;--l:${s.laenge}"><i></i></div>`;
+  return `<div class="sv-schiff ${s.quer ? 'quer' : 'hoch'} ${klasse}" style="left:${s.x * 10}%;top:${s.y * 10}%;width:${w}%;height:${h}%">${schiffSvg(s.typ, s.quer)}</div>`;
 }
 
 /** Zeichnet ein Brett. schiffe: [{ ...schiff, klasse }], schuesse: Feld-Liste, besitzer: Sitz (für Animationen). */
@@ -291,21 +292,21 @@ function anzeigen() {
   if (setzen) {
     const r = aktiveRegeln();
     const schiffe = [];
-    aufstellung.plaziert.forEach((s, i) => s && schiffe.push({ ...s, klasse: `gesetzt${i === aufstellung.auswahl ? ' gewaehlt' : ''}` }));
+    aufstellung.plaziert.forEach((s, i) => s && schiffe.push({ ...s, typ: i, klasse: `gesetzt${i === aufstellung.auswahl ? ' gewaehlt' : ''}` }));
     const k = kandidat();
     if (k) {
       const andere = aufstellung.plaziert.filter((s, i) => s && i !== aufstellung.auswahl);
-      schiffe.push({ ...k, klasse: passt(k, andere, r.abstand) ? 'vorschau' : 'vorschau nein' });
+      schiffe.push({ ...k, typ: aufstellung.auswahl, klasse: passt(k, andere, r.abstand) ? 'vorschau' : 'vorschau nein' });
     }
     malen(heim, { schiffe, besitzer: v.ich });
     heim.feld.classList.add('setzbar');
   } else {
     heim.feld.classList.remove('setzbar');
-    const schiffe = v.eigen ? v.eigen.schiffe.map((s, i) => ({ ...s, klasse: istVersenkt(v.eigen, i) ? 'versenkt' : '' })) : [];
+    const schiffe = v.eigen ? v.eigen.schiffe.map((s, i) => ({ ...s, typ: i, klasse: istVersenkt(v.eigen, i) ? 'versenkt' : '' })) : [];
     malen(heim, { schiffe, schuesse: v.eigen?.schuesse, besitzer: v.ich });
   }
   if (v.gegner) {
-    const schiffe = v.gegner.versenkt.filter(Boolean).map((s) => ({ ...s, klasse: s.versenkt ? 'versenkt' : 'aufgedeckt' }));
+    const schiffe = v.gegner.versenkt.map((s, i) => s && { ...s, typ: i }).filter(Boolean).map((s) => ({ ...s, klasse: s.versenkt ? 'versenkt' : 'aufgedeckt' }));
     malen(ziel, {
       schiffe,
       schuesse: v.gegner.schuesse,
@@ -332,7 +333,7 @@ function dockMalen() {
     const k = ['sv-dock-schiff'];
     if (aufstellung.plaziert[i]) k.push('gesetzt');
     if (i === aufstellung.auswahl) k.push('gewaehlt');
-    return `<button type="button" class="${k.join(' ')}" data-i="${i}"><span class="sv-dock-rumpf" style="--l:${t.laenge}"></span><span class="sv-dock-name">${t.name} (${t.laenge})</span></button>`;
+    return `<button type="button" class="${k.join(' ')}" data-i="${i}"><span class="sv-dock-rumpf" style="--l:${t.laenge}">${schiffSvg(i, true)}</span><span class="sv-dock-name">${t.name} (${t.laenge})</span></button>`;
   }).join('');
 }
 

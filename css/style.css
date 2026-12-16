@@ -1150,25 +1150,30 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
 @keyframes svKnallGross { 0% { transform: scale(0.2); opacity: 1; } 50% { opacity: 1; } 100% { transform: scale(4.5); opacity: 0; } }
 
 .sv-schiff { position: absolute; transition: left 0.12s, top 0.12s; }
-.sv-schiff i {
-  position: absolute; inset: 11%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #e3e9ee, #9aa7b2 45%, #5c6873 75%, #3c4650);
-  box-shadow: 0 3px 6px #000a, inset 0 1px 0 #fff8;
-}
-.sv-schiff.hoch i { background: linear-gradient(90deg, #e3e9ee, #9aa7b2 45%, #5c6873 75%, #3c4650); }
-.sv-schiff i::before {
-  content: ''; position: absolute; border-radius: 3px; background: #46525c; box-shadow: inset 0 1px 0 #ffffff44;
-}
-.sv-schiff.quer i::before { left: calc(50% - 10% * 5 / var(--l)); width: calc(20% * 5 / var(--l)); top: 30%; bottom: 30%; }
-.sv-schiff.hoch i::before { top: calc(50% - 10% * 5 / var(--l)); height: calc(20% * 5 / var(--l)); left: 30%; right: 30%; }
-.sv-schiff.versenkt i { background: linear-gradient(180deg, #6b3a32, #3a1712 60%, #200a07); box-shadow: 0 0 10px #ff4b2a66; }
-.sv-schiff.versenkt i::before { background: #1a0805; }
-.sv-schiff.aufgedeckt i { opacity: 0.55; outline: 2px dashed #ffe9a3aa; outline-offset: 1px; }
-.sv-schiff.gewaehlt i { box-shadow: 0 0 0 3px var(--gold), 0 0 16px #f5c542aa; }
-.sv-schiff.vorschau i { background: #5dff8a77; box-shadow: 0 0 0 2px #5dff8a; }
-.sv-schiff.vorschau.nein i { background: #ff6b6b77; box-shadow: 0 0 0 2px var(--danger); }
-.sv-schiff.vorschau i::before { display: none; }
+.sv-schiff .sv-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 3px #000c); }
+.sv-svg .rumpf { fill: #7d8994; stroke: #2c343b; stroke-width: 2; }
+.sv-svg .deck { fill: #a9b4bd; }
+.sv-svg .flugdeck { fill: #4a535b; }
+.sv-svg .markierung { stroke: #f4f1e6; stroke-width: 2.4; fill: none; }
+.sv-svg .aufbau { fill: #d9dfe4; stroke: #3d464e; stroke-width: 1.5; }
+.sv-svg .aufbau-hell { fill: #eef2f5; }
+.sv-svg .turm { fill: #5f6a74; stroke: #2c343b; stroke-width: 1.5; }
+.sv-svg .turm-licht { fill: #8d99a3; }
+.sv-svg .rohr { fill: #3a434b; }
+.sv-svg .schlot { fill: #3a434b; }
+.sv-svg .schlot-loch { fill: #111; }
+.sv-svg .flieger { fill: #e4e8ec; stroke: #39424a; stroke-width: 1; }
+.sv-svg .uboot { fill: #3c4650; stroke: #1b2228; stroke-width: 2; }
+.sv-svg .uboot-licht { fill: #5d6974; }
+.sv-svg .uboot-turm { fill: #262e35; stroke: #11161a; stroke-width: 1.5; }
+.sv-svg .sehrohr { fill: #c8102e; }
+.sv-svg .ruder { fill: #2a3239; }
+.sv-schiff.versenkt .sv-svg { filter: drop-shadow(0 0 6px #ff4b2a88) sepia(0.8) saturate(2.2) hue-rotate(-25deg) brightness(0.55); }
+.sv-schiff.aufgedeckt .sv-svg { opacity: 0.6; }
+.sv-schiff.aufgedeckt { outline: 2px dashed #ffe9a3aa; outline-offset: -3px; border-radius: 8px; }
+.sv-schiff.gewaehlt .sv-svg { filter: drop-shadow(0 0 3px var(--gold)) drop-shadow(0 0 8px #f5c542aa); }
+.sv-schiff.vorschau .sv-svg { opacity: 0.8; filter: drop-shadow(0 0 4px #5dff8a) sepia(1) saturate(3) hue-rotate(60deg); }
+.sv-schiff.vorschau.nein .sv-svg { filter: drop-shadow(0 0 4px var(--danger)) sepia(1) saturate(5) hue-rotate(-40deg); }
 
 .sv-banner {
   position: absolute; left: 50%; top: 50%; z-index: 4; pointer-events: none;
@@ -1195,7 +1200,8 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
 .sv-dock-schiff.gewaehlt { border-color: var(--gold); box-shadow: 0 0 12px #f5c54277; background: #f5c54222; }
 .sv-dock-schiff.gesetzt { opacity: 0.45; }
 .sv-dock-schiff.gesetzt .sv-dock-name::after { content: ' ✓'; color: var(--win); }
-.sv-dock-rumpf { width: calc(var(--l) * 16px); height: 12px; border-radius: 999px; background: linear-gradient(180deg, #e3e9ee, #9aa7b2 45%, #4c5863); box-shadow: 0 2px 4px #0009; }
+.sv-dock-rumpf { width: calc(var(--l) * 20px); height: 20px; display: block; }
+.sv-dock-rumpf .sv-svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 2px #000a); }
 .sv-dock-name { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 
 .sv-steuerung { gap: 0.8rem; }
@@ -1218,7 +1224,7 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
   .sv-heim .sv-brett-box { width: 72%; margin: 0 auto; }
   .sv-bretter.aufstellen .sv-heim .sv-brett-box { width: 100%; }
   .sv-brett { font-size: 0.62rem; grid-template-columns: 1.3em 1fr; grid-template-rows: 1.3em auto; }
-  .sv-dock-rumpf { width: calc(var(--l) * 11px); height: 10px; }
+  .sv-dock-rumpf { width: calc(var(--l) * 14px); height: 14px; }
   .sv-dock-schiff { padding: 0.35rem 0.5rem; }
   .sv-setzen-knoepfe { flex: 1 1 100%; }
 }
@@ -1229,4 +1235,4 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
 .schiffe-raster span { position: relative; border-right: 1px solid #9fd4ff22; border-bottom: 1px solid #9fd4ff22; }
 .schiffe-raster .sv-k.wasser::after { content: ''; position: absolute; inset: 32%; border-radius: 50%; border: 2px solid #d9efffcc; }
 .schiffe-raster .sv-k.treffer::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, #fff6cf 0 14%, #ffc23a 28%, #f0521e 52%, #a5100c 66%, transparent 72%); }
-.schiffe-rumpf { position: absolute; left: 4px; top: 73px; width: 94px; height: 22px; border-radius: 999px; background: linear-gradient(180deg, #e3e9ee, #9aa7b2 45%, #4c5863); box-shadow: 0 4px 10px #000a; }
+.schiffe-rumpf { position: absolute; left: 2px; top: 69px; width: 100px; height: 32px; filter: drop-shadow(0 4px 4px #000c); }
