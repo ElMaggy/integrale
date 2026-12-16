@@ -1,6 +1,6 @@
 // Chipfabrik: Oberfläche des Klickspiels.
-import * as L from './chipfabrik-logic.js?v=mxq1zoz7';
-import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq1zoz7';
+import * as L from './chipfabrik-logic.js?v=mxq2cwun';
+import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq2cwun';
 
 const KEY = 'integrale.chipfabrik';
 const f = L.formatZahl;
@@ -136,6 +136,24 @@ function zeichneBuffs() {
     if (li) li.querySelector('u').style.width = `${Math.max(0, Math.min(1, (b.ende - now) / b.dauer)) * 100}%`;
   });
 }
+
+// ---------------------------------------------------------------- Lage des Jeton-Felds
+const LAGE_KEY = 'integrale.chipfabrik.lage';
+function setzeLage(pos) {
+  if (!['links', 'mitte', 'rechts'].includes(pos)) pos = 'links';
+  $('cf-layout').dataset.pos = pos;
+  for (const b of $('cf-lage').children) b.classList.toggle('aktiv', b.dataset.pos === pos);
+  try {
+    localStorage.setItem(LAGE_KEY, pos);
+  } catch {
+    /* egal */
+  }
+}
+$('cf-lage').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) setzeLage(b.dataset.pos);
+});
+setzeLage(localStorage.getItem(LAGE_KEY));
 
 // ---------------------------------------------------------------- Gebäude
 let menge = '1';
