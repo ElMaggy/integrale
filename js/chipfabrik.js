@@ -1,6 +1,6 @@
 // Chipfabrik: Oberfläche des Klickspiels.
-import * as L from './chipfabrik-logic.js?v=mxq1oehc';
-import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq1oehc';
+import * as L from './chipfabrik-logic.js?v=mxq1zoz7';
+import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq1zoz7';
 
 const KEY = 'integrale.chipfabrik';
 const f = L.formatZahl;
@@ -182,7 +182,7 @@ function zeichneGebaeude() {
     b.classList.toggle('versteckt', !sichtbar);
     b.classList.toggle('teuer', preis > s.chips);
     b.querySelector('.name').textContent = sichtbar ? g.name : '???';
-    b.querySelector('.preis span').textContent = (anzahl > 1 ? `${anzahl}× ` : '') + f(preis);
+    b.querySelector('.preis span').textContent = (anzahl > 1 ? `${anzahl} Stück: ` : '') + f(preis);
     b.querySelector('.anzahl').textContent = n || '';
     const je = L.proStueck(s, id) * gm;
     b.querySelector('.prod').textContent = sichtbar
