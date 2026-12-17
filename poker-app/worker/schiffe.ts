@@ -2,6 +2,7 @@
 // Anders als beim Billard rechnet hier der Server: Er kennt beide Flotten, prüft jeden Schuss
 // und schickt jedem Spieler nur, was er sehen darf. So kann niemand die gegnerische Flotte auslesen.
 import { DurableObject } from 'cloudflare:workers';
+import { raumLaden, raumSichern, leerHalten, wiederDa, leerenRaumLoeschen } from './raumspeicher';
 import {
   FLOTTE,
   STANDARD_REGELN,
@@ -74,6 +75,23 @@ export class SchiffeRaum extends DurableObject {
   private chatZeiten: number[][] = [[], []];
   private chatZaehler = 0;
 
+  constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
+    super(ctx, env);
+    ctx.blockConcurrencyWhile(() => raumLaden(ctx, this));
+  }
+
+  /** Raum speichern, damit er einen Neustart des Servers übersteht. */
+  private sichern() {
+    raumSichern(this.ctx, this, [
+      'plaetze', 'regeln', 'phase', 'bretter', 'amZug', 'anfang', 'sieger', 'meldung', 'letzter', 'schussNr', 'revanche', 'chat', 'chatZaehler',
+    ]);
+  }
+
+  /** Lange niemand verbunden: Raum löschen, damit der Code wieder frei wird. */
+  async alarm() {
+    if (await leerenRaumLoeschen(this.ctx, this)) this.zuruecksetzen();
+  }
+
   async fetch(request: Request): Promise<Response> {
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
       return new Response('Hier wird eine WebSocket-Verbindung erwartet.', { status: 426 });
@@ -95,6 +113,7 @@ export class SchiffeRaum extends DurableObject {
       if (!msg || typeof msg !== 'object') return;
       if (msg.t === 'hallo') sitz = this.hallo(ws, msg);
       else if (sitz >= 0 && this.plaetze[sitz]?.ws === ws) this.nachricht(sitz, msg);
+      this.sichern();
     });
     const weg = () => {
       if (sitz < 0) return;
@@ -103,7 +122,8 @@ export class SchiffeRaum extends DurableObject {
         p.ws = null;
         this.allenZustand();
       }
-      if (this.plaetze.every((x) => !x.ws)) this.zuruecksetzen();
+      // Leerer Raum: erst nach einer Weile vergessen (Tablets trennen bei Bildschirm aus).
+      if (this.plaetze.every((x) => !x.ws)) leerHalten(this.ctx);
     };
     ws.addEventListener('close', weg);
     ws.addEventListener('error', weg);
@@ -130,6 +150,7 @@ export class SchiffeRaum extends DurableObject {
     const id = text(msg.id, 64);
     const name = text(msg.name, 20) || 'Gast';
     if (!id) return -1;
+    wiederDa(this.ctx);
     let sitz = this.plaetze.findIndex((p) => p.id === id);
     if (sitz < 0) {
       const fehler = (code: string, t: string) => {
