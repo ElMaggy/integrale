@@ -1,6 +1,6 @@
 // Schwung: Darstellung, Steuerung (Finger, Maus, Leertaste), Levelauswahl und Speichern.
-import { LEVELS } from './schwung-levels.js?v=mxq6320g';
-import { SCHRITT, RADIUS, REICHWEITE, neuerLauf, schritt, naechsterHaken, hakenPos, medaille } from './schwung-logic.js?v=mxq6320g';
+import { LEVELS } from './schwung-levels.js?v=mxraanc9';
+import { SCHRITT, RADIUS, REICHWEITE, neuerLauf, schritt, naechsterHaken, hakenPos, medaille } from './schwung-logic.js?v=mxraanc9';
 
 const KEY = 'integrale.schwung';
 const $ = (id) => document.getElementById(id);
