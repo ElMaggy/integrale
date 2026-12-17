@@ -1,11 +1,11 @@
 // Sudoku: Seite, Eingabe, Notizen, Rückgängig, Prüfen, Hinweise, Speichern.
-import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrhc28g';
-import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrhc28g';
-import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrhc28g';
-import { randomInt } from './rng.js?v=mxrhc28g';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrhc28g';
-import { Chat } from './chat.js?v=mxrhc28g';
-import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrhc28g';
+import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrj86u6';
+import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrj86u6';
+import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrj86u6';
+import { randomInt } from './rng.js?v=mxrj86u6';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrj86u6';
+import { Chat } from './chat.js?v=mxrj86u6';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrj86u6';
 
 setzeZufall(randomInt);
 

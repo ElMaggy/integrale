@@ -1,6 +1,6 @@
 // Schiffe versenken: der Computergegner.
 // Er sieht nur, was ein Mensch auch sieht: seine Schüsse und die versenkten Schiffe.
-import { GROESSE, FLOTTE, sicherFrei } from './schiffe-regeln.js?v=mxrhc28g';
+import { GROESSE, FLOTTE, sicherFrei } from './schiffe-regeln.js?v=mxrj86u6';
 
 const N = GROESSE * GROESSE;
 const xy = (i) => [i % GROESSE, Math.floor(i / GROESSE)];

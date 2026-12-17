@@ -1,6 +1,6 @@
 // Sudoku: kurze Anleitungen mit gezeichnetem Beispiel für jede Variante.
-import { zeichneBrett } from './sudoku-zeichnen.js?v=mxrhc28g';
-import { standardRegionen, variante } from './sudoku-logic.js?v=mxrhc28g';
+import { zeichneBrett } from './sudoku-zeichnen.js?v=mxrj86u6';
+import { standardRegionen, variante } from './sudoku-logic.js?v=mxrj86u6';
 
 // Ein Streifen aus Zellen als Beispiel: werte = Array aus Zahlen/Strings ('' leer, '?' gesucht)
 function streifen(v, werte, extra = {}, rows = 1) {

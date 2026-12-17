@@ -1,7 +1,7 @@
 // Wer mit einem Konto angemeldet ist, spielt online automatisch unter dem Kontonamen.
 // Das Namensfeld der Online-Spiele wird dann ausgefüllt und gesperrt; nach dem Abmelden
 // ist es wieder frei und zeigt den zuletzt selbst gewählten Namen.
-import { konto, start as kontoStart } from './konto.js?v=mxrhc28g';
+import { konto, start as kontoStart } from './konto.js?v=mxrj86u6';
 
 /** Längster Name, den die Online-Räume annehmen (so lang wie ein Kontoname sein darf). */
 export const NAME_MAX = 20;
