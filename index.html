@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor und das Schwing-Spiel Schwung mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor, Sudoku und das Schwing-Spiel Schwung mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxrbgfbi">
-  <link rel="stylesheet" href="css/style.css?v=mxrbgfbi">
-  <link rel="stylesheet" href="css/tresor.css?v=mxrbgfbi">
-  <link rel="stylesheet" href="css/schwung.css?v=mxrbgfbi">
-  <script type="module" src="js/header.js?v=mxrbgfbi"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/style.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/tresor.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/sudoku.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/schwung.css?v=mxrc9f9o">
+  <script type="module" src="js/header.js?v=mxrc9f9o"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrbgfbi';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrbgfbi';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrc9f9o';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrc9f9o';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -30,7 +31,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, die Chipfabrik, das Block-Puzzle Tresor und das Schwing-Spiel Schwung. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, die Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten und das Schwing-Spiel Schwung. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -140,6 +141,14 @@
         <div class="text">
           <h2>Tresor</h2>
           <p>Block-Puzzle: Edelsteine ablegen und volle Reihen knacken.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="sudoku.html">
+        <div class="bild"><div class="sudoku-mini"><i>1</i><i></i><i>3</i><i></i><i></i><i>6</i><i></i><i></i><i>6</i><i>1</i><i></i><i>3</i><i>2</i><i></i><i></i><i>5</i><i></i><i class="e">4</i><i class="e">5</i><i></i><i>4</i><i></i><i></i><i>1</i><i></i><i>1</i><i></i><i class="e">6</i><i>4</i><i></i><i>6</i><i></i><i></i><i>3</i><i></i><i>2</i></div></div>
+        <div class="text">
+          <h2>Sudoku</h2>
+          <p>Zwölf Varianten von Mini bis Samurai, Killer und Kropki, in vier Stufen.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

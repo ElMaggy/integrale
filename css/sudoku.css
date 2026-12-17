@@ -1,0 +1,183 @@
+/* =================== Sudoku =================== */
+.su-main { max-width: 1180px; padding-top: 1.1rem; }
+.su-layout { display: grid; grid-template-columns: auto 320px; gap: 1.5rem; align-items: start; justify-content: center; }
+.su-spiel {
+  --brett: clamp(280px, min(94vw, 100svh - 330px), 600px);
+  width: var(--brett);
+  display: flex; flex-direction: column; gap: 0.7rem;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+body[data-groesse="16"] .su-spiel, body[data-groesse="samurai"] .su-spiel {
+  --brett: clamp(300px, min(96vw, 100svh - 300px), 760px);
+}
+
+/* Kopfzeile */
+.su-kopf { display: grid; grid-template-columns: 1fr auto auto; align-items: end; gap: 0.9rem; }
+.su-label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; }
+.su-titel strong {
+  font-family: var(--display); font-size: 1.55rem; line-height: 1.05;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.su-zeit { text-align: right; }
+.su-zeit strong { font-family: var(--impact); font-size: 1.35rem; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+
+/* Brett im Goldrahmen */
+.su-rahmen {
+  position: relative; width: var(--brett);
+  padding: calc(var(--brett) * 0.02);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #e8b53a, #8a5a08 40%, #c99320 60%, #6e4505);
+  box-shadow: 0 0 0 2px #3a2200, 0 14px 40px #000c, 0 0 40px #c8102e33;
+}
+.su-brett { position: relative; border-radius: 6px; overflow: hidden; background: transparent; touch-action: manipulation; cursor: pointer; aspect-ratio: 1; }
+.su-brett:empty { background: #fffaf0; }
+.su-svg { display: block; width: 100%; height: auto; }
+
+.su-svg .su-duenn { stroke: #a89a83; stroke-width: 1.6; fill: none; }
+.su-svg .su-dick { stroke: #24150c; stroke-width: 5; fill: none; stroke-linecap: square; }
+.su-svg .su-diag { stroke: #e0953a; stroke-width: 2; stroke-dasharray: 3 9; fill: none; opacity: 0.8; }
+.su-svg .su-kaefig { stroke: #4a2c1c; stroke-width: 2.4; stroke-dasharray: 8 6; fill: none; }
+.su-svg .su-summe { font: 700 21px var(--font); fill: #3a2010; paint-order: stroke; stroke: #fffaf0; stroke-width: 7px; stroke-linejoin: round; }
+.su-svg .su-gerade { fill: #d8cfbf; }
+.su-svg .su-ungerade { fill: #d8cfbf; }
+.su-svg .su-punkt { stroke: #1a1410; stroke-width: 2.6; }
+.su-svg .su-punkt.weiss { fill: #fff; }
+.su-svg .su-punkt.schwarz { fill: #1a1410; }
+.su-svg .su-zeichen { stroke: #1a1410; stroke-width: 4.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.su-svg .su-zeichen-halo { stroke: #fffaf0; stroke-width: 9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.su-svg .su-ziffer { text-anchor: middle; font-family: var(--font); }
+.su-svg .su-ziffer.vorgabe { fill: #1d1410; font-weight: 800; }
+.su-svg .su-ziffer.eingabe { fill: #1f4fa8; font-weight: 600; }
+.su-svg .su-ziffer.konflikt { fill: #d0182f; }
+.su-svg .su-ziffer.tipp { fill: #13803c; }
+.su-svg .su-ziffer.beispiel { fill: #13803c; font-weight: 700; }
+.su-svg .su-ziffer.frage { fill: #c8102e; font-weight: 800; }
+.su-svg .su-notiz { text-anchor: middle; fill: #6b5d4a; font-family: var(--font); font-weight: 600; }
+.su-svg .su-notiz.gleich { fill: #a8740d; font-weight: 800; }
+
+/* Laden / Gelöst */
+.su-laden, .su-geloest {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  background: #0b0306cc; border-radius: 14px; color: var(--gold-hell); font-weight: 700; z-index: 2;
+}
+.su-laden[hidden], .su-geloest[hidden] { display: none; }
+.su-kreisel { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #f5c54244; border-top-color: var(--gold); animation: su-dreh 0.8s linear infinite; }
+@keyframes su-dreh { to { transform: rotate(360deg); } }
+.su-geloest-box {
+  text-align: center; padding: 1.4rem 1.8rem; border-radius: 14px; line-height: 1.6; color: var(--text);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 2px solid var(--gold);
+  box-shadow: 0 10px 40px #000c, 0 0 30px #f5c54244; animation: aufploppen 0.4s cubic-bezier(.3,1.6,.5,1);
+}
+.su-geloest-titel { font-family: var(--display); font-size: 2.1rem; font-weight: 700; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.su-geloest-box .btn { margin-top: 0.9rem; }
+.su-rekord { color: var(--win); font-weight: 800; }
+
+.su-meldung { min-height: 1.35em; font-size: 0.92rem; color: var(--muted); text-align: center; }
+.su-meldung.fehler { color: var(--danger); }
+.su-meldung.gut { color: var(--win); }
+.su-meldung.tipp { color: var(--gold-hell); }
+
+/* Werkzeuge */
+.su-werkzeuge { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+.su-wz {
+  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  padding: 0.45rem 0.2rem; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text); font: 600 0.78rem var(--font); cursor: pointer;
+}
+.su-wz .su-ico { font-size: 1.3rem; line-height: 1; color: var(--gold); }
+.su-wz b { font-weight: 800; color: var(--muted); }
+.su-wz.an { border-color: var(--gold); background: #3a2410; box-shadow: 0 0 12px #f5c54255; }
+.su-wz.an b { color: var(--gold-hell); }
+.su-wz:hover { filter: brightness(1.2); }
+.su-wz:active { transform: translateY(2px); }
+
+/* Ziffernblock */
+.su-ziffern { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.35rem; }
+.su-ziffern[data-n="4"] { grid-template-columns: repeat(4, 1fr); }
+.su-ziffern[data-n="6"] { grid-template-columns: repeat(6, 1fr); }
+.su-ziffern[data-n="16"] { grid-template-columns: repeat(8, 1fr); }
+.su-ziffer-knopf {
+  position: relative; aspect-ratio: 1 / 1.1; max-height: 64px; border-radius: 10px; cursor: pointer;
+  border: 1px solid #fff3c4; background: var(--gold-grad); color: #3a2200;
+  font: 800 clamp(1.1rem, 4.6vw, 1.6rem) var(--font); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 0 #6e4505, 0 4px 10px #0008;
+}
+.su-ziffern[data-n="16"] .su-ziffer-knopf { aspect-ratio: auto; height: 46px; font-size: 1.2rem; }
+.su-ziffer-knopf small { position: absolute; right: 4px; bottom: 2px; font-size: 0.6rem; font-weight: 700; opacity: 0.7; }
+.su-ziffer-knopf:active { transform: translateY(2px); box-shadow: 0 1px 0 #6e4505; }
+.su-ziffer-knopf.fertig { filter: grayscale(0.9) brightness(0.55); }
+.su-ziffer-knopf.gleich { outline: 3px solid #fff; outline-offset: 1px; }
+.su-ziffer-knopf.notiert { background: #3a2410; color: var(--gold-hell); border-color: var(--gold); }
+
+/* Seitenleiste mit Anleitung */
+.su-seite h2 span { color: var(--text); letter-spacing: 0.04em; }
+.su-text { margin: 0 0 0.7rem; line-height: 1.45; font-size: 0.93rem; }
+.su-sonder { padding: 0.55rem 0.7rem; border-radius: 10px; background: #f5c54214; border: 1px solid #f5c54244; }
+.su-sonder strong { color: var(--gold); }
+.su-beispiel { margin: 0 0 1rem; }
+.su-beispiel-bild { margin: 0 auto 0.45rem; max-width: 280px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 3px #a8740d, 0 4px 14px #000a; background: #fffaf0; }
+.su-beispiel-bild[data-v="mini4"], .su-beispiel-bild[data-v="groesser"] { max-width: 200px; }
+.su-beispiel-bild[data-v="kropki"], .su-beispiel-bild[data-v="killer"] { max-width: 260px; }
+.su-beispiel-bild[data-v="geradeungerade"], .su-beispiel-bild[data-v="mega"] { max-width: 200px; }
+.su-beispiel-bild[data-v="samurai"] { max-width: 200px; background: transparent; box-shadow: none; }
+.su-beispiel figcaption { font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+.su-svg .sk-gitter { fill: #fffaf0; stroke: #24150c; stroke-width: 3; }
+.su-svg .sk-teil { fill: #f5c542; stroke: #24150c; stroke-width: 3; }
+.su-svg .sk-zahl { font: 800 22px var(--font); fill: #1d1410; text-anchor: middle; }
+
+.su-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0 0 1rem; }
+.su-statistik div { background: #00000033; border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem; text-align: center; }
+.su-statistik dt { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.su-statistik dd { margin: 0; font-weight: 800; font-size: 1.05rem; color: var(--gold-hell); }
+
+/* Auswahl-Dialog */
+.su-auswahl {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: #000b; backdrop-filter: blur(3px);
+}
+.su-auswahl[hidden] { display: none; }
+.su-auswahl-box { width: min(720px, 100%); max-height: calc(100svh - 2rem); overflow: auto; padding: 1.2rem; border-color: var(--gold-dunkel); }
+.su-varianten { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.45rem; margin-bottom: 0.9rem; }
+.su-var {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; text-align: left;
+  padding: 0.55rem 0.7rem; border-radius: 10px; border: 1px solid var(--line); background: #00000040; color: var(--text); cursor: pointer;
+  font: inherit;
+}
+.su-var strong { font-size: 0.95rem; }
+.su-var span { font-size: 0.75rem; color: var(--muted); }
+.su-var.aktiv { border-color: var(--gold); background: #3a2410; box-shadow: 0 0 14px #f5c54244; }
+.su-var.aktiv strong { color: var(--gold-hell); }
+.su-stufen { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 0.8rem; }
+.su-vorschau { font-size: 0.88rem; color: var(--muted); min-height: 2.6em; margin: 0 0 0.9rem; line-height: 1.4; }
+.su-auswahl-knoepfe { display: flex; justify-content: flex-end; gap: 0.6rem; }
+
+/* Startseite: Sudoku-Karte */
+.karte .bild .sudoku-mini {
+  display: grid; grid-template-columns: repeat(6, 1fr); width: 132px; aspect-ratio: 1; background: #fffaf0;
+  border: 3px solid #24150c; border-radius: 4px; box-shadow: 0 0 0 3px #c99320, 0 6px 16px #000a;
+}
+.karte .bild .sudoku-mini i {
+  display: flex; align-items: center; justify-content: center; font: 800 15px var(--font); font-style: normal; color: #1d1410;
+  border-right: 1px solid #b8a98f; border-bottom: 1px solid #b8a98f;
+}
+.karte .bild .sudoku-mini i:nth-child(3n) { border-right: 2.5px solid #24150c; }
+.karte .bild .sudoku-mini i:nth-child(6n) { border-right: 0; }
+.karte .bild .sudoku-mini i:nth-child(n+7):nth-child(-n+12),
+.karte .bild .sudoku-mini i:nth-child(n+19):nth-child(-n+24) { border-bottom: 2.5px solid #24150c; }
+.karte .bild .sudoku-mini i:nth-child(n+31) { border-bottom: 0; }
+.karte .bild .sudoku-mini i.e { color: #1f4fa8; font-weight: 600; }
+
+@media (max-width: 960px) {
+  .su-layout { grid-template-columns: 1fr; justify-items: center; }
+  .su-seite { width: min(var(--brett, 600px), 100%); max-width: 600px; }
+  .su-spiel { --brett: clamp(280px, min(96vw, 100svh - 290px), 600px); }
+  body[data-groesse="16"] .su-spiel, body[data-groesse="samurai"] .su-spiel { --brett: min(97vw, 760px); }
+}
+@media (max-width: 520px) {
+  .su-main { padding-left: 0.4rem; padding-right: 0.4rem; }
+  .su-spiel { --brett: 96vw; gap: 0.55rem; }
+  body[data-groesse="16"] .su-spiel, body[data-groesse="samurai"] .su-spiel { --brett: 97vw; }
+  .su-wz { font-size: 0.68rem; }
+  .su-titel strong { font-size: 1.25rem; }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sudoku · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/style.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/sudoku.css?v=mxrc9f9o">
+  <script type="module" src="js/header.js?v=mxrc9f9o"></script>
+  <script type="module" src="js/sudoku.js?v=mxrc9f9o"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="su-main">
+    <div class="su-layout">
+      <section class="su-spiel">
+        <div class="su-kopf">
+          <div class="su-titel">
+            <span class="su-label" id="su-stufe">Mittel</span>
+            <strong id="su-name">Sudoku</strong>
+          </div>
+          <div class="su-zeit"><span class="su-label">Zeit</span><strong id="su-zeit">0:00</strong></div>
+          <button type="button" class="btn gold klein" id="su-neu">Neues Spiel</button>
+        </div>
+
+        <div class="su-rahmen">
+          <div class="su-brett" id="su-brett" aria-label="Sudoku-Spielfeld"></div>
+          <div class="su-laden" id="su-laden" hidden><span class="su-kreisel"></span>Rätsel wird erzeugt …</div>
+          <div class="su-geloest" id="su-geloest" hidden>
+            <div class="su-geloest-box">
+              <div class="su-geloest-titel">Gelöst!</div>
+              <div id="su-geloest-text"></div>
+              <button type="button" class="btn gold" id="su-nochmal">Neues Spiel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="su-meldung" id="su-meldung" aria-live="polite"></div>
+
+        <div class="su-werkzeuge">
+          <button type="button" class="su-wz" id="su-undo" title="Rückgängig (Strg+Z)"><span class="su-ico">↶</span>Rückgängig</button>
+          <button type="button" class="su-wz" id="su-radieren" title="Feld leeren (Entf)"><span class="su-ico">⌫</span>Radieren</button>
+          <button type="button" class="su-wz" id="su-notiz" title="Notizmodus (N)" aria-pressed="false"><span class="su-ico">✎</span>Notizen <b id="su-notiz-an">aus</b></button>
+          <button type="button" class="su-wz" id="su-pruefen" title="Eingaben prüfen"><span class="su-ico">✓</span>Prüfen</button>
+          <button type="button" class="su-wz" id="su-hinweis" title="Ein Feld aufdecken"><span class="su-ico">★</span>Hinweis</button>
+        </div>
+        <div class="su-ziffern" id="su-ziffern"></div>
+      </section>
+
+      <aside class="panel su-seite">
+        <h2>So geht's: <span id="anl-name"></span></h2>
+        <p class="su-text" id="anl-grund"></p>
+        <p class="su-text su-sonder" id="anl-sonder"></p>
+        <figure class="su-beispiel">
+          <div class="su-beispiel-bild" id="anl-bild"></div>
+          <figcaption id="anl-text"></figcaption>
+        </figure>
+        <dl class="su-statistik">
+          <div><dt>Gelöst</dt><dd id="st-geloest">0</dd></div>
+          <div><dt>Bestzeit</dt><dd id="st-best">–</dd></div>
+          <div><dt>Hinweise</dt><dd id="st-hinweise">0</dd></div>
+        </dl>
+        <h2>Bedienung</h2>
+        <p class="klein-text">
+          Feld antippen, dann Zahl wählen. Im Notizmodus trägst du kleine Bleistiftzahlen ein. „Prüfen“ zeigt falsche Eingaben rot,
+          „Hinweis“ deckt ein passendes Feld auf. Tastatur: Ziffern (beim 16×16 auch A–G), Pfeiltasten, Entf, N für Notizen, Strg+Z.
+          Der Spielstand wird gespeichert, mit Konto auch geräteübergreifend.
+        </p>
+      </aside>
+    </div>
+
+    <div class="su-auswahl" id="su-auswahl" hidden>
+      <div class="su-auswahl-box panel" role="dialog" aria-modal="true" aria-labelledby="su-auswahl-titel">
+        <h2 id="su-auswahl-titel">Neues Spiel</h2>
+        <div class="su-varianten" id="su-varianten"></div>
+        <div class="su-stufen" id="su-stufen"></div>
+        <p class="su-vorschau" id="su-vorschau"></p>
+        <div class="su-auswahl-knoepfe">
+          <button type="button" class="btn klein" id="su-abbrechen">Abbrechen</button>
+          <button type="button" class="btn gold" id="su-start">Los geht's</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
