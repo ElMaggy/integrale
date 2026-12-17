@@ -1,10 +1,10 @@
 // Sudoku: Seite, Eingabe, Notizen, Rückgängig, Prüfen, Hinweise, Speichern.
-import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrdo25k';
-import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrdo25k';
-import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrdo25k';
-import { randomInt } from './rng.js?v=mxrdo25k';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrdo25k';
-import { Chat } from './chat.js?v=mxrdo25k';
+import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrfmcr0';
+import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrfmcr0';
+import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrfmcr0';
+import { randomInt } from './rng.js?v=mxrfmcr0';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrfmcr0';
+import { Chat } from './chat.js?v=mxrfmcr0';
 
 setzeZufall(randomInt);
 
