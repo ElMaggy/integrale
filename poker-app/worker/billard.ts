@@ -3,6 +3,7 @@
 // letzten Spielstand, damit man nach einem Verbindungsabbruch weiterspielen kann.
 // Die Physik und die Regeln rechnet der Browser des Spielers, der gerade stößt.
 import { DurableObject } from 'cloudflare:workers';
+import { raumLaden, raumSichern, leerHalten, wiederDa, leerenRaumLoeschen } from './raumspeicher';
 
 /** Größte angenommene Nachricht in Zeichen (ein Spielstand hat etwa 2 KB). */
 const MAX_MESSAGE = 32 * 1024;
@@ -61,6 +62,28 @@ export class BillardRaum extends DurableObject {
   private chatZeiten: number[][] = [[], []];
   private chatZaehler = 0;
 
+  constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
+    super(ctx, env);
+    ctx.blockConcurrencyWhile(() => raumLaden(ctx, this));
+  }
+
+  /** Raum speichern, damit er einen Neustart des Servers übersteht. */
+  private sichern() {
+    raumSichern(this.ctx, this, ['plaetze', 'stand', 'chat', 'chatZaehler']);
+  }
+
+  /** Lange niemand verbunden: Raum löschen, damit der Code wieder frei wird. */
+  async alarm() {
+    if (await leerenRaumLoeschen(this.ctx, this)) this.zuruecksetzen();
+  }
+
+  private zuruecksetzen() {
+    this.plaetze = [];
+    this.stand = null;
+    this.chat = [];
+    this.chatZeiten = [[], []];
+  }
+
   async fetch(request: Request): Promise<Response> {
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
       return new Response('Hier wird eine WebSocket-Verbindung erwartet.', { status: 426 });
@@ -82,6 +105,8 @@ export class BillardRaum extends DurableObject {
       if (!msg || typeof msg !== 'object') return;
       if (msg.t === 'hallo') sitz = this.hallo(ws, msg);
       else if (sitz >= 0 && this.plaetze[sitz]?.ws === ws) this.nachricht(sitz, msg);
+      // Zielbewegungen ändern nichts am Stand und kommen sehr oft: nicht jedes Mal speichern.
+      if (msg.t !== 'ziel') this.sichern();
     });
     const weg = () => {
       if (sitz < 0) return;
@@ -90,13 +115,8 @@ export class BillardRaum extends DurableObject {
         p.ws = null;
         this.an(1 - sitz, { t: 'gegner', name: p.name, online: false });
       }
-      // Leerer Raum: alles vergessen, damit der Code wieder frei wird.
-      if (this.plaetze.every((x) => !x.ws)) {
-        this.plaetze = [];
-        this.stand = null;
-        this.chat = [];
-        this.chatZeiten = [[], []];
-      }
+      // Leerer Raum: erst nach einer Weile vergessen (Tablets trennen bei Bildschirm aus).
+      if (this.plaetze.every((x) => !x.ws)) leerHalten(this.ctx);
     };
     ws.addEventListener('close', weg);
     ws.addEventListener('error', weg);
@@ -107,6 +127,7 @@ export class BillardRaum extends DurableObject {
     const id = text(msg.id, 64);
     const name = text(msg.name, 20) || 'Gast';
     if (!id) return -1;
+    wiederDa(this.ctx);
     let sitz = this.plaetze.findIndex((p) => p.id === id);
     if (sitz < 0) {
       if (msg.neu === true && this.plaetze.length > 0) {

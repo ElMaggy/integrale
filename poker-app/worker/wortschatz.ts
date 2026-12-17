@@ -2,6 +2,7 @@
 // Der Server führt das Spiel: Er hält Beutel und alle Bänke, prüft jeden Zug mit demselben
 // Regelwerk und Wörterbuch wie der Browser und schickt jedem nur seine eigene Sicht.
 import { DurableObject } from 'cloudflare:workers';
+import { raumLaden, raumSichern, leerHalten, wiederDa, leerenRaumLoeschen } from './raumspeicher';
 import { neuesSpiel, legen, tauschen, passen, aufgeben, sicht } from '../../js/wortschatz-regeln.js';
 import type { Spiel, Lege, Letzter } from '../../js/wortschatz-regeln.js';
 import { ausBytes } from '../../js/wortschatz-woerter.js';
@@ -90,6 +91,21 @@ export class WortschatzRaum extends DurableObject<WortEnv> {
   private chatZeiten = new Map<string, number[]>();
   private chatZaehler = 0;
 
+  constructor(ctx: DurableObjectState, env: WortEnv) {
+    super(ctx, env);
+    ctx.blockConcurrencyWhile(() => raumLaden(ctx, this));
+  }
+
+  /** Raum speichern, damit er einen Neustart des Servers übersteht. */
+  private sichern() {
+    raumSichern(this.ctx, this, ['plaetze', 'phase', 'spiel', 'anfang', 'verlauf', 'chat', 'chatZaehler']);
+  }
+
+  /** Lange niemand verbunden: Raum löschen, damit der Code wieder frei wird. */
+  async alarm() {
+    if (await leerenRaumLoeschen(this.ctx, this)) this.zuruecksetzen();
+  }
+
   async fetch(request: Request): Promise<Response> {
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
       return new Response('Hier wird eine WebSocket-Verbindung erwartet.', { status: 426 });
@@ -110,10 +126,12 @@ export class WortschatzRaum extends DurableObject<WortEnv> {
         return;
       }
       if (!msg || typeof msg !== 'object') return;
-      if (msg.t === 'hallo') id = this.hallo(ws, msg);
-      else {
+      if (msg.t === 'hallo') {
+        id = this.hallo(ws, msg);
+        this.sichern();
+      } else {
         const sitz = this.plaetze.findIndex((p) => p.id === id && p.ws === ws);
-        if (sitz >= 0) void this.nachricht(sitz, msg);
+        if (sitz >= 0) void this.nachricht(sitz, msg).finally(() => this.sichern());
       }
     });
     const weg = () => {
@@ -124,8 +142,10 @@ export class WortschatzRaum extends DurableObject<WortEnv> {
       p.ws = null;
       // Vor dem Start wird der Platz frei, damit jemand anderes nachrücken kann.
       if (this.phase === 'warten') this.plaetze.splice(sitz, 1);
-      if (this.plaetze.every((x) => !x.ws)) this.zuruecksetzen();
+      // Leerer Raum: erst nach einer Weile vergessen (Tablets trennen bei Bildschirm aus).
+      if (this.plaetze.every((x) => !x.ws)) leerHalten(this.ctx);
       else this.allenZustand();
+      this.sichern();
     };
     ws.addEventListener('close', weg);
     ws.addEventListener('error', weg);
@@ -146,6 +166,7 @@ export class WortschatzRaum extends DurableObject<WortEnv> {
     const id = text(msg.id, 64);
     const name = text(msg.name, 20) || 'Gast';
     if (!id) return '';
+    wiederDa(this.ctx);
     let sitz = this.plaetze.findIndex((p) => p.id === id);
     if (sitz < 0) {
       const fehler = (code: string, t: string) => {
