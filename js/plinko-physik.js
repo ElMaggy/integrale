@@ -9,10 +9,10 @@ export const PHYSIK = {
   nagelR: 0.09,
   kugelR: 0.22,
   schwerkraft: 32,
-  abprall: 0.45, // Stoßzahl am Nagel
-  reibung: 0.6, // Reibungszahl beim Stoß (Coulomb: Tangentialimpuls höchstens reibung × Normalimpuls)
+  abprall: 0.7, // Stoßzahl am Nagel
+  reibung: 0.5, // Reibungszahl beim Stoß (Coulomb: Tangentialimpuls höchstens reibung × Normalimpuls)
   streuung: 0.16, // maximale zufällige Drehung der Stoßnormale (Bogenmaß)
-  luft: 0.8, // Luftwiderstand pro Sekunde
+  luft: 2, // Luftwiderstand pro Sekunde
   startHoehe: 0.9, // Start über der ersten Reihe
   startStreuung: 0.08,
   dt: 1 / 480,
