@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wortschatz · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/style.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/chat.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/wortschatz.css?v=mxrdo25k">
+  <script type="module" src="js/header.js?v=mxrdo25k"></script>
+  <script type="module" src="js/wortschatz.js?v=mxrdo25k"></script>
+</head>
+<body>
+  <header class="site"></header>
+
+  <main class="bil-main ws-main">
+    <!-- Auswahl des Spielmodus -->
+    <section class="bil-lobby" id="ws-lobby">
+      <div class="bil-kopf">
+        <h1>Wortschatz</h1>
+        <p>Leg Buchstabensteine zu Wörtern, sammle Edelsteinfelder und knack den Jackpot.</p>
+      </div>
+
+      <div class="panel ws-fortsetzen" id="ws-fortsetzen" hidden>
+        <span id="ws-fortsetzen-text">Du hast noch ein Spiel offen.</span>
+        <button type="button" class="btn gold" id="ws-weiter">Weiterspielen</button>
+      </div>
+
+      <div class="bil-modi">
+        <div class="panel bil-modus">
+          <h2>Gegen den Computer</h2>
+          <div class="bil-feld">
+            <span class="label">Gegner</span>
+            <div class="einsatz-knoepfe" id="ws-bots">
+              <button type="button" class="btn klein aktiv" data-wert="1">1</button>
+              <button type="button" class="btn klein" data-wert="2">2</button>
+              <button type="button" class="btn klein" data-wert="3">3</button>
+            </div>
+          </div>
+          <div class="bil-feld">
+            <span class="label">Stärke</span>
+            <div class="einsatz-knoepfe" id="ws-staerke">
+              <button type="button" class="btn klein" data-wert="leicht">Leicht</button>
+              <button type="button" class="btn klein aktiv" data-wert="mittel">Mittel</button>
+              <button type="button" class="btn klein" data-wert="schwer">Schwer</button>
+            </div>
+          </div>
+          <div class="bil-feld">
+            <span class="label" id="ws-einsatz-label">Einsatz (Gewinn ×2)</span>
+            <div class="einsatz-knoepfe" id="ws-einsatz">
+              <button type="button" class="btn klein aktiv" data-wert="0">Ohne</button>
+              <button type="button" class="btn klein" data-wert="25">25</button>
+              <button type="button" class="btn klein" data-wert="50">50</button>
+              <button type="button" class="btn klein" data-wert="100">100</button>
+              <button type="button" class="btn klein" data-wert="250">250</button>
+            </div>
+          </div>
+          <button type="button" class="btn gold" id="ws-start-bot">Spiel starten</button>
+        </div>
+
+        <div class="panel bil-modus">
+          <h2>An diesem Gerät</h2>
+          <div class="bil-feld">
+            <span class="label">Spieler</span>
+            <div class="einsatz-knoepfe" id="ws-anzahl">
+              <button type="button" class="btn klein aktiv" data-wert="2">2</button>
+              <button type="button" class="btn klein" data-wert="3">3</button>
+              <button type="button" class="btn klein" data-wert="4">4</button>
+            </div>
+          </div>
+          <div class="ws-namen" id="ws-namen">
+            <input class="bil-eingabe" maxlength="16" value="Spieler 1" aria-label="Name Spieler 1">
+            <input class="bil-eingabe" maxlength="16" value="Spieler 2" aria-label="Name Spieler 2">
+            <input class="bil-eingabe" maxlength="16" value="Spieler 3" aria-label="Name Spieler 3" hidden>
+            <input class="bil-eingabe" maxlength="16" value="Spieler 4" aria-label="Name Spieler 4" hidden>
+          </div>
+          <p class="bil-klein">Das Gerät wird nach jedem Zug weitergegeben, die Steine der anderen bleiben verdeckt.</p>
+          <button type="button" class="btn gold" id="ws-start-lokal">Spiel starten</button>
+        </div>
+
+        <div class="panel bil-modus" id="ws-online-panel">
+          <h2>Online mit Freunden</h2>
+          <div class="bil-feld">
+            <label class="label" for="ws-name-online">Dein Name</label>
+            <input class="bil-eingabe" id="ws-name-online" maxlength="16" placeholder="Name">
+          </div>
+          <button type="button" class="btn gold" id="ws-raum-neu">Raum erstellen</button>
+          <div class="bil-feld bil-beitreten">
+            <label class="label" for="ws-code">Raumcode</label>
+            <div class="bil-zeile">
+              <input class="bil-eingabe bil-code" id="ws-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
+              <button type="button" class="btn" id="ws-beitreten">Beitreten</button>
+            </div>
+          </div>
+          <p class="bil-klein" id="ws-online-info">Bis zu vier Spieler pro Raum.</p>
+        </div>
+      </div>
+
+      <div class="panel bil-regeln">
+        <h2>So wird gespielt</h2>
+        <ul>
+          <li><strong>Ziel:</strong> Mit deinen 7 Steinen Wörter auf das 13 × 13-Brett legen, wie in einem Kreuzworträtsel. Das erste Wort geht über den Chip in der Mitte, jedes weitere schließt an liegende Steine an.</li>
+          <li><strong>Legen:</strong> Stein antippen und dann ein Feld, oder einfach hinziehen. Alle neuen Steine liegen in einer Reihe oder Spalte ohne Lücke. Unten siehst du sofort, ob die Wörter gelten und wie viele Punkte es gibt.</li>
+          <li><strong>Edelsteinfelder:</strong> <span class="ws-mini b2">2×B</span> Silber und <span class="ws-mini b3">3×B</span> Gold zählen den Buchstaben doppelt oder dreifach, <span class="ws-mini w2">2×W</span> Rubin und <span class="ws-mini w3">3×W</span> Smaragd das ganze Wort. Jedes Feld wirkt nur für den Stein, der darauf gelegt wird.</li>
+          <li><strong>Jackpot:</strong> Wer alle 7 Steine auf einmal legt, bekommt 40 Punkte extra. Die zwei Joker (★) gelten als beliebiger Buchstabe, zählen aber 0 Punkte.</li>
+          <li><strong>Tauschen und Passen:</strong> Statt zu legen, darfst du Steine tauschen (solange noch mindestens 7 im Beutel sind) oder passen.</li>
+          <li><strong>Ende:</strong> Ist der Beutel leer und jemand legt seinen letzten Stein, bekommt er die Punkte der Steine, die die anderen noch haben, und die anderen verlieren sie. Bleiben alle zweimal hintereinander ohne Punkte, ist ebenfalls Schluss.</li>
+          <li><strong>Wörterbuch:</strong> Rund 256.000 deutsche Wortformen mit Ä, Ö und Ü (ß wird als SS gelegt), dazu zusammengesetzte Nomen wie HAUSTÜR oder ARBEITSZEIT.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Das Spiel -->
+    <section class="ws-spiel" id="ws-spiel" hidden>
+      <div class="ws-kopfzeile">
+        <div class="ws-spielerliste" id="ws-spielerliste"></div>
+        <div class="ws-info">
+          <div class="bil-code-anzeige" id="ws-code-anzeige" hidden></div>
+          <div class="ws-beutel" id="ws-beutel" title="Steine im Beutel"></div>
+        </div>
+      </div>
+
+      <div class="ws-flaeche">
+        <div class="ws-brett-box">
+          <div class="ws-brett" id="ws-brett"></div>
+        </div>
+        <aside class="ws-seite">
+          <div class="bj-meldung bil-meldung ws-meldung" id="ws-meldung" aria-live="polite"></div>
+          <div class="ws-vorschau" id="ws-vorschau"></div>
+          <div class="ws-bank-zeile">
+            <div class="ws-bank" id="ws-bank"></div>
+          </div>
+          <div class="ws-knoepfe" id="ws-knoepfe">
+            <button type="button" class="btn gold" id="ws-legen" disabled>Legen</button>
+            <button type="button" class="btn klein" id="ws-zurueckholen" title="Steine zurückholen">↩ Zurück</button>
+            <button type="button" class="btn klein" id="ws-mischen" title="Steine mischen">⇄ Mischen</button>
+            <button type="button" class="btn klein" id="ws-tauschen">Tauschen</button>
+            <button type="button" class="btn klein" id="ws-passen">Passen</button>
+          </div>
+          <div class="ws-knoepfe" id="ws-tausch-knoepfe" hidden>
+            <span class="ws-tausch-text">Steine zum Tauschen antippen</span>
+            <button type="button" class="btn gold klein" id="ws-tausch-ok" disabled>Tauschen</button>
+            <button type="button" class="btn klein" id="ws-tausch-abbruch">Abbrechen</button>
+          </div>
+          <div class="ws-knoepfe" id="ws-online-knoepfe" hidden></div>
+          <div class="ws-verlauf" id="ws-verlauf"></div>
+          <div class="bil-menue ws-menue">
+            <button type="button" class="btn klein bil-ton" id="ws-ton" title="Ton an/aus">🔊</button>
+            <button type="button" class="btn klein" id="ws-aufgeben">Aufgeben</button>
+            <button type="button" class="btn klein" id="ws-zurueck">Menü</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <div class="sv-overlay" id="ws-overlay" hidden></div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld · Wörterbuch: igerman98 (GPL)</footer>
+</body>
+</html>

@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor, Sudoku und das Schwing-Spiel Schwung mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor, Sudoku, das Wortlegespiel Wortschatz und das Schwing-Spiel Schwung mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxrcyb8y">
-  <link rel="stylesheet" href="css/style.css?v=mxrcyb8y">
-  <link rel="stylesheet" href="css/tresor.css?v=mxrcyb8y">
-  <link rel="stylesheet" href="css/sudoku.css?v=mxrcyb8y">
-  <link rel="stylesheet" href="css/schwung.css?v=mxrcyb8y">
-  <script type="module" src="js/header.js?v=mxrcyb8y"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/style.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/tresor.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/sudoku.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/schwung.css?v=mxrdo25k">
+  <link rel="stylesheet" href="css/wortschatz.css?v=mxrdo25k">
+  <script type="module" src="js/header.js?v=mxrdo25k"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrcyb8y';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrcyb8y';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrdo25k';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrdo25k';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -149,6 +150,14 @@
         <div class="text">
           <h2>Sudoku</h2>
           <p>Zwölf Varianten von Mini bis Samurai, Killer und Kropki, in vier Stufen.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="wortschatz.html">
+        <div class="bild"><div class="wortschatz-mini"><i class="w3"></i><i></i><i></i><i></i><i class="b2"></i><i class="s">W</i><i class="s">O</i><i class="s">R</i><i class="s">T</i><i class="b3"></i><i></i><i class="w2"></i><i></i><i></i><i></i></div></div>
+        <div class="text">
+          <h2>Wortschatz</h2>
+          <p>Wörter legen, Edelsteinfelder abräumen: gegen den Computer, zu mehreren oder online mit Chat.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

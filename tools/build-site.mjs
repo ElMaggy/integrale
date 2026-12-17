@@ -13,7 +13,7 @@ fs.mkdirSync(out);
 // Statische Dateien der Hauptseite
 const files = fs.readdirSync(root).filter((f) => /\.(html|svg|png|webmanifest)$/.test(f));
 for (const f of files) fs.copyFileSync(path.join(root, f), path.join(out, f));
-for (const dir of ['css', 'js']) fs.cpSync(path.join(root, dir), path.join(out, dir), { recursive: true });
+for (const dir of ['css', 'js', 'daten']) fs.cpSync(path.join(root, dir), path.join(out, dir), { recursive: true });
 
 // Poker mit Online-Tischen
 const env = { ...process.env, VITE_INTEGRALE: '1', VITE_ONLINE: '1', VITE_BUILD_ID: Date.now().toString(36) };

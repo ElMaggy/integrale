@@ -32,6 +32,7 @@ node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca.
 node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simulation
 node tools/sudoku-test.mjs   # Sudoku: alle Varianten und Stufen erzeugen, Eindeutigkeit und Lösbarkeit prüfen
 node tools/schwung-test.mjs  # Schwung: Seilphysik, Polster, Stacheln; ein Such-Bot muss jedes Level lösen
+node tools/wortschatz-test.mjs # Wortschatz: Wörterbuch, Zugprüfung, Wertung, Spielende, Computer-Gegner
 ```
 
 ## Poker
@@ -113,6 +114,21 @@ Online zu zweit (nur auf Cloudflare): Raum mit 4-stelligem Code, Modus Wettrenne
 oder Zusammen (gemeinsames Feld), mit Chat. Der Browser des Erstellers erzeugt das Rätsel, der Worker
 (`poker-app/worker/sudoku.ts`, Durable Object `SudokuRaum`) prüft es mit `raetselPruefen`, behält die Lösung
 und wertet Prüfen, Hinweise und das Ende aus.
+
+## Wortschatz
+
+Wortlegespiel in `wortschatz.html` auf einem eigenen 13 × 13-Brett mit Edelsteinfeldern (Silber/Gold: Buchstabe ×2/×3,
+Rubin/Smaragd: Wort ×2/×3), 88 Steinen mit eigener Verteilung, 2 Jokern und Jackpot (+40) für alle 7 Steine.
+Regeln und Wertung in `js/wortschatz-regeln.js`, Computer-Gegner (Anker-Suche über den Wortgraphen, drei Stärken)
+in `js/wortschatz-bot.js`, Seite in `js/wortschatz.js`. Modi: gegen 1–3 Computer (optional mit Einsatz,
+Gewinn × Spielerzahl), 2–4 Spieler an einem Gerät, online 2–4 Spieler mit Raumcode und Chat (nur auf Cloudflare,
+`poker-app/worker/wortschatz.ts`, Durable Object `WortschatzRaum`: hält Beutel und Bänke geheim und prüft jeden Zug
+mit demselben Regelwerk und Wörterbuch). Offenes Spiel und Statistik: `integrale.wortschatz`.
+
+Wörterbuch: `daten/wortschatz.bin`, ein minimaler Wortgraph (DAWG, 375 KB) mit rund 256.000 Wortformen aus dem
+deutschen Hunspell-Wörterbuch igerman98 (npm `dictionary-de`, Lizenz GPL-2.0 oder GPL-3.0). Neu bauen:
+siehe Kopf von `tools/wortschatz-woerterbuch.mjs`. Zusammengesetzte Nomen (HAUS+TÜR, ARBEIT+S+ZEIT) erkennt
+`js/wortschatz-woerter.js` aus den Nomenformen. Nach einem Neubau die Zahl in `WB_URL` (`js/wortschatz.js`) erhöhen.
 
 ## Schwung
 
