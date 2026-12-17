@@ -1,6 +1,6 @@
 // Oberfläche und Animation für Plinko.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrcqcc2';
-import { REIHEN, RISIKEN, multiplikatoren, fallweg, fachAusWeg, gewinn } from './plinko-logic.js?v=mxrcqcc2';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrdh7oh';
+import { REIHEN, RISIKEN, multiplikatoren, fallweg, fachAusWeg, gewinn } from './plinko-logic.js?v=mxrdh7oh';
 
 const $ = (id) => document.getElementById(id);
 const el = {

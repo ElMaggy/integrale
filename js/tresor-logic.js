@@ -1,6 +1,6 @@
 // Tresor: Spiellogik des Block-Puzzles (ohne Darstellung, damit sie testbar bleibt).
 // Feld: 8×8, als flaches Array mit 64 Einträgen (0 = leer, sonst Steinfarbe 1..FARBEN).
-import { randomInt } from './rng.js?v=mxrcqcc2';
+import { randomInt } from './rng.js?v=mxrdh7oh';
 
 export const N = 8;
 export const FARBEN = 7;

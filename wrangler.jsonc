@@ -1,4 +1,4 @@
-// Cloudflare: die ganze Seite (dist-site/) plus Online-Server für Poker, Billard, Schiffe versenken und Sudoku in einem Worker.
+// Cloudflare: die ganze Seite (dist-site/) plus Online-Server für Poker, Billard, Schiffe versenken, Sudoku und Wortschatz in einem Worker.
 // Bauen: node tools/build-site.mjs · Veröffentlichen: npx wrangler deploy (oder automatisch über Cloudflare Builds).
 {
   "$schema": "poker-app/node_modules/wrangler/config-schema.json",
@@ -10,21 +10,23 @@
     "directory": "./dist-site",
     "binding": "ASSETS",
     // Nur Server-Pfade laufen durch den Worker, alles andere wird direkt als Datei ausgeliefert.
-    "run_worker_first": ["/ws", "/billard-ws", "/schiffe-ws", "/sudoku-ws", "/api/*"]
+    "run_worker_first": ["/ws", "/billard-ws", "/schiffe-ws", "/sudoku-ws", "/wortschatz-ws", "/api/*"]
   },
   "durable_objects": {
     "bindings": [
       { "name": "HUB", "class_name": "PokerHub" },
       { "name": "BILLARD", "class_name": "BillardRaum" },
       { "name": "SCHIFFE", "class_name": "SchiffeRaum" },
-      { "name": "SUDOKU", "class_name": "SudokuRaum" }
+      { "name": "SUDOKU", "class_name": "SudokuRaum" },
+      { "name": "WORTSCHATZ", "class_name": "WortschatzRaum" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["PokerHub"] },
     { "tag": "v2", "new_sqlite_classes": ["BillardRaum"] },
     { "tag": "v3", "new_sqlite_classes": ["SchiffeRaum"] },
-    { "tag": "v4", "new_sqlite_classes": ["SudokuRaum"] }
+    { "tag": "v4", "new_sqlite_classes": ["SudokuRaum"] },
+    { "tag": "v5", "new_sqlite_classes": ["WortschatzRaum"] }
   ],
   // Konten und Spielstände. Ohne database_id legt "wrangler deploy" die Datenbank beim ersten Mal selbst an.
   "d1_databases": [{ "binding": "DB", "database_name": "integrale-konten" }],
