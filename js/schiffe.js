@@ -1,14 +1,14 @@
 // Schiffe versenken: Aufstellen, Schießen, Bot, zu zweit an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrfjtbi';
-import { randomInt } from './rng.js?v=mxrfjtbi';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrfmcr0';
+import { randomInt } from './rng.js?v=mxrfmcr0';
 import {
   FLOTTE, GROESSE, SPALTEN, STANDARD_REGELN, felder, passt, zufallsFlotte, neuesBrett, schiessen,
   naechsterAmZug, sicht, sicherFrei, feldName, istVersenkt,
-} from './schiffe-regeln.js?v=mxrfjtbi';
-import { schiffSvg } from './schiffe-grafik.js?v=mxrfjtbi';
-import { botSchuss } from './schiffe-bot.js?v=mxrfjtbi';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxrfjtbi';
-import { Chat } from './chat.js?v=mxrfjtbi';
+} from './schiffe-regeln.js?v=mxrfmcr0';
+import { schiffSvg } from './schiffe-grafik.js?v=mxrfmcr0';
+import { botSchuss } from './schiffe-bot.js?v=mxrfmcr0';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxrfmcr0';
+import { Chat } from './chat.js?v=mxrfmcr0';
 
 const $ = (id) => document.getElementById(id);
 const el = {

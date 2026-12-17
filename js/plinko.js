@@ -1,7 +1,7 @@
 // Oberfläche und Animation für Plinko.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrfjtbi';
-import { REIHEN, RISIKEN, multiplikatoren, gewinn } from './plinko-logic.js?v=mxrfjtbi';
-import { PHYSIK, neueKugel, schritt, fachOben } from './plinko-physik.js?v=mxrfjtbi';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrfmcr0';
+import { REIHEN, RISIKEN, multiplikatoren, gewinn } from './plinko-logic.js?v=mxrfmcr0';
+import { PHYSIK, neueKugel, schritt, fachOben } from './plinko-physik.js?v=mxrfmcr0';
 
 const $ = (id) => document.getElementById(id);
 const el = {
