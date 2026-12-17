@@ -109,6 +109,11 @@ aus einer zufälligen Lösung werden Vorgaben entfernt, solange das Rätsel gena
 die Zeichnung als SVG in `js/sudoku-zeichnen.js`, die Anleitungen mit Beispielen in `js/sudoku-anleitung.js`.
 Spielstand und Bestzeiten: `integrale.sudoku`.
 
+Online zu zweit (nur auf Cloudflare): Raum mit 4-stelligem Code, Modus Wettrennen (gleiches Rätsel, jeder für sich)
+oder Zusammen (gemeinsames Feld), mit Chat. Der Browser des Erstellers erzeugt das Rätsel, der Worker
+(`poker-app/worker/sudoku.ts`, Durable Object `SudokuRaum`) prüft es mit `raetselPruefen`, behält die Lösung
+und wertet Prüfen, Hinweise und das Ende aus.
+
 ## Schwung
 
 Schwing-Spiel in `schwung.html` mit der Figur Flix: Halten (Finger, Maus oder Leertaste) greift den nächsten Haken

@@ -1,6 +1,6 @@
 // Reine Spiellogik für Baccara (Punto Banco), ohne DOM.
 // 8 Decks, feste Regeln für die dritte Karte, Bank zahlt 1:1 abzüglich 5 % Kommission.
-import { shuffle } from './rng.js?v=mxrc9f9o';
+import { shuffle } from './rng.js?v=mxrcqcc2';
 
 export const DECKS = 8;
 const SUITS = ['♠', '♥', '♦', '♣'];

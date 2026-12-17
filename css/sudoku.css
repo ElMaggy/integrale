@@ -181,3 +181,42 @@ body[data-groesse="16"] .su-spiel, body[data-groesse="samurai"] .su-spiel {
   .su-wz { font-size: 0.68rem; }
   .su-titel strong { font-size: 1.25rem; }
 }
+
+/* =================== Sudoku online =================== */
+.su-svg .su-ziffer.partner { fill: #9b2fc4; }
+.su-tabs { display: flex; gap: 0.4rem; justify-content: center; margin-bottom: 0.9rem; }
+.su-tabs[hidden], .su-online-wahl[hidden], .su-online-zeile[hidden] { display: none; }
+.su-online-wahl { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.su-spielart { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.su-online-zeile { display: flex; flex-direction: column; gap: 0.3rem; }
+.su-zeile { display: flex; gap: 0.5rem; }
+.su-eingabe {
+  font: inherit; padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid var(--line);
+  background: #00000055; color: var(--text); min-width: 0; flex: 1;
+}
+.su-eingabe:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.su-code { text-transform: uppercase; letter-spacing: 0.3em; font-weight: 800; max-width: 9rem; }
+.su-online-info { margin: 0; min-height: 1.2em; font-size: 0.88rem; color: var(--gold-hell); }
+
+.su-online[hidden] { display: none; }
+.su-online {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem;
+  padding: 0.5rem 0.7rem; border-radius: 12px; border: 1px solid var(--gold-dunkel);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+}
+.su-raumcode { font-weight: 800; letter-spacing: 0.12em; color: var(--gold); font-size: 0.85rem; }
+.su-spieler { flex: 1 1 220px; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.su-sp { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 0.45rem; font-size: 0.85rem; }
+.su-sp.gemeinsam { grid-template-columns: auto 1fr auto; }
+.su-sp.leer { color: var(--muted); font-style: italic; }
+.su-sp-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.su-sp.ich .su-sp-name { color: #8fb4ff; }
+.su-sp.partner .su-sp-name { color: #e0a3ff; }
+.su-sp-punkt { width: 9px; height: 9px; border-radius: 50%; background: #666; }
+.su-sp-punkt.an { background: var(--win); box-shadow: 0 0 6px var(--win); }
+.su-sp-balken { height: 8px; border-radius: 99px; background: #00000066; overflow: hidden; min-width: 60px; }
+.su-sp-balken i { display: block; height: 100%; border-radius: 99px; background: var(--gold-grad); transition: width 0.3s; }
+.su-sp.partner .su-sp-balken i { background: linear-gradient(90deg, #b45be0, #e0a3ff); }
+.su-sp-zahl { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.78rem; }
+.su-wz:disabled { opacity: 0.4; cursor: not-allowed; }
+#su-overlay .bil-ende { margin: 1rem; }

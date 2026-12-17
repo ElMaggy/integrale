@@ -13,8 +13,9 @@ import { BillardRaum, RAUMCODE } from './billard';
 import { kontoAnfrage } from './konto';
 import type { KontoEnv } from './konto';
 import { SchiffeRaum } from './schiffe';
+import { SudokuRaum } from './sudoku';
 
-export { BillardRaum, SchiffeRaum };
+export { BillardRaum, SchiffeRaum, SudokuRaum };
 
 export interface Env extends KontoEnv {
   HUB: DurableObjectNamespace<PokerHub>;
@@ -22,6 +23,8 @@ export interface Env extends KontoEnv {
   BILLARD?: DurableObjectNamespace<BillardRaum>;
   /** Online-Schiffe-versenken: ein Durable Object je Raum. */
   SCHIFFE?: DurableObjectNamespace<SchiffeRaum>;
+  /** Online-Sudoku: ein Durable Object je Raum. */
+  SUDOKU?: DurableObjectNamespace<SudokuRaum>;
   ASSETS: Fetcher;
   /** Inhalt der Datei impressum.txt, als geheimer Wert hinterlegt (steht nicht im Repository). */
   IMPRESSUM?: string;
@@ -169,6 +172,17 @@ export default {
       const raum = (url.searchParams.get('raum') ?? '').toUpperCase();
       if (!RAUMCODE.test(raum)) return new Response('Ungültiger Raumcode.', { status: 400 });
       return env.SCHIFFE.get(env.SCHIFFE.idFromName(`schiffe-${raum}`)).fetch(request);
+    }
+
+    if (url.pathname === '/sudoku-ws' || url.pathname === '/api/sudoku') {
+      if (!env.SUDOKU) return new Response('Nicht gefunden.', { status: 404 });
+      if (url.pathname === '/api/sudoku') {
+        return Response.json({ online: true }, { headers: { 'Cache-Control': 'no-store' } });
+      }
+      if (!fremdeHerkunftOk(request, url)) return new Response('Fremde Herkunft.', { status: 403 });
+      const raum = (url.searchParams.get('raum') ?? '').toUpperCase();
+      if (!RAUMCODE.test(raum)) return new Response('Ungültiger Raumcode.', { status: 400 });
+      return env.SUDOKU.get(env.SUDOKU.idFromName(`sudoku-${raum}`)).fetch(request);
     }
 
     if (url.pathname === '/api/impressum') {
