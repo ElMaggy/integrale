@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor und Sudoku in zwölf Varianten.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten und das Schwing-Spiel Schwung.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -31,6 +31,7 @@ node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-S
 node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca. 1 Minute)
 node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simulation
 node tools/sudoku-test.mjs   # Sudoku: alle Varianten und Stufen erzeugen, Eindeutigkeit und Lösbarkeit prüfen
+node tools/schwung-test.mjs  # Schwung: Seilphysik, Polster, Stacheln; ein Such-Bot muss jedes Level lösen
 ```
 
 ## Poker
@@ -107,3 +108,14 @@ aus einer zufälligen Lösung werden Vorgaben entfernt, solange das Rätsel gena
 (Leicht und Mittel zusätzlich ohne Raten lösbar). Die Erzeugung läuft in `js/sudoku-worker.js`,
 die Zeichnung als SVG in `js/sudoku-zeichnen.js`, die Anleitungen mit Beispielen in `js/sudoku-anleitung.js`.
 Spielstand und Bestzeiten: `integrale.sudoku`.
+
+## Schwung
+
+Schwing-Spiel in `schwung.html` mit der Figur Flix: Halten (Finger, Maus oder Leertaste) greift den nächsten Haken
+in Reichweite, Loslassen lässt Flix fliegen. Zwölf Levels mit Sprungpolstern, Mauern, Stacheln, Prallkugeln und
+bewegten Haken. Physik mit festem Zeitschritt in `js/schwung-logic.js`, Levels in `js/schwung-levels.js`,
+Darstellung und Steuerung in `js/schwung.js`, eigener heller Stil in `css/schwung.css`.
+Freigeschaltete Levels, Bestzeiten und Medaillen liegen unter `integrale.schwung` und werden mit dem Konto abgeglichen.
+
+Neue oder geänderte Levels mit `node tools/schwung-test.mjs` prüfen: Der Bot sucht per Strahlsuche eine
+Halten/Loslassen-Folge bis ins Ziel und meldet seine Zeit. Die Gold-Zeit eines Levels muss für den Bot erreichbar sein.

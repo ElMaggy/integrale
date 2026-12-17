@@ -1,5 +1,5 @@
 // Reine Spiellogik für europäisches Roulette (eine Null), ohne DOM.
-import { randomInt } from './rng.js?v=mxrcd7nx';
+import { randomInt } from './rng.js?v=mxrchp36';
 
 // Reihenfolge der Fächer im Kessel, im Uhrzeigersinn ab der Null.
 export const WHEEL_ORDER = [

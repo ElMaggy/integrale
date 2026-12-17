@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schwung · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxrchp36">
+  <link rel="stylesheet" href="css/style.css?v=mxrchp36">
+  <link rel="stylesheet" href="css/schwung.css?v=mxrchp36">
+  <script type="module" src="js/header.js?v=mxrchp36"></script>
+  <script type="module" src="js/schwung.js?v=mxrchp36"></script>
+</head>
+<body class="sw-seite">
+  <header class="site"></header>
+
+  <main class="sw-main">
+    <div class="sw-buehne" id="sw-buehne">
+      <canvas id="sw-canvas" aria-label="Spielfeld: halten zum Greifen, loslassen zum Fliegen"></canvas>
+
+      <div class="sw-hud">
+        <button type="button" class="sw-knopf" id="sw-menue-knopf" title="Levelauswahl">☰</button>
+        <div class="sw-levelname"><span id="sw-nr">1</span><strong id="sw-name">Erster Schwung</strong></div>
+        <div class="sw-zeit"><strong id="sw-zeit">0,00</strong><span id="sw-beste">Bestzeit –</span></div>
+        <button type="button" class="sw-knopf" id="sw-neu" title="Neu starten (R)">↻</button>
+        <button type="button" class="sw-knopf" id="sw-ton" title="Ton an/aus">🔊</button>
+      </div>
+
+      <div class="sw-hinweis" id="sw-hinweis">
+        <div class="sw-hinweis-gross">Halten zum Starten</div>
+        <div class="sw-hinweis-tipp" id="sw-tipp"></div>
+        <div class="sw-hinweis-quer">Tipp: Quer gehalten siehst du mehr vom Level.</div>
+      </div>
+
+      <div class="sw-fenster" id="sw-geschafft" hidden>
+        <div class="sw-karte-gross">
+          <div class="sw-titel">Geschafft!</div>
+          <div class="sw-medaille" id="sw-g-medaille"></div>
+          <div class="sw-g-zeit"><span>Zeit</span><strong id="sw-g-zeit">0,00 s</strong></div>
+          <div class="sw-g-info" id="sw-g-info"></div>
+          <div class="sw-reihe">
+            <button type="button" class="sw-btn zweit" id="sw-g-nochmal">Nochmal</button>
+            <button type="button" class="sw-btn" id="sw-g-weiter">Nächstes Level</button>
+          </div>
+          <button type="button" class="sw-link" id="sw-g-menue">Levelauswahl</button>
+        </div>
+      </div>
+
+      <div class="sw-fenster" id="sw-menue" hidden>
+        <div class="sw-karte-gross breit">
+          <div class="sw-titel">Schwung</div>
+          <p class="sw-unter">Halte gedrückt, um dich am nächsten Haken festzuhalten. Lass los, um zu fliegen. Erreiche den Ring!</p>
+          <div class="sw-levels" id="sw-levels"></div>
+          <div class="sw-summe" id="sw-summe"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sw-legende">
+      <span><i class="l-haken"></i>Haken</span>
+      <span><i class="l-polster"></i>Sprungpolster</span>
+      <span><i class="l-prall"></i>Prallkugel</span>
+      <span><i class="l-stachel"></i>Stacheln</span>
+      <span><i class="l-ziel"></i>Ziel</span>
+      <span class="sw-tasten">Leertaste = halten · R = neu · Esc = Levels</span>
+    </p>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>
