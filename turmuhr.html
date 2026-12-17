@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Turmuhr · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxrj1xk0">
+  <link rel="stylesheet" href="css/style.css?v=mxrj1xk0">
+  <link rel="stylesheet" href="css/turmuhr.css?v=mxrj1xk0">
+  <script type="module" src="js/header.js?v=mxrj1xk0"></script>
+  <script type="module" src="js/turmuhr.js?v=mxrj1xk0"></script>
+</head>
+<body class="tu-seite">
+  <header class="site"></header>
+
+  <main class="tu-main">
+    <div class="tu-buehne" id="tu-buehne">
+      <canvas id="tu-canvas" aria-label="Spielfeld: Fina klettert den Uhrturm hinauf"></canvas>
+
+      <div class="tu-hud" id="tu-hud">
+        <button type="button" class="tu-knopf" id="tu-menue-knopf" title="Menü (Esc)">☰</button>
+        <div class="tu-wert"><span>Punkte</span><strong id="tu-punkte">0</strong></div>
+        <div class="tu-wert tu-rekord"><span>Rekord</span><strong id="tu-rekord">0</strong></div>
+        <div class="tu-wert tu-bonus"><span>Bonus</span><strong id="tu-bonus">5000</strong></div>
+        <div class="tu-leben" id="tu-leben" title="Leben"></div>
+        <button type="button" class="tu-knopf" id="tu-pause" title="Pause (P)">❚❚</button>
+        <button type="button" class="tu-knopf" id="tu-ton" title="Ton an/aus">🔊</button>
+      </div>
+      <div class="tu-stock" id="tu-stock"><b id="tu-nr">1</b><span id="tu-name">Die Werkstatt</span><em id="tu-schluessel" hidden></em></div>
+
+      <div class="tu-banner" id="tu-banner" hidden></div>
+
+      <!-- Steuerung für Finger -->
+      <div class="tu-steuer" id="tu-steuer" aria-hidden="true">
+        <div class="tu-kreuz" id="tu-kreuz">
+          <i class="k-hoch">▲</i><i class="k-links">◀</i><i class="k-rechts">▶</i><i class="k-runter">▼</i>
+        </div>
+        <button type="button" class="tu-sprung" id="tu-sprung">Sprung</button>
+      </div>
+
+      <!-- Menü -->
+      <div class="tu-fenster" id="tu-menue">
+        <div class="tu-karte">
+          <div class="tu-titel">Turmuhr</div>
+          <p class="tu-unter">Der Uhrwerk-Rabe <b>Krächz</b> hat die Herzfeder der Stadtuhr gestohlen und rollt Zahnräder vom Turm.
+            Hilf der Uhrmacherin <b>Fina</b>, Stockwerk für Stockwerk hinaufzuklettern und die Herzfeder zurückzuholen!</p>
+          <button type="button" class="tu-btn" id="tu-weiter" hidden>Weiterspielen</button>
+          <div class="tu-levels" id="tu-levels"></div>
+          <div class="tu-spalten">
+            <div>
+              <h3>Bestenliste</h3>
+              <ol class="tu-liste" id="tu-liste"></ol>
+            </div>
+            <div class="tu-hilfe">
+              <h3>Steuerung</h3>
+              <p><kbd>←</kbd><kbd>→</kbd> laufen · <kbd>↑</kbd><kbd>↓</kbd> klettern · <kbd>Leertaste</kbd> springen · <kbd>P</kbd> Pause</p>
+              <p>Über Zahnräder springen: 100 Punkte. Mit dem <b>Funkenschild</b> zerstörst du für ein paar Sekunden alles, was dich berührt.
+                Zu tiefe Stürze überlebt Fina nicht. Der Bonus läuft ab, also beeil dich!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div class="tu-fenster" id="tu-pausefenster" hidden>
+        <div class="tu-karte klein">
+          <div class="tu-titel">Pause</div>
+          <button type="button" class="tu-btn" id="tu-fortsetzen">Weiter</button>
+          <button type="button" class="tu-link" id="tu-aufgeben">Aufgeben und zum Menü</button>
+        </div>
+      </div>
+
+      <!-- Spielende -->
+      <div class="tu-fenster" id="tu-ende" hidden>
+        <div class="tu-karte klein">
+          <div class="tu-titel" id="tu-ende-titel">Spiel vorbei</div>
+          <p class="tu-unter" id="tu-ende-text"></p>
+          <div class="tu-endpunkte"><span>Punkte</span><strong id="tu-ende-punkte">0</strong></div>
+          <p class="tu-rekordhinweis" id="tu-ende-rekord" hidden>Neuer Rekord!</p>
+          <div class="tu-reihe">
+            <button type="button" class="tu-btn zweit" id="tu-ende-menue">Menü</button>
+            <button type="button" class="tu-btn" id="tu-ende-nochmal">Nochmal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>

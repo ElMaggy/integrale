@@ -1,0 +1,180 @@
+/* =================== Turmuhr: Kletterspiel im Uhrturm (Messing, Kupfer, Weinrot) =================== */
+body.tu-seite {
+  --tu-messing: #e2b04a;
+  --tu-messing-hell: #ffe3a0;
+  --tu-kupfer: #c56a2d;
+  --tu-tief: #14060b;
+  --tu-tinte: #2a0e19;
+}
+
+.tu-main { max-width: 1200px; padding: 0.7rem 0.6rem 1rem; }
+
+.tu-buehne {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, calc(100svh - 120px), 980px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #12050a;
+  box-shadow: 0 0 0 2px #f5c54299, 0 0 0 5px #5a1a10, 0 18px 50px #000b;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+@media (max-width: 600px) {
+  .tu-main { padding: 0.35rem 0.25rem 0.6rem; }
+  .tu-buehne { height: calc(100svh - 92px); min-height: 520px; border-radius: 14px; }
+}
+.tu-buehne > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Kopfleiste ---------- */
+.tu-hud {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.6rem;
+  pointer-events: none;
+}
+.tu-hud > * { pointer-events: auto; }
+.tu-knopf {
+  flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; cursor: pointer;
+  border: 1px solid #f5c54288; background: #2a0e19e6; color: var(--tu-messing-hell);
+  font: 700 0.95rem/1 var(--font); display: grid; place-items: center;
+  box-shadow: 0 3px 0 #0008;
+}
+.tu-knopf:active { transform: translateY(2px); box-shadow: 0 1px 0 #0008; }
+.tu-wert {
+  pointer-events: none !important;
+  background: #2a0e19d9; border: 1px solid #f5c54255; border-radius: 10px;
+  padding: 0.15rem 0.6rem; text-align: center; min-width: 4.6rem;
+}
+.tu-wert span { display: block; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tu-wert strong { display: block; font: 700 1.05rem/1.15 var(--font); color: var(--tu-messing-hell); font-variant-numeric: tabular-nums; }
+.tu-bonus { margin-left: auto; }
+.tu-bonus strong { color: #ffb36b; }
+.tu-bonus.knapp strong { color: #ff6b6b; animation: tu-blink 0.5s steps(2) infinite; }
+@keyframes tu-blink { 50% { opacity: 0.35; } }
+.tu-leben { pointer-events: none !important; display: flex; gap: 2px; font-size: 1.05rem; min-width: 1rem; }
+.tu-leben i { display: block; width: 14px; height: 18px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Ccircle cx='7' cy='6' r='5' fill='%23ffd9b3'/%3E%3Cpath d='M2 5 Q7 -2 12 5 L12 3 Q7 -1 2 3Z' fill='%23e8642c'/%3E%3Crect x='3' y='3' width='8' height='2.2' rx='1' fill='%23f5c542'/%3E%3Crect x='3' y='11' width='8' height='7' rx='2' fill='%231fa39a'/%3E%3C/svg%3E"); }
+@media (max-width: 560px) {
+  .tu-rekord { display: none; }
+  .tu-wert { min-width: 3.8rem; padding: 0.1rem 0.4rem; }
+  .tu-wert strong { font-size: 0.95rem; }
+  .tu-hud { gap: 0.3rem; padding: 0.4rem; }
+  .tu-knopf { width: 2.05rem; height: 2.05rem; font-size: 0.85rem; }
+}
+
+.tu-stock {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+  top: 3.2rem; display: flex; align-items: center; gap: 0.45rem; white-space: nowrap;
+  background: #2a0e19cc; border: 1px solid #f5c54244; border-radius: 99px; padding: 0.18rem 0.75rem 0.18rem 0.22rem;
+  font-size: 0.8rem; color: var(--text);
+}
+.tu-stock b {
+  width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold-grad); color: #3a1606; font-size: 0.78rem;
+}
+.tu-stock em { font-style: normal; color: var(--tu-messing-hell); }
+
+.tu-banner {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
+  text-align: center; padding: 0.8rem 1.6rem; border-radius: 16px;
+  background: #1d0a12e6; border: 2px solid var(--gold); box-shadow: 0 10px 40px #000b;
+  font: 700 1.5rem/1.2 var(--display); color: var(--gold-hell); white-space: nowrap;
+}
+.tu-banner small { display: block; font: 500 0.85rem/1.4 var(--font); color: var(--muted); margin-top: 0.2rem; white-space: normal; }
+
+/* ---------- Steuerung für Finger ---------- */
+.tu-steuer { display: none; }
+.tu-buehne.touch .tu-steuer {
+  display: block; position: absolute; inset: auto 0 0 0; height: 0; z-index: 2; pointer-events: none;
+}
+.tu-kreuz {
+  position: absolute; left: max(0.8rem, env(safe-area-inset-left)); bottom: 0.9rem; pointer-events: auto;
+  width: var(--tu-kreuz, 150px); height: var(--tu-kreuz, 150px); border-radius: 50%;
+  background: radial-gradient(circle, #ffffff10 0 30%, #2a0e19b8 31% 100%);
+  border: 2px solid #f5c54266; touch-action: none;
+}
+.tu-kreuz i {
+  position: absolute; width: 34%; height: 34%; display: grid; place-items: center;
+  font-style: normal; color: #ffe3a0cc; font-size: 1.1rem; border-radius: 12px;
+}
+.tu-kreuz i.an { background: #f5c54255; color: #fff; }
+.k-hoch { left: 33%; top: 2%; }
+.k-runter { left: 33%; bottom: 2%; }
+.k-links { left: 2%; top: 33%; }
+.k-rechts { right: 2%; top: 33%; }
+.tu-sprung {
+  position: absolute; right: max(0.9rem, env(safe-area-inset-right)); bottom: 1.4rem; pointer-events: auto;
+  width: var(--tu-sprungknopf, 104px); height: var(--tu-sprungknopf, 104px); border-radius: 50%;
+  border: 3px solid #ffe3a0; background: radial-gradient(circle at 35% 30%, #ffe08a, #e2b04a 45%, #9a5a12);
+  color: #3a1606; font: 800 1rem/1 var(--font); letter-spacing: 0.03em;
+  box-shadow: 0 5px 0 #5a2a06, 0 8px 24px #000a; touch-action: none;
+}
+.tu-sprung.an { transform: translateY(4px); box-shadow: 0 1px 0 #5a2a06, 0 4px 12px #000a; }
+
+/* ---------- Fenster ---------- */
+.tu-fenster {
+  position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 0.8rem;
+  background: radial-gradient(circle at 50% 40%, #2a0e19cc, #0b0306f2);
+  overflow-y: auto; touch-action: pan-y;
+}
+.tu-fenster[hidden] { display: none; }
+.tu-karte {
+  width: min(100%, 720px); padding: 1.2rem 1.3rem 1.3rem; border-radius: 18px;
+  background: linear-gradient(180deg, #2a0e19, #1d0a12); border: 1px solid #f5c54266;
+  box-shadow: 0 20px 60px #000c, inset 0 1px 0 #ffffff14; text-align: center;
+}
+.tu-karte.klein { width: min(100%, 400px); }
+.tu-titel {
+  font: 700 2.1rem/1.1 var(--display); letter-spacing: 0.04em;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-bottom: 0.4rem;
+}
+.tu-unter { color: var(--muted); font-size: 0.92rem; line-height: 1.45; margin: 0.3rem auto 0.9rem; max-width: 560px; }
+.tu-unter b { color: var(--tu-messing-hell); }
+.tu-btn {
+  display: inline-block; border: none; cursor: pointer; border-radius: 99px; padding: 0.65rem 1.6rem;
+  background: var(--gold-grad); color: #3a1606; font: 800 1rem/1 var(--font);
+  box-shadow: 0 4px 0 #6a3a06, 0 8px 20px #0008; margin: 0.2rem;
+}
+.tu-btn[hidden] { display: none; }
+.tu-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6a3a06; }
+.tu-btn.zweit { background: #3a1422; color: var(--tu-messing-hell); box-shadow: 0 4px 0 #12050a; border: 1px solid #f5c54255; }
+.tu-link { display: block; margin: 0.8rem auto 0; background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 0.85rem; }
+.tu-reihe { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+
+.tu-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.9rem 0 1rem; }
+@media (max-width: 520px) { .tu-levels { grid-template-columns: repeat(2, 1fr); } }
+.tu-level {
+  position: relative; border-radius: 12px; padding: 0.55rem 0.4rem 0.5rem; cursor: pointer;
+  background: #3a1422; border: 1px solid #f5c54255; color: var(--text); font: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+}
+.tu-level b { width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold-grad); color: #3a1606; }
+.tu-level span { font-size: 0.8rem; }
+.tu-level small { font-size: 0.68rem; color: var(--muted); }
+.tu-level:hover:not(:disabled) { border-color: var(--gold); background: #4a1a2c; }
+.tu-level:disabled { opacity: 0.45; cursor: not-allowed; }
+.tu-level:disabled b { background: #5a4a40; color: #2a1a10; }
+
+.tu-spalten { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem; text-align: left; }
+@media (max-width: 560px) { .tu-spalten { grid-template-columns: 1fr; } }
+.tu-spalten h3 { margin: 0 0 0.4rem; font: 700 1rem/1.2 var(--display); color: var(--gold); }
+.tu-liste { margin: 0; padding-left: 1.4rem; font-size: 0.86rem; color: var(--text); }
+.tu-liste li { padding: 0.12rem 0; font-variant-numeric: tabular-nums; }
+.tu-liste li span { color: var(--muted); font-size: 0.75rem; }
+.tu-liste .leer { list-style: none; margin-left: -1.4rem; color: var(--muted); }
+.tu-hilfe p { margin: 0 0 0.5rem; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+.tu-hilfe b { color: var(--tu-messing-hell); }
+.tu-hilfe kbd {
+  display: inline-block; min-width: 1.4em; padding: 0 0.3em; margin: 0 1px; border-radius: 4px; text-align: center;
+  background: #3a1422; border: 1px solid #f5c54255; color: var(--tu-messing-hell); font: 600 0.75rem/1.5 var(--font);
+}
+
+.tu-endpunkte { margin: 0.4rem 0; }
+.tu-endpunkte span { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.tu-endpunkte strong { font: 700 2.2rem/1.1 var(--font); color: var(--gold-hell); font-variant-numeric: tabular-nums; }
+.tu-rekordhinweis { color: var(--win); font-weight: 700; margin: 0.2rem 0 0.4rem; }
+
+/* Vorschaubild auf der Startseite */
+.karte .bild svg.turmuhr-mini { width: 100%; height: 100%; display: block; filter: none; }
