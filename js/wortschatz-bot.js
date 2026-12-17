@@ -1,8 +1,8 @@
 // Computer-Gegner für Wortschatz: findet alle legbaren Wörter mit dem Wortgraphen
 // (Anker-Verfahren: an jedes freie Feld neben einem liegenden Stein wird links ein Anfang
 // und rechts eine Fortsetzung gebaut, die zu den Querwörtern passt) und wählt je nach Stärke.
-import { ALPHABET } from './wortschatz-woerter.js?v=mxrj86u6';
-import { GROESSE, MITTE, BANK, JOKER, legungPruefen, brettLeer, wert, tauschenMoeglich, zufallInt } from './wortschatz-regeln.js?v=mxrj86u6';
+import { ALPHABET } from './wortschatz-woerter.js?v=mxrj9wv8';
+import { GROESSE, MITTE, BANK, JOKER, legungPruefen, brettLeer, wert, tauschenMoeglich, zufallInt } from './wortschatz-regeln.js?v=mxrj9wv8';
 
 const N = GROESSE;
 const ALLE = (1 << ALPHABET.length) - 1;

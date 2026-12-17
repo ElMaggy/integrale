@@ -1,15 +1,15 @@
 // Schiffe versenken: Aufstellen, Schießen, Bot, zu zweit an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrj86u6';
-import { randomInt } from './rng.js?v=mxrj86u6';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrj9wv8';
+import { randomInt } from './rng.js?v=mxrj9wv8';
 import {
   FLOTTE, GROESSE, SPALTEN, STANDARD_REGELN, felder, passt, zufallsFlotte, neuesBrett, schiessen,
   naechsterAmZug, sicht, sicherFrei, feldName, istVersenkt,
-} from './schiffe-regeln.js?v=mxrj86u6';
-import { schiffSvg } from './schiffe-grafik.js?v=mxrj86u6';
-import { botSchuss } from './schiffe-bot.js?v=mxrj86u6';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxrj86u6';
-import { Chat } from './chat.js?v=mxrj86u6';
-import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrj86u6';
+} from './schiffe-regeln.js?v=mxrj9wv8';
+import { schiffSvg } from './schiffe-grafik.js?v=mxrj9wv8';
+import { botSchuss } from './schiffe-bot.js?v=mxrj9wv8';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxrj9wv8';
+import { Chat } from './chat.js?v=mxrj9wv8';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrj9wv8';
 
 const $ = (id) => document.getElementById(id);
 const el = {

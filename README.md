@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten, das Schwing-Spiel Schwung und der Lauf-Shooter Ansturm.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten, das Schwing-Spiel Schwung, der Lauf-Shooter Ansturm und das Kletterspiel Turmuhr.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -34,6 +34,7 @@ node tools/sudoku-test.mjs   # Sudoku: alle Varianten und Stufen erzeugen, Einde
 node tools/schwung-test.mjs  # Schwung: Seilphysik, Polster, Stacheln; ein Such-Bot muss jedes Level lösen
 node tools/wortschatz-test.mjs # Wortschatz: Wörterbuch, Zugprüfung, Wertung, Spielende, Computer-Gegner
 node tools/ansturm-test.mjs  # Ansturm: Tore, Treffer, Kontakt; Bots spielen 40 Level durch (Schwierigkeit und Rundendauer)
+node tools/turmuhr-test.mjs  # Turmuhr: Laufen, Springen, Leitern; Suche prüft jedes Level, ein Bot muss es mit 3 Leben schaffen (ca. 5 Minuten)
 ```
 
 ## Poker
@@ -141,3 +142,14 @@ Freigeschaltete Levels, Bestzeiten und Medaillen liegen unter `integrale.schwung
 
 Neue oder geänderte Levels mit `node tools/schwung-test.mjs` prüfen: Der Bot sucht per Strahlsuche eine
 Halten/Loslassen-Folge bis ins Ziel und meldet seine Zeit. Die Gold-Zeit eines Levels muss für den Bot erreichbar sein.
+
+## Turmuhr
+
+Kletterspiel in `turmuhr.html`: Die Uhrmacherin Fina klettert über schräge Träger, Förderbänder, Aufzüge und Leitern
+den Uhrturm hinauf, während der Uhrwerk-Rabe Krächz Zahnräder und Sprungfedern herunterschickt. Acht Stockwerke,
+danach beginnt eine schnellere Runde. Logik mit festem Zeitschritt in `js/turmuhr-logic.js`, Stockwerke in
+`js/turmuhr-levels.js`, Darstellung und Steuerung (Tasten, Steuerkreuz und Sprungknopf auf Touch-Geräten) in `js/turmuhr.js`.
+Freigeschaltete Stockwerke und Bestenliste liegen unter `integrale.turmuhr` und werden mit dem Konto abgeglichen.
+
+Nach Änderungen an Stockwerken oder Gegnern `node tools/turmuhr-test.mjs [nr]` ausführen: Eine Breitensuche ohne Gegner
+muss jedes Stockwerk lösen, und ein Bot mit Vorausschau muss es mit drei Leben in mindestens 60 % der Läufe schaffen.

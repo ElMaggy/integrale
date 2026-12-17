@@ -1,5 +1,5 @@
 // Ansturm: Darstellung (Pseudo-3D auf Canvas), Steuerung, Lager-Menü und Speichern.
-import * as A from './ansturm-logic.js?v=mxrj86u6';
+import * as A from './ansturm-logic.js?v=mxrj9wv8';
 
 const KEY = 'integrale.ansturm';
 const $ = (id) => document.getElementById(id);

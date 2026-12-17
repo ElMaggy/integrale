@@ -1,6 +1,6 @@
 // Sudoku: erzeugt Rätsel im Hintergrund, damit die Seite flüssig bleibt.
-import { erzeugen, setzeZufall } from './sudoku-logic.js?v=mxrj86u6';
-import { randomInt } from './rng.js?v=mxrj86u6';
+import { erzeugen, setzeZufall } from './sudoku-logic.js?v=mxrj9wv8';
+import { randomInt } from './rng.js?v=mxrj9wv8';
 
 setzeZufall(randomInt);
 
