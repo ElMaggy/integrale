@@ -1,5 +1,5 @@
 // Reine Spiellogik für den Slot-Automaten (ohne DOM), damit sie testbar ist.
-import { weightedPick } from './rng.js?v=mxrcqcc2';
+import { weightedPick } from './rng.js?v=mxrdh7oh';
 
 export const REELS = 5;
 export const ROWS = 3;
