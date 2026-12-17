@@ -1,6 +1,7 @@
 // Oberfläche und Animation für Plinko.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrdh7oh';
-import { REIHEN, RISIKEN, multiplikatoren, fallweg, fachAusWeg, gewinn } from './plinko-logic.js?v=mxrdh7oh';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrdo25k';
+import { REIHEN, RISIKEN, multiplikatoren, gewinn } from './plinko-logic.js?v=mxrdo25k';
+import { PHYSIK, neueKugel, schritt, fachOben } from './plinko-physik.js?v=mxrdo25k';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -68,11 +69,11 @@ function ton(freq, dauer, lautstaerke, typ = 'sine') {
     /* kein Ton verfügbar */
   }
 }
-function tick() {
+function tick(staerke) {
   const jetzt = performance.now();
   if (jetzt - letzterTick < 35) return;
   letzterTick = jetzt;
-  ton(1500 + Math.random() * 500, 0.03, 0.04, 'triangle');
+  ton(1400 + Math.random() * 600, 0.03, Math.min(0.06, 0.012 * staerke), 'triangle');
 }
 function landeTon(m) {
   if (m >= 10) [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => ton(f, 0.25, 0.12, 'triangle'), i * 90));
@@ -91,7 +92,7 @@ function geometrie() {
   const s = Math.min(breite / (reihen + 2.4), 58, maxHoehe / ((reihen - 1) * 0.86 + 2.9));
   const zeile = s * 0.86;
   const oben = s * 1.3;
-  const fachY = oben + (reihen - 1) * zeile + s * 0.75;
+  const fachY = oben + fachOben(reihen) * s;
   const fachH = Math.max(22, s * 0.78);
   const hoehe = fachY + fachH + s * 0.35;
   const dpr = window.devicePixelRatio || 1;
@@ -103,7 +104,7 @@ function geometrie() {
     breite, hoehe, s, zeile, oben, fachY, fachH,
     cx: breite / 2,
     pegR: Math.max(2.2, s * 0.09),
-    kugelR: Math.max(4.5, s * 0.22),
+    kugelR: s * PHYSIK.kugelR,
   };
 }
 const pegX = (r, j) => G.cx + (j - (r + 2) / 2) * G.s;
@@ -111,51 +112,34 @@ const rowY = (r) => G.oben + r * G.zeile;
 const fachX = (k) => G.cx + (k - reihen / 2) * G.s;
 
 // ---------- Kugeln ----------
-const hopMs = () => 105 + 420 / reihen;
-const FALL_MS = 260;
+// Die Physik läuft schneller als Echtzeit, damit eine Kugel nicht zu lange unterwegs ist.
+const TEMPO = 2.6;
+const MAX_SCHRITTE = 120; // pro Bild und Kugel, falls der Tab kurz hing
 
-/** Berührpunkte der Kugel an jeder Reihe. */
-function kontaktpunkt(kugel, r) {
-  const j = 1 + kugel.weg.slice(0, r).reduce((a, b) => a + b, 0);
-  const dir = kugel.weg[r] ? 1 : -1;
-  return { x: pegX(r, j) + dir * G.s * 0.1, y: rowY(r) - (G.pegR + G.kugelR) * 0.95, j };
-}
-
-function position(kugel, jetzt) {
-  const e = jetzt - kugel.t0;
-  if (e < FALL_MS) {
-    const p = kontaktpunkt(kugel, 0);
-    const t = e / FALL_MS;
-    return { x: G.cx + kugel.versatz * (1 - t) + (p.x - G.cx) * t, y: G.oben - G.s * 1.15 + (p.y - G.oben + G.s * 1.15) * t * t };
+function physikSchritt(kugel, jetzt, echtMs) {
+  kugel.rest += (echtMs / 1000) * TEMPO;
+  let n = 0;
+  while (kugel.rest >= PHYSIK.dt && n++ < MAX_SCHRITTE) {
+    kugel.rest -= PHYSIK.dt;
+    const fach = schritt(kugel.k, reihen, undefined, (r, j, staerke) => treffer(r, j, staerke, jetzt));
+    if (fach !== null) {
+      landen(kugel, fach, jetzt);
+      return;
+    }
   }
-  const hop = hopMs();
-  const e2 = e - FALL_MS;
-  const i = Math.floor(e2 / hop);
-  while (kugel.reihe < Math.min(i, reihen - 1) + 1) treffer(kugel, kugel.reihe++, jetzt);
-  if (i < reihen - 1) {
-    const a = kontaktpunkt(kugel, i);
-    const b = kontaktpunkt(kugel, i + 1);
-    const t = (e2 - i * hop) / hop;
-    const bogen = G.zeile * 0.45 * Math.sin(Math.PI * Math.min(1, t * 1.15));
-    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t * t - bogen };
-  }
-  const a = kontaktpunkt(kugel, reihen - 1);
-  const ziel = { x: fachX(kugel.fach), y: G.fachY + G.fachH * 0.35 };
-  const t = Math.min(1, (e2 - (reihen - 1) * hop) / (hop * 1.2));
-  if (t >= 1 && !kugel.gelandet) landen(kugel, jetzt);
-  const bogen = G.zeile * 0.4 * Math.sin(Math.PI * Math.min(1, t * 1.3));
-  return { x: a.x + (ziel.x - a.x) * Math.min(1, t * 1.2), y: a.y + (ziel.y - a.y) * t * t - bogen };
+  if (n >= MAX_SCHRITTE) kugel.rest = 0;
 }
 
-function treffer(kugel, r, jetzt) {
-  pegLicht.set(`${r},${kontaktpunkt(kugel, r).j}`, jetzt);
-  tick();
+function treffer(r, j, staerke, jetzt) {
+  if (staerke < 0.8) return; // Rollen ohne echten Aufprall
+  pegLicht.set(`${r},${j}`, jetzt);
+  tick(staerke);
 }
 
-function landen(kugel, jetzt) {
+function landen(kugel, fach, jetzt) {
   kugel.gelandet = true;
-  fachLicht.set(kugel.fach, jetzt);
-  const m = kugel.multi;
+  fachLicht.set(fach, jetzt);
+  const m = multis[fach];
   const g = gewinn(kugel.einsatz, m);
   if (g > 0) wallet.add(g);
   stat.gewinn += g;
@@ -183,9 +167,7 @@ function abwerfen() {
     updateButtons();
     return false;
   }
-  const weg = fallweg(reihen);
-  const fach = fachAusWeg(weg);
-  kugeln.push({ weg, fach, multi: multis[fach], einsatz, t0: performance.now(), reihe: 0, gelandet: false, versatz: (Math.random() - 0.5) * G.s * 0.3 });
+  kugeln.push({ k: neueKugel(), einsatz, rest: 0, gelandet: false });
   stat.kugeln++;
   stat.einsatz += einsatz;
   updateStat();
@@ -199,12 +181,17 @@ let laeuft = false;
 function starteSchleife() {
   if (laeuft) return;
   laeuft = true;
+  letztesBild = performance.now();
   requestAnimationFrame(frame);
 }
+let letztesBild = 0;
 function frame(jetzt) {
+  const echtMs = Math.min(50, Math.max(0, jetzt - letztesBild));
+  letztesBild = jetzt;
+  for (const kugel of kugeln) if (!kugel.gelandet) physikSchritt(kugel, jetzt, echtMs);
   zeichnen(jetzt);
   for (let i = kugeln.length - 1; i >= 0; i--) {
-    if (kugeln[i].gelandet && jetzt - kugeln[i].t0 > 0) kugeln.splice(i, 1);
+    if (kugeln[i].gelandet) kugeln.splice(i, 1);
   }
   const lichtAktiv = [...pegLicht.values(), ...fachLicht.values()].some((t) => jetzt - t < 400);
   if (kugeln.length || lichtAktiv) requestAnimationFrame(frame);
@@ -288,8 +275,8 @@ function zeichnen(jetzt) {
   // Kugeln
   for (const kugel of kugeln) {
     if (kugel.gelandet) continue;
-    const { x, y } = position(kugel, jetzt);
-    if (kugel.gelandet) continue;
+    const x = G.cx + kugel.k.x * s;
+    const y = G.oben + kugel.k.y * s;
     const grad = ctx.createRadialGradient(x - kugelR * 0.35, y - kugelR * 0.4, kugelR * 0.1, x, y, kugelR);
     grad.addColorStop(0, '#fff3c4');
     grad.addColorStop(0.5, '#ff4d5e');

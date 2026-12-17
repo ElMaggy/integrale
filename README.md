@@ -26,7 +26,7 @@ node tools/slots-test.mjs   # Linienbewertung
 node tools/slots-sim.mjs    # Auszahlungsquote per Simulation (aktuell ca. 96 %)
 node tools/roulette-test.mjs # Roulette-Wetten und Auszahlungen
 node tools/billard-test.mjs  # Billard: Physik, 8-Ball-Regeln, Bot-Partien
-node tools/plinko-test.mjs   # Plinko: Auszahlungstabellen und Zufallsverteilung
+node tools/plinko-test.mjs   # Plinko: Auszahlungsquoten und Physik (Verteilung passt zur gemessenen Tabelle)
 node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-Stärken
 node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca. 1 Minute)
 node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simulation

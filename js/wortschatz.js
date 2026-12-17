@@ -1,13 +1,13 @@
 // Wortschatz: Wortlegespiel gegen den Computer, an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrdh7oh';
-import { woerterbuchLaden, ALPHABET } from './wortschatz-woerter.js?v=mxrdh7oh';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrdo25k';
+import { woerterbuchLaden, ALPHABET } from './wortschatz-woerter.js?v=mxrdo25k';
 import {
   GROESSE, BANK, JOKER, BONUS, wert, neuesSpiel, legungPruefen, legen, tauschen, passen, aufgeben,
   tauschenMoeglich, mischen,
-} from './wortschatz-regeln.js?v=mxrdh7oh';
-import { botZug } from './wortschatz-bot.js?v=mxrdh7oh';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './wortschatz-online.js?v=mxrdh7oh';
-import { Chat } from './chat.js?v=mxrdh7oh';
+} from './wortschatz-regeln.js?v=mxrdo25k';
+import { botZug } from './wortschatz-bot.js?v=mxrdo25k';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './wortschatz-online.js?v=mxrdo25k';
+import { Chat } from './chat.js?v=mxrdo25k';
 
 const SPEICHER = 'integrale.wortschatz';
 const WB_URL = new URL('../daten/wortschatz.bin?v=1', import.meta.url);
