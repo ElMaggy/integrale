@@ -1,6 +1,6 @@
 // Turmuhr: Darstellung, Steuerung (Tasten, Steuerkreuz), Spielablauf, Ton und Speicherstand.
-import { LEVELS } from './turmuhr-levels.js?v=mxrj1xk0';
-import { W, H, DT, FINA, SCHILD_ZEIT, neueWelt, schritt, flaeche, bandTempo } from './turmuhr-logic.js?v=mxrj1xk0';
+import { LEVELS } from './turmuhr-levels.js?v=mxrj9wv8';
+import { W, H, DT, FINA, SCHILD_ZEIT, neueWelt, schritt, flaeche, bandTempo } from './turmuhr-logic.js?v=mxrj9wv8';
 
 const KEY = 'integrale.turmuhr';
 const START_LEBEN = 3;

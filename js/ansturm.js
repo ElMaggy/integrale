@@ -1,5 +1,5 @@
 // Ansturm: Darstellung (Pseudo-3D auf Canvas), Steuerung, Lager-Menü und Speichern.
-import * as A from './ansturm-logic.js?v=mxrj1xk0';
+import * as A from './ansturm-logic.js?v=mxrj9wv8';
 
 const KEY = 'integrale.ansturm';
 const $ = (id) => document.getElementById(id);
@@ -768,7 +768,8 @@ function ereignisse() {
       case 'beute': {
         puff(e.x, e.z, '#ffb067', 26, 1.6, 0.7, true);
         puff(e.x, e.z, '#fff6b0', 12, 1.2);
-        const t = { waffe: `Waffe: ${A.WAFFEN[e.wert - 1].name}!`, truppe: `+${e.wert}`, muenzen: `+${e.wert} Münzen`, feuer: 'Feuerrate +30 %' }[e.art];
+        const t = e.art === 'waffe' ? `Waffe: ${A.WAFFEN[e.wert - 1].name}!`
+          : e.art === 'truppe' ? `+${e.wert}` : e.art === 'muenzen' ? `+${e.wert} Münzen` : 'Feuerrate +30 %';
         popup(t, e.x, e.z, { waffe: '#e3b6ff', truppe: '#7dd3ff', muenzen: '#ffe066', feuer: '#ffb067' }[e.art], 28, 2.6, 1.4);
         klang.platzen();
         if (e.art === 'muenzen') klang.muenze(); else klang.gut();
@@ -935,6 +936,15 @@ el.endeWeiter.addEventListener('click', starte);
 let letzte = performance.now();
 const DT = 1 / 60;
 function frame(jetzt) {
+  // Ein Fehler in einem Bild darf die Schleife nie anhalten (sonst friert das Spiel ein).
+  try {
+    bild(jetzt);
+  } catch (err) {
+    console.error(err);
+  }
+  requestAnimationFrame(frame);
+}
+function bild(jetzt) {
   const dt = Math.min(0.05, (jetzt - letzte) / 1000);
   letzte = jetzt;
   if (modus !== 'pause') zeit += dt;
@@ -959,7 +969,6 @@ function frame(jetzt) {
   }
   if (modus !== 'pause') effekteSchritt(dt);
   zeichne();
-  requestAnimationFrame(frame);
 }
 
 // ---------- Lager ----------

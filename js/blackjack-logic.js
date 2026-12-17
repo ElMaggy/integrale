@@ -3,7 +3,7 @@
 // Dealer schaut bei Ass oder Zehn nach Blackjack, Verdoppeln auf zwei beliebigen Karten,
 // Teilen bis zu 4 Hände, geteilte Asse bekommen je nur eine Karte,
 // Verdoppeln nach Teilen erlaubt, Versicherung zahlt 2:1.
-import { shuffle } from './rng.js?v=mxrj1xk0';
+import { shuffle } from './rng.js?v=mxrj9wv8';
 
 export const SUITS = ['♠', '♥', '♦', '♣'];
 export const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];

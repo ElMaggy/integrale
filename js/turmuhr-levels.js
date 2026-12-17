@@ -2,7 +2,7 @@
 // Plattformen: [x1, y1, x2, y2, extra]  (y = Oberkante; schräge Träger rollen Zahnräder bergab)
 // Leitern:     [x, obenPlattform, untenPlattform, kaputt]  (kaputte Leitern nutzen nur Gegner)
 // Items:       [typ, x, plattform]
-import { flaeche } from './turmuhr-logic.js?v=mxrj1xk0';
+import { flaeche } from './turmuhr-logic.js?v=mxrj9wv8';
 
 function baue(def) {
   const plattformen = def.p.map(([x1, y1, x2, y2, extra = {}]) => ({ x1, y1, x2, y2, ...extra }));
