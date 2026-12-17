@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik und das Block-Puzzle Tresor.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor und Sudoku in zwölf Varianten.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -30,6 +30,7 @@ node tools/plinko-test.mjs   # Plinko: Auszahlungstabellen und Zufallsverteilung
 node tools/schiffe-test.mjs  # Schiffe versenken: Regeln, Flottenprüfung, Bot-Stärken
 node tools/chipfabrik-test.mjs # Chipfabrik: Logik und Balancing-Simulation (ca. 1 Minute)
 node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simulation
+node tools/sudoku-test.mjs   # Sudoku: alle Varianten und Stufen erzeugen, Eindeutigkeit und Lösbarkeit prüfen
 ```
 
 ## Poker
@@ -96,3 +97,13 @@ Block-Puzzle in `tresor.html`: 8×8-Wand, je drei Teile zum Ziehen (Finger oder 
 werden geknackt, Serien erhöhen den Multiplikator. Logik in `js/tresor-logic.js`, Seite in `js/tresor.js`,
 Aussehen in `css/tresor.css`. Rekord, Statistik und laufende Partie liegen unter `integrale.tresor` und werden
 damit vom Konto-Abgleich automatisch mitgenommen. Kein Einsatz, das Guthaben bleibt unberührt.
+
+## Sudoku
+
+`sudoku.html` mit zwölf Varianten (Klassisch, Mini 4×4 und 6×6, Mega 16×16, Samurai, X, Chaos, Hyper, Killer,
+Größer/Kleiner, Kropki, Gerade/Ungerade) in vier Stufen. `js/sudoku-logic.js` enthält ein gemeinsames Modell
+(Einheiten, Käfige, Nachbar-Beziehungen, Paritäten), einen Löser mit Propagation und Suche sowie die Erzeugung:
+aus einer zufälligen Lösung werden Vorgaben entfernt, solange das Rätsel genau eine Lösung hat
+(Leicht und Mittel zusätzlich ohne Raten lösbar). Die Erzeugung läuft in `js/sudoku-worker.js`,
+die Zeichnung als SVG in `js/sudoku-zeichnen.js`, die Anleitungen mit Beispielen in `js/sudoku-anleitung.js`.
+Spielstand und Bestzeiten: `integrale.sudoku`.
