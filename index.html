@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor und Sudoku mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor, Sudoku und das Schwing-Spiel Schwung mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxrc203f">
-  <link rel="stylesheet" href="css/style.css?v=mxrc203f">
-  <link rel="stylesheet" href="css/tresor.css?v=mxrc203f">
-  <link rel="stylesheet" href="css/sudoku.css?v=mxrc203f">
-  <script type="module" src="js/header.js?v=mxrc203f"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/style.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/tresor.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/sudoku.css?v=mxrc9f9o">
+  <link rel="stylesheet" href="css/schwung.css?v=mxrc9f9o">
+  <script type="module" src="js/header.js?v=mxrc9f9o"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrc203f';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrc203f';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrc9f9o';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrc9f9o';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -30,7 +31,7 @@
   <main>
     <section class="hero">
       <h1>integrale</h1>
-      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, die Chipfabrik, das Block-Puzzle Tresor und Sudoku in zwölf Varianten. Mit Spielgeld, ganz ohne Risiko.</p>
+      <p>Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, die Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten und das Schwing-Spiel Schwung. Mit Spielgeld, ganz ohne Risiko.</p>
     </section>
 
     <div class="karten">
@@ -148,6 +149,14 @@
         <div class="text">
           <h2>Sudoku</h2>
           <p>Zwölf Varianten von Mini bis Samurai, Killer und Kropki, in vier Stufen.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="schwung.html">
+        <div class="bild"><svg class="schwung-mini" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sw-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8f2"/><stop offset=".6" stop-color="#e4f7ef"/><stop offset="1" stop-color="#ffe4cf"/></linearGradient></defs><rect width="300" height="160" fill="url(#sw-himmel)"/><circle cx="240" cy="38" r="20" fill="#fff4cf"/><path d="M0 130 Q60 95 120 120 T240 110 T300 115 V160 H0Z" fill="#98d5c3"/><ellipse cx="70" cy="40" rx="26" ry="9" fill="#fff" opacity=".85"/><path d="M150 30 L104 98" stroke="#23324a" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="30" r="7" fill="#fff" stroke="#23324a" stroke-width="3.5"/><circle cx="235" cy="70" r="7" fill="#fff" stroke="#23324a" stroke-width="3.5"/><path d="M98 104 L70 96 L52 104" fill="none" stroke="#17a398" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="98" r="14" fill="#ff7a59"/><circle cx="100" cy="94" r="3.6" fill="#fff"/><circle cx="110" cy="94" r="3.6" fill="#fff"/><circle cx="101.5" cy="94.5" r="1.8" fill="#23324a"/><circle cx="111.5" cy="94.5" r="1.8" fill="#23324a"/><circle cx="270" cy="100" r="16" fill="none" stroke="#8b5cf6" stroke-width="5" stroke-dasharray="9 5"/></svg></div>
+        <div class="text">
+          <h2>Schwung</h2>
+          <p>Halten, schwingen, loslassen: 12 Levels mit Flix bis zum Zielring.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>

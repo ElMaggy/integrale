@@ -1,8 +1,8 @@
 // Sudoku: Seite, Eingabe, Notizen, Rückgängig, Prüfen, Hinweise, Speichern.
-import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse } from './sudoku-logic.js?v=mxrc203f';
-import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrc203f';
-import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrc203f';
-import { randomInt } from './rng.js?v=mxrc203f';
+import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse } from './sudoku-logic.js?v=mxrc9f9o';
+import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrc9f9o';
+import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrc9f9o';
+import { randomInt } from './rng.js?v=mxrc9f9o';
 
 setzeZufall(randomInt);
 
