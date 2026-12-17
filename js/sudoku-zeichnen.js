@@ -1,5 +1,5 @@
 // Sudoku: Spielfeld als SVG (Regionen, Käfige, Punkte, Zeichen, Ziffern, Notizen).
-import { variante, rasterMasse, hyperFenster, diagonalen, zeichen } from './sudoku-logic.js?v=mxrc9f9o';
+import { variante, rasterMasse, hyperFenster, diagonalen, zeichen } from './sudoku-logic.js?v=mxrcqcc2';
 
 export const S = 100; // Zellgröße im SVG
 const RAND = 5;
@@ -131,6 +131,7 @@ export function zeichneBrett(p, z = {}) {
       if (!vorgabe && z.konflikt && z.konflikt.has(i)) k += ' konflikt';
       if (!vorgabe && z.falsch && z.falsch.has(i)) k += ' konflikt';
       if (!vorgabe && z.hinweis === i) k += ' tipp';
+      else if (!vorgabe && z.partner && z.partner.has(i)) k += ' partner';
       txt += `<text x="${cx}" y="${cy + gross * 0.35}" font-size="${gross}" class="su-ziffer ${k}">${zeichen(w)}</text>`;
     } else if (z.notizen && z.notizen[i]) {
       const spalten = n === 4 ? 2 : n === 6 ? 3 : n === 16 ? 4 : 3;

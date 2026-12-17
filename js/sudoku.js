@@ -1,8 +1,10 @@
 // Sudoku: Seite, Eingabe, Notizen, Rückgängig, Prüfen, Hinweise, Speichern.
-import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse } from './sudoku-logic.js?v=mxrc9f9o';
-import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrc9f9o';
-import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrc9f9o';
-import { randomInt } from './rng.js?v=mxrc9f9o';
+import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrcqcc2';
+import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrcqcc2';
+import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrcqcc2';
+import { randomInt } from './rng.js?v=mxrcqcc2';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrcqcc2';
+import { Chat } from './chat.js?v=mxrcqcc2';
 
 setzeZufall(randomInt);
 
@@ -17,6 +19,11 @@ const el = {
   stGeloest: $('st-geloest'), stBest: $('st-best'), stHinweise: $('st-hinweise'),
   auswahl: $('su-auswahl'), varianten: $('su-varianten'), stufen: $('su-stufen'), vorschau: $('su-vorschau'),
   start: $('su-start'), abbrechen: $('su-abbrechen'),
+  tabs: $('su-tabs'), onlineWahl: $('su-online-wahl'), spielart: $('su-spielart'), nameZeile: $('su-name-zeile'),
+  beitretenZeile: $('su-beitreten-zeile'), nameEingabe: $('su-name-eingabe'), code: $('su-code'), beitreten: $('su-beitreten'),
+  onlineInfo: $('su-online-info'), titel: $('su-auswahl-titel'),
+  online: $('su-online'), raumcode: $('su-raumcode'), spieler: $('su-spieler'), aufgeben: $('su-aufgeben'), verlassen: $('su-verlassen'),
+  overlay: $('su-overlay'),
 };
 
 // ---------- Speicherstand ----------
@@ -41,8 +48,12 @@ function gueltigesSpiel(s) {
 }
 let spiel = gueltigesSpiel(stand.spiel) ? stand.spiel : null;
 let m = spiel ? modell(spiel.p) : null;
+/** 'solo' oder 'online'. Das Einzelspiel bleibt beim Online-Spielen gespeichert. */
+let modus = 'solo';
+let soloSpiel = spiel;
 const speichern = () => {
-  stand.spiel = spiel;
+  if (modus === 'solo') soloSpiel = spiel;
+  stand.spiel = soloSpiel;
   try { localStorage.setItem(KEY, JSON.stringify(stand)); } catch { /* voll */ }
 };
 
@@ -72,7 +83,7 @@ function zeichnen() {
   const nahe = auswahl >= 0 ? m.peers[auswahl] : [];
   el.brett.innerHTML = zeichneBrett(spiel.p, {
     werte: spiel.werte, notizen: spiel.notizen, auswahl, nahe,
-    konflikt: konflikte(spiel.p, spiel.werte), falsch, hinweis: hinweisZelle,
+    konflikt: konflikte(spiel.p, spiel.werte), falsch, hinweis: hinweisZelle, partner: partnerZellen(),
   });
   const v = variante(spiel.p.v);
   document.body.dataset.groesse = v.samurai ? 'samurai' : v.n;
@@ -84,8 +95,8 @@ function zifferKnoepfe() {
   const anzahl = new Array(n + 1).fill(0);
   for (const i of m.aktiv) if (spiel.werte[i]) anzahl[spiel.werte[i]]++;
   // Wie oft kommt jede Ziffer insgesamt vor (Samurai: nicht n-mal, sondern je nach Gitter)
-  const soll = new Array(n + 1).fill(0);
-  for (const i of m.aktiv) soll[spiel.p.loesung[i]]++;
+  // Jede Ziffer kommt gleich oft vor (auch beim Samurai: 41-mal)
+  const soll = new Array(n + 1).fill(m.aktiv.length / n);
   if (el.ziffern.childElementCount !== n) {
     el.ziffern.dataset.n = n;
     el.ziffern.innerHTML = Array.from({ length: n }, (_, k) =>
@@ -145,6 +156,7 @@ function schritt(alt) {
 
 function eingeben(w) {
   if (!spiel || spiel.fertig || laedt) return;
+  const vorher = spiel.werte.slice();
   if (auswahl < 0) { meldung('Wähle zuerst ein Feld aus.'); return; }
   const i = auswahl;
   if (istVorgabe(i)) { meldung('Vorgegebene Zahlen lassen sich nicht ändern.'); return; }
@@ -166,6 +178,7 @@ function eingeben(w) {
     for (const p of nb) spiel.notizen[p] &= ~(1 << w);
   }
   meldung('');
+  abgleichen(vorher);
   nachZug();
 }
 
@@ -173,10 +186,12 @@ function radieren() {
   if (!spiel || spiel.fertig || auswahl < 0 || istVorgabe(auswahl)) return;
   const i = auswahl;
   if (!spiel.werte[i] && !spiel.notizen[i]) return;
+  const vorher = spiel.werte.slice();
   schritt(aenderung([i]));
   spiel.werte[i] = 0;
   spiel.notizen[i] = 0;
   falsch.delete(i);
+  abgleichen(vorher);
   nachZug();
 }
 
@@ -184,15 +199,18 @@ function rueckgaengig() {
   if (!spiel || spiel.fertig) return;
   const alt = spiel.undo.pop();
   if (!alt) { meldung('Nichts zum Rückgängigmachen.'); return; }
+  const vorher = spiel.werte.slice();
   for (const [i, w, nz] of alt) { spiel.werte[i] = w; spiel.notizen[i] = nz; falsch.delete(i); }
   auswahl = alt[0][0];
   hinweisZelle = -1;
   meldung('');
+  abgleichen(vorher);
   nachZug();
 }
 
 function pruefen() {
   if (!spiel || spiel.fertig) return;
+  if (modus === 'online') { raum?.senden({ t: 'pruefen' }); return; }
   falsch = new Set();
   let leer = 0;
   for (const i of m.aktiv) {
@@ -209,37 +227,15 @@ function pruefen() {
 
 function hinweis() {
   if (!spiel || spiel.fertig || laedt) return;
-  const L = spiel.p.loesung;
-  // 1. Falsche Eingaben zuerst korrigieren
-  const fehler = m.aktiv.filter((i) => spiel.werte[i] && spiel.werte[i] !== L[i]);
-  let ziel = -1, text = '';
-  if (fehler.length) {
-    ziel = fehler.includes(auswahl) ? auswahl : fehler[0];
-    text = `Hier stand eine falsche Zahl. Richtig ist die ${zeichen(L[ziel])}.`;
-  } else {
-    // 2. Ein Feld mit möglichst wenigen Kandidaten aufdecken
-    const kand = (i) => {
-      let mask = m.start[i];
-      for (const p of m.peers[i]) if (spiel.werte[p]) mask &= ~(1 << spiel.werte[p]);
-      return mask;
-    };
-    const leer = m.aktiv.filter((i) => !spiel.werte[i]);
-    if (!leer.length) return;
-    let best = Infinity;
-    const besteListe = [];
-    for (const i of leer) {
-      let c = 0, x = kand(i);
-      while (x) { x &= x - 1; c++; }
-      if (c < best) { best = c; besteListe.length = 0; }
-      if (c === best) besteListe.push(i);
-    }
-    // Ausgewähltes Feld bevorzugen, wenn es leer ist
-    ziel = leer.includes(auswahl) ? auswahl : besteListe[randomInt(besteListe.length)];
-    const anz = (() => { let c = 0, x = kand(ziel); while (x) { x &= x - 1; c++; } return c; })();
-    text = anz === 1
-      ? `In dieses Feld passt nur noch die ${zeichen(L[ziel])}.`
-      : `Hier gehört die ${zeichen(L[ziel])} hin.`;
+  if (modus === 'online') {
+    if (oz?.modus === 'rennen') meldung('Im Wettrennen gibt es keine Hinweise.');
+    else raum?.senden({ t: 'hinweis', auswahl });
+    return;
   }
+  const L = spiel.p.loesung;
+  const h = hinweisFinden(spiel.p, m, spiel.werte, auswahl);
+  if (!h) return;
+  const ziel = h.i, text = h.text;
   const nb = [...m.peers[ziel]].filter((p) => !spiel.werte[p] && spiel.notizen[p] & (1 << L[ziel]));
   schritt(aenderung([ziel, ...nb]));
   spiel.werte[ziel] = L[ziel];
@@ -254,6 +250,7 @@ function hinweis() {
 }
 
 function nachZug() {
+  if (modus === 'online') { zeichnen(); return; }
   if (m.aktiv.every((i) => spiel.werte[i] === spiel.p.loesung[i])) geschafft();
   speichern();
   zeichnen();
@@ -302,7 +299,8 @@ function erzeugeIm(vid, sid) {
   });
 }
 
-async function neuesSpiel(vid, sid) {
+/** Erzeugt ein Rätsel (im Worker) und zeigt währenddessen die Ladeanzeige. */
+async function raetselErzeugen(vid, sid) {
   laedt = true;
   el.laden.hidden = false;
   el.geloest.hidden = true;
@@ -316,6 +314,14 @@ async function neuesSpiel(vid, sid) {
     await new Promise((r) => setTimeout(r, 30));
     p = erzeugen(vid, sid);
   }
+  laedt = false;
+  el.laden.hidden = true;
+  return p;
+}
+
+async function neuesSpiel(vid, sid) {
+  if (modus === 'online') onlineVerlassen(false);
+  const p = await raetselErzeugen(vid, sid);
   spiel = {
     p,
     werte: p.vorgaben.slice(),
@@ -326,16 +332,19 @@ async function neuesSpiel(vid, sid) {
   auswahl = -1;
   falsch = new Set();
   hinweisZelle = -1;
-  laedt = false;
-  el.laden.hidden = true;
   speichern();
   kopfZeigen();
   zeichnen();
 }
 
 // ---------- Auswahl-Dialog ----------
-let wahl = { ...stand.wahl };
+let wahl = { ...stand.wahl, modus: stand.wahl.modus === 'zusammen' ? 'zusammen' : 'rennen' };
+/** tab: 'allein' | 'online'; imRaum: neues Rätsel für den bestehenden Online-Raum */
+let tab = 'allein';
+let onlineOk = false;
 function auswahlZeigen() {
+  const imRaum = modus === 'online';
+  if (imRaum) tab = 'online';
   el.varianten.innerHTML = VARIANTEN.map((v) => `
     <button type="button" class="su-var${v.id === wahl.v ? ' aktiv' : ''}" data-v="${v.id}">
       <strong>${v.name}</strong><span>${v.kurz}</span>
@@ -343,6 +352,23 @@ function auswahlZeigen() {
   el.stufen.innerHTML = STUFEN.map((s) => `<button type="button" class="btn klein${s.id === wahl.s ? ' aktiv' : ''}" data-s="${s.id}">${s.name}</button>`).join('');
   const a = ANLEITUNG[wahl.v];
   el.vorschau.textContent = a.sonder;
+  for (const b of el.tabs.children) b.classList.toggle('aktiv', b.dataset.tab === tab);
+  el.tabs.hidden = imRaum;
+  el.onlineWahl.hidden = tab !== 'online';
+  for (const b of el.spielart.children) b.classList.toggle('aktiv', b.dataset.modus === wahl.modus);
+  el.nameZeile.hidden = imRaum;
+  el.beitretenZeile.hidden = imRaum;
+  el.titel.textContent = imRaum ? `Neues Rätsel für Raum ${raum?.code ?? ''}` : 'Neues Spiel';
+  if (imRaum && oz?.phase === 'spiel') {
+    el.onlineInfo.textContent = 'Ein neues Rätsel geht erst, wenn die laufende Partie vorbei ist.';
+    el.start.disabled = true;
+  } else if (tab === 'online' && !onlineOk) {
+    el.onlineInfo.textContent = 'Online-Spiele gibt es nur auf der Cloudflare-Fassung der Seite.';
+    el.start.disabled = true;
+  } else {
+    el.start.disabled = false;
+  }
+  el.start.textContent = tab === 'allein' ? "Los geht's" : imRaum ? 'Rätsel starten' : 'Raum erstellen';
   el.abbrechen.hidden = !spiel;
   el.auswahl.hidden = false;
 }
@@ -358,15 +384,318 @@ el.stufen.addEventListener('click', (e) => {
   wahl.s = b.dataset.s;
   auswahlZeigen();
 });
-el.start.addEventListener('click', () => {
-  el.auswahl.hidden = true;
-  stand.wahl = { ...wahl };
-  neuesSpiel(wahl.v, wahl.s);
+el.tabs.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  tab = b.dataset.tab;
+  el.onlineInfo.textContent = '';
+  auswahlZeigen();
 });
+el.spielart.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-modus]');
+  if (!b) return;
+  wahl.modus = b.dataset.modus;
+  auswahlZeigen();
+});
+el.start.addEventListener('click', async () => {
+  stand.wahl = { ...wahl };
+  if (tab === 'allein') {
+    el.auswahl.hidden = true;
+    neuesSpiel(wahl.v, wahl.s);
+    return;
+  }
+  if (modus === 'online') {
+    // Neues Rätsel im selben Raum
+    el.auswahl.hidden = true;
+    const p = await raetselErzeugen(wahl.v, wahl.s);
+    raum?.senden({ t: 'neu', p, modus: wahl.modus });
+    return;
+  }
+  if (!nameLesen()) return;
+  el.auswahl.hidden = true;
+  erstellVersuche = 0;
+  const p = await raetselErzeugen(wahl.v, wahl.s);
+  onlineStarten(neuerCode(), { p, modus: wahl.modus });
+});
+el.beitreten.addEventListener('click', () => {
+  const code = el.code.value.trim().toUpperCase();
+  if (!codeGueltig(code)) {
+    el.onlineInfo.textContent = 'Der Raumcode hat 4 Zeichen, zum Beispiel K7PX.';
+    return;
+  }
+  if (!nameLesen()) return;
+  el.auswahl.hidden = true;
+  onlineStarten(code, null);
+});
+el.code.addEventListener('keydown', (e) => e.key === 'Enter' && el.beitreten.click());
 el.abbrechen.addEventListener('click', () => { el.auswahl.hidden = true; });
 el.auswahl.addEventListener('click', (e) => { if (e.target === el.auswahl && spiel) el.auswahl.hidden = true; });
-el.neu.addEventListener('click', () => { wahl = { ...stand.wahl }; auswahlZeigen(); });
-el.nochmal.addEventListener('click', () => { wahl = { ...stand.wahl }; auswahlZeigen(); });
+el.neu.addEventListener('click', () => { wahl = { ...wahl, ...stand.wahl }; if (modus !== 'online') tab = 'allein'; auswahlZeigen(); });
+el.nochmal.addEventListener('click', () => { wahl = { ...wahl, ...stand.wahl }; tab = 'allein'; auswahlZeigen(); });
+
+// ---------- Online ----------
+let raum = null;
+let chat = null;
+/** Letzter Zustand vom Server */
+let oz = null;
+let zeitBasis = 0;
+let meinName = '';
+let erstellVersuche = 0;
+let endeGezeigt = -1;
+const NAME_KEY = 'integrale.sudoku.name';
+
+function nameLesen() {
+  meinName = el.nameEingabe.value.trim().slice(0, 16);
+  if (!meinName) {
+    el.onlineInfo.textContent = 'Bitte gib zuerst deinen Namen ein.';
+    el.nameEingabe.focus();
+    return false;
+  }
+  localStorage.setItem(NAME_KEY, meinName);
+  return true;
+}
+
+function partnerZellen() {
+  if (modus !== 'online' || !oz?.wer) return null;
+  const s = new Set();
+  oz.wer.forEach((w, i) => { if (w === 1 - oz.sitz && spiel.werte[i]) s.add(i); });
+  return s;
+}
+
+/** Schickt dem Server alle Felder, deren Wert sich gegenüber vorher geändert hat. */
+function abgleichen(vorher) {
+  if (modus !== 'online' || !raum) return;
+  for (const i of m.aktiv) if (spiel.werte[i] !== vorher[i]) raum.senden({ t: 'setzen', i, w: spiel.werte[i] });
+}
+
+function onlineStarten(code, start) {
+  if (raum) raum.schliessen();
+  if (modus === 'solo') soloSpiel = spiel;
+  modus = 'online';
+  oz = null;
+  endeGezeigt = -1;
+  spiel = null;
+  auswahl = -1;
+  el.geloest.hidden = true;
+  raum = new OnlineRaum(code, meinName, start, { nachricht: onlineNachricht, status: onlineStatus });
+  chat?.entfernen();
+  chat = new Chat({
+    senden: (text) => raum?.senden({ t: 'chat', text }),
+    loeschen: (id) => raum?.senden({ t: 'chatLoeschen', id }),
+  }).einhaengen();
+  history.replaceState(null, '', `${location.pathname}?raum=${code}`);
+  sessionStorage.setItem('integrale.sudoku.raum', code);
+  el.online.hidden = false;
+  el.raumcode.textContent = `Raum ${code}`;
+  el.spieler.innerHTML = '';
+  el.brett.innerHTML = '';
+  meldung('Verbinde …');
+}
+
+function onlineVerlassen(zurueck = true) {
+  raum?.schliessen();
+  raum = null;
+  chat?.entfernen();
+  chat = null;
+  oz = null;
+  modus = 'solo';
+  el.online.hidden = true;
+  el.overlay.hidden = true;
+  el.hinweis.disabled = false;
+  sessionStorage.removeItem('integrale.sudoku.raum');
+  history.replaceState(null, '', location.pathname);
+  spiel = soloSpiel;
+  m = spiel ? modell(spiel.p) : null;
+  auswahl = -1;
+  falsch = new Set();
+  hinweisZelle = -1;
+  meldung('');
+  if (!zurueck) return;
+  if (spiel) { kopfZeigen(); zeichnen(); }
+  else { el.brett.innerHTML = ''; tab = 'allein'; auswahlZeigen(); }
+}
+
+function onlineStatus(text, verbunden) {
+  if (!verbunden) meldung(text, 'fehler');
+  else if (oz) meldung(oz.meldung || '');
+}
+
+function overlay(html, art = '') {
+  el.overlay.innerHTML = html;
+  el.overlay.dataset.art = art;
+  el.overlay.hidden = !html;
+}
+
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function spielerAnzeigen(z) {
+  const offen = Math.max(1, z.gesamt - z.vorgaben);
+  const zeile = (s, farbe) => {
+    if (!z.namen[s]) return `<div class="su-sp leer"><span class="su-sp-name">Wartet auf Mitspieler …</span></div>`;
+    const anteil = Math.round(((z.gefuellt[s] - z.vorgaben) / offen) * 100);
+    const ich = s === z.sitz ? ' (du)' : '';
+    return `<div class="su-sp ${farbe}">
+      <span class="su-sp-punkt${z.online[s] ? ' an' : ''}" title="${z.online[s] ? 'verbunden' : 'getrennt'}"></span>
+      <span class="su-sp-name">${esc(z.namen[s])}${ich}</span>
+      ${z.modus === 'rennen' ? `<span class="su-sp-balken"><i style="width:${Math.max(0, Math.min(100, anteil))}%"></i></span><span class="su-sp-zahl">${z.gefuellt[s] - z.vorgaben}/${offen}</span>` : ''}
+    </div>`;
+  };
+  const farben = z.sitz === 0 ? ['ich', 'partner'] : ['partner', 'ich'];
+  let html = zeile(0, farben[0]) + zeile(1, farben[1]);
+  if (z.modus === 'zusammen') {
+    const anteil = Math.round(((z.gefuellt[0] - z.vorgaben) / offen) * 100);
+    html += `<div class="su-sp gemeinsam"><span class="su-sp-name">Gemeinsam</span><span class="su-sp-balken"><i style="width:${anteil}%"></i></span><span class="su-sp-zahl">${z.gefuellt[0] - z.vorgaben}/${offen}</span></div>`;
+  }
+  el.spieler.innerHTML = html;
+}
+
+function warteAnzeige() {
+  const link = `${location.origin}${location.pathname}?raum=${raum.code}`;
+  overlay(`
+    <div class="bil-ende su-warte">
+      <div class="text">Raumcode</div>
+      <div class="bil-grosscode">${raum.code}</div>
+      <div class="text">Schick deinem Mitspieler den Code oder diesen Link:</div>
+      <div class="bil-link">${esc(link)}</div>
+      <div class="knoepfe">
+        <button type="button" class="btn gold" data-aktion="kopieren" data-link="${esc(link)}">Link kopieren</button>
+        <button type="button" class="btn" data-aktion="verlassen">Abbrechen</button>
+      </div>
+      <div class="text klein">${oz?.modus === 'zusammen' ? 'Zusammen' : 'Wettrennen'} · ${esc(variante(oz?.p?.v ?? wahl.v).name)} · ${esc((STUFEN.find((s) => s.id === oz?.p?.s) ?? STUFEN[0]).name)}</div>
+      <div class="text klein">Warte auf Mitspieler …</div>
+    </div>`, 'warten');
+}
+
+function endeAnzeige(z) {
+  let titel, klasse = '';
+  if (z.modus === 'rennen') {
+    if (z.sieger === z.sitz) { titel = 'Gewonnen!'; klasse = 'gewinn'; }
+    else { titel = 'Verloren'; klasse = 'verlust'; }
+  } else if (/gelöst/.test(z.meldung)) { titel = 'Geschafft!'; klasse = 'gewinn'; }
+  else titel = 'Aufgegeben';
+  const h = z.hinweise[0] + z.hinweise[1];
+  overlay(`
+    <div class="bil-ende ${klasse}">
+      <div class="titel">${titel}</div>
+      <div class="text">${esc(z.meldung)}</div>
+      <div class="zusatz">Zeit: ${zeitText(Math.floor(z.seit / 1000))}${h ? ` · ${h} ${h === 1 ? 'Hinweis' : 'Hinweise'}` : ''}</div>
+      <div class="knoepfe">
+        <button type="button" class="btn gold" data-aktion="neu">Neues Rätsel</button>
+        <button type="button" class="btn" data-aktion="ansehen">Feld ansehen</button>
+        <button type="button" class="btn" data-aktion="verlassen">Raum verlassen</button>
+      </div>
+    </div>`, 'ende');
+}
+
+el.overlay.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-aktion]');
+  if (!b) return;
+  const a = b.dataset.aktion;
+  if (a === 'kopieren') {
+    try { await navigator.clipboard.writeText(b.dataset.link); b.textContent = 'Kopiert!'; } catch { b.textContent = 'Bitte von Hand kopieren'; }
+  } else if (a === 'verlassen') onlineVerlassen();
+  else if (a === 'ansehen') overlay('');
+  else if (a === 'neu') { wahl = { ...wahl, v: oz?.p?.v ?? wahl.v, s: oz?.p?.s ?? wahl.s, modus: oz?.modus ?? wahl.modus }; auswahlZeigen(); }
+});
+
+function zustand(z) {
+  const neueRunde = !oz || oz.runde !== z.runde || !spiel;
+  const neueMeldung = !oz || oz.meldung !== z.meldung || oz.phase !== z.phase;
+  oz = z;
+  zeitBasis = Date.now() - z.seit;
+  if (z.p && neueRunde) {
+    spiel = {
+      p: z.p, werte: z.werte.slice(), notizen: new Array(z.werte.length).fill(0),
+      zeit: 0, hinweise: 0, pruefungen: 0, fertig: false, undo: [],
+    };
+    m = modell(z.p);
+    auswahl = -1;
+    falsch = new Set();
+    hinweisZelle = -1;
+    endeGezeigt = -1;
+    anleitungZeigen(z.p.v);
+  } else if (z.p) {
+    // Eigene Eingaben sind schon eingetragen; Änderungen des Partners übernehmen
+    for (const i of m.aktiv) if (spiel.werte[i] !== z.werte[i]) { spiel.werte[i] = z.werte[i]; falsch.delete(i); }
+  }
+  if (!spiel) return;
+  spiel.fertig = z.phase !== 'spiel';
+  spiel.hinweise = z.hinweise[z.sitz];
+  // Kopf
+  const v = variante(z.p.v);
+  el.name.textContent = v.name;
+  el.stufe.textContent = `${z.modus === 'rennen' ? 'Wettrennen' : 'Zusammen'} · ${(STUFEN.find((s) => s.id === z.p.s) || STUFEN[0]).name}`;
+  el.zeit.textContent = zeitText(Math.floor(z.seit / 1000));
+  el.hinweis.disabled = z.modus === 'rennen';
+  el.aufgeben.hidden = z.phase !== 'spiel';
+  statistikZeigen();
+  spielerAnzeigen(z);
+  if (neueMeldung) meldung(z.meldung || '', z.phase === 'ende' ? 'gut' : '');
+  if (z.phase === 'warten') warteAnzeige();
+  else if (z.phase === 'ende') {
+    if (endeGezeigt !== z.runde) { endeGezeigt = z.runde; auswahl = -1; endeAnzeige(z); }
+  } else if (el.overlay.dataset.art) overlay('');
+  zeichnen();
+}
+
+function chatNachricht(n) {
+  return { id: n.id, von: n.name, text: n.text, zeit: n.zeit, eigen: n.sitz === oz?.sitz };
+}
+
+function onlineNachricht(msg) {
+  switch (msg.t) {
+    case 'zustand':
+      zustand(msg);
+      break;
+    case 'pruefung':
+      if (!oz || msg.runde !== oz.runde) return;
+      falsch = new Set(msg.falsch);
+      if (falsch.size) meldung(`${falsch.size} ${falsch.size === 1 ? 'Eingabe ist' : 'Eingaben sind'} falsch (rot markiert).`, 'fehler');
+      else meldung(msg.leer ? `Bisher alles richtig! Noch ${msg.leer} ${msg.leer === 1 ? 'Feld' : 'Felder'} frei.` : 'Alles richtig!', 'gut');
+      zeichnen();
+      break;
+    case 'tipp':
+      if (!oz || msg.runde !== oz.runde) return;
+      hinweisZelle = msg.i;
+      meldung('Hinweis: ' + msg.text, 'tipp');
+      zeichnen();
+      break;
+    case 'hinweis':
+      meldung(msg.text, 'tipp');
+      break;
+    case 'chatAlle':
+      chat?.setzen((msg.chat ?? []).map(chatNachricht));
+      break;
+    case 'chat':
+      chat?.hinzufuegen(chatNachricht(msg.nachricht));
+      break;
+    case 'chatWeg':
+      chat?.weg(msg.id);
+      break;
+    case 'chatFehler':
+      chat?.hinweis(msg.text);
+      break;
+    case 'fehler': {
+      const start = raum?.start;
+      if (msg.code === 'besetzt' && start && erstellVersuche < 5) {
+        erstellVersuche++;
+        onlineStarten(neuerCode(), start);
+        return;
+      }
+      onlineVerlassen(false);
+      if (spiel) { kopfZeigen(); zeichnen(); }
+      tab = 'online';
+      auswahlZeigen();
+      el.onlineInfo.textContent = msg.text || 'Das hat nicht geklappt.';
+      break;
+    }
+  }
+}
+
+el.verlassen.addEventListener('click', () => onlineVerlassen());
+el.aufgeben.addEventListener('click', () => {
+  if (oz?.phase === 'spiel' && confirm('Wirklich aufgeben?')) raum?.senden({ t: 'aufgeben' });
+});
 
 // ---------- Bedienung ----------
 el.brett.addEventListener('pointerdown', (e) => {
@@ -439,6 +768,10 @@ document.addEventListener('keydown', (e) => {
 // ---------- Uhr ----------
 let letzteSpeicherung = Date.now();
 setInterval(() => {
+  if (modus === 'online') {
+    if (oz?.phase === 'spiel') el.zeit.textContent = zeitText(Math.floor((Date.now() - zeitBasis) / 1000));
+    return;
+  }
   if (!spiel || spiel.fertig || laedt || document.hidden || !el.auswahl.hidden) return;
   spiel.zeit++;
   el.zeit.textContent = zeitText(spiel.zeit);
@@ -447,11 +780,31 @@ setInterval(() => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && spiel) speichern(); });
 
 // ---------- Start ----------
+el.nameEingabe.value = localStorage.getItem(NAME_KEY) ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name') ?? '';
+const raumAusLink = new URLSearchParams(location.search).get('raum')?.toUpperCase();
 if (spiel) {
   kopfZeigen();
   zeichnen();
   if (spiel.fertig) meldung('Dieses Rätsel ist gelöst. Starte ein neues Spiel!', 'gut');
-} else {
+} else if (!raumAusLink) {
   anleitungZeigen(stand.wahl.v);
   auswahlZeigen();
 }
+(async () => {
+  onlineOk = await onlineVerfuegbar();
+  if (!el.auswahl.hidden) auswahlZeigen();
+  if (!raumAusLink || !codeGueltig(raumAusLink)) return;
+  if (!onlineOk) { history.replaceState(null, '', location.pathname); return; }
+  // Nach dem Neuladen im selben Tab direkt wieder in den Raum
+  if (sessionStorage.getItem('integrale.sudoku.raum') === raumAusLink && el.nameEingabe.value) {
+    meinName = el.nameEingabe.value.trim().slice(0, 16);
+    onlineStarten(raumAusLink, null);
+    return;
+  }
+  tab = 'online';
+  el.code.value = raumAusLink;
+  auswahlZeigen();
+  el.onlineInfo.textContent = el.nameEingabe.value
+    ? `Einladung in Raum ${raumAusLink}: „Beitreten“ drücken.`
+    : 'Du wurdest eingeladen: Name eingeben und „Beitreten“ drücken.';
+})();
