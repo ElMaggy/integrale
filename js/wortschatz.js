@@ -1,14 +1,14 @@
 // Wortschatz: Wortlegespiel gegen den Computer, an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrg5o19';
-import { woerterbuchLaden, ALPHABET } from './wortschatz-woerter.js?v=mxrg5o19';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrhc28g';
+import { woerterbuchLaden, ALPHABET } from './wortschatz-woerter.js?v=mxrhc28g';
 import {
   GROESSE, BANK, JOKER, BONUS, wert, neuesSpiel, legungPruefen, legen, tauschen, passen, aufgeben,
   tauschenMoeglich, mischen,
-} from './wortschatz-regeln.js?v=mxrg5o19';
-import { botZug } from './wortschatz-bot.js?v=mxrg5o19';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './wortschatz-online.js?v=mxrg5o19';
-import { Chat } from './chat.js?v=mxrg5o19';
-import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrg5o19';
+} from './wortschatz-regeln.js?v=mxrhc28g';
+import { botZug } from './wortschatz-bot.js?v=mxrhc28g';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './wortschatz-online.js?v=mxrhc28g';
+import { Chat } from './chat.js?v=mxrhc28g';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrhc28g';
 
 const SPEICHER = 'integrale.wortschatz';
 const WB_URL = new URL('../daten/wortschatz.bin?v=1', import.meta.url);

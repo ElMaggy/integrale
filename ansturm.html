@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ansturm · integrale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="stylesheet" href="css/header.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/style.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/ansturm.css?v=mxrhc28g">
+  <script type="module" src="js/header.js?v=mxrhc28g"></script>
+  <script type="module" src="js/ansturm.js?v=mxrhc28g"></script>
+</head>
+<body class="as-seite">
+  <header class="site"></header>
+
+  <main class="as-main">
+    <div class="as-buehne" id="as-buehne">
+      <canvas id="as-canvas" aria-label="Spielfeld: nach links und rechts ziehen, um die Truppe zu steuern"></canvas>
+
+      <div class="as-hud" id="as-hud" hidden>
+        <div class="as-level" id="as-level">Level 1</div>
+        <div class="as-weg"><div class="as-weg-balken" id="as-weg"></div><span class="as-weg-ziel" id="as-weg-ziel">🏁</span></div>
+        <div class="as-beute"><i class="as-muenze"></i><strong id="as-beute">0</strong></div>
+        <button type="button" class="as-knopf" id="as-pause-knopf" title="Pause (P)">❚❚</button>
+      </div>
+      <div class="as-boss" id="as-boss" hidden>
+        <span>Boss</span>
+        <div class="as-boss-leiste"><div id="as-boss-balken"></div></div>
+        <strong id="as-boss-wert"></strong>
+      </div>
+      <div class="as-werte" id="as-werte" hidden></div>
+      <div class="as-tipp" id="as-tipp" hidden>⟵ Ziehen zum Steuern ⟶</div>
+
+      <!-- Lager: Menü zwischen den Runden -->
+      <div class="as-fenster" id="as-lager">
+        <div class="as-karte">
+          <div class="as-titel">Ansturm</div>
+          <div class="as-kopf">
+            <div class="as-geld"><i class="as-muenze"></i><strong id="as-muenzen">0</strong><span>Münzen</span></div>
+            <div class="as-geld rechts"><span>Waffe</span><strong id="as-waffe-name">Spritzer</strong></div>
+          </div>
+          <button type="button" class="as-btn gross" id="as-los">
+            <span id="as-los-text">Level 1 starten</span>
+            <small id="as-los-info"></small>
+          </button>
+          <div class="as-reiter" role="tablist">
+            <button type="button" class="aktiv" data-reiter="upg">Verbessern</button>
+            <button type="button" data-reiter="waffen">Waffen</button>
+            <button type="button" data-reiter="skins">Aussehen</button>
+            <button type="button" data-reiter="hilfe">So geht's</button>
+          </div>
+          <div class="as-tab" data-tab="upg"><div class="as-upgrades" id="as-upgrades"></div></div>
+          <div class="as-tab" data-tab="waffen" hidden>
+            <p class="as-klein">Tippe zwei gleiche Waffen nacheinander an, um sie zu verschmelzen. Deine Truppe trägt immer die stärkste.</p>
+            <div class="as-waffen" id="as-waffen"></div>
+            <div class="as-reihe">
+              <button type="button" class="as-btn" id="as-kiste"></button>
+              <button type="button" class="as-btn zweit" id="as-auto">Alles verschmelzen</button>
+            </div>
+          </div>
+          <div class="as-tab" data-tab="skins" hidden><div class="as-skins" id="as-skins"></div></div>
+          <div class="as-tab" data-tab="hilfe" hidden>
+            <ul class="as-hilfe">
+              <li>Deine Truppe läuft und schießt von allein. Du steuerst nur, wo sie steht: mit dem Finger oder der Maus ziehen, am Rechner auch mit ← → oder A / D.</li>
+              <li><b class="gut">Blaue Tore</b> helfen, <b class="schlecht">rote</b> schaden. Rechne schnell: ist +12 oder ×2 besser?</li>
+              <li>Tore mit <b>⌖</b> kannst du beschießen. Jeder Treffer erhöht ihren Wert, bis aus dem Minus ein Plus wird.</li>
+              <li>Fässer und Kisten zerplatzen, wenn ihre Zahl auf null fällt, und geben Soldaten, Münzen, Feuerrate oder eine bessere Waffe. Wer hineinläuft, verliert die Soldaten, die dagegen prallen.</li>
+              <li>Rote Gegner kosten bei Kontakt je einen Soldaten. Schieß sie vorher ab!</li>
+              <li>Am Ende wartet ein Boss oder die Zielzone: Je mehr Schaden pro Sekunde, desto höher der Münz-Multiplikator.</li>
+            </ul>
+          </div>
+          <div class="as-statistik" id="as-statistik"></div>
+        </div>
+      </div>
+
+      <!-- Rundenende -->
+      <div class="as-fenster" id="as-ende" hidden>
+        <div class="as-karte schmal">
+          <div class="as-titel" id="as-ende-titel">Geschafft!</div>
+          <div class="as-ende-unter" id="as-ende-unter"></div>
+          <div class="as-rechnung" id="as-rechnung"></div>
+          <div class="as-ende-summe"><i class="as-muenze"></i><strong id="as-ende-muenzen">0</strong></div>
+          <div class="as-reihe">
+            <button type="button" class="as-btn zweit" id="as-ende-lager">Lager</button>
+            <button type="button" class="as-btn" id="as-ende-weiter">Weiter</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div class="as-fenster" id="as-pause" hidden>
+        <div class="as-karte schmal">
+          <div class="as-titel">Pause</div>
+          <div class="as-reihe senkrecht">
+            <button type="button" class="as-btn" id="as-pause-weiter">Weiterspielen</button>
+            <button type="button" class="as-btn zweit" id="as-ton">Ton: an</button>
+            <button type="button" class="as-btn zweit" id="as-aufgeben">Aufgeben</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">integrale · Nur Spielgeld, kein Echtgeld</footer>
+</body>
+</html>

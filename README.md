@@ -1,6 +1,6 @@
 # integrale
 
-Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten und das Schwing-Spiel Schwung.
+Browser-Spiele mit Spielgeld: Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, das Klickspiel Chipfabrik, das Block-Puzzle Tresor, Sudoku in zwölf Varianten, das Schwing-Spiel Schwung und der Lauf-Shooter Ansturm.
 Kein Echtgeld. Alle Zufallszahlen (`crypto.getRandomValues`) und Berechnungen laufen im Browser,
 das gemeinsame Guthaben liegt im `localStorage`.
 
@@ -33,6 +33,7 @@ node tools/tresor-test.mjs   # Tresor: Ablegen, Linien, Punkte, Game Over, Simul
 node tools/sudoku-test.mjs   # Sudoku: alle Varianten und Stufen erzeugen, Eindeutigkeit und Lösbarkeit prüfen
 node tools/schwung-test.mjs  # Schwung: Seilphysik, Polster, Stacheln; ein Such-Bot muss jedes Level lösen
 node tools/wortschatz-test.mjs # Wortschatz: Wörterbuch, Zugprüfung, Wertung, Spielende, Computer-Gegner
+node tools/ansturm-test.mjs  # Ansturm: Tore, Treffer, Kontakt; Bots spielen 40 Level durch (Schwierigkeit und Rundendauer)
 ```
 
 ## Poker

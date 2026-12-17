@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>integrale</title>
-  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor, Sudoku, das Wortlegespiel Wortschatz und das Schwing-Spiel Schwung mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
+  <meta name="description" content="Slots, Blackjack, Roulette, Baccara, Poker, Billard, Plinko, Schiffe versenken, Chipfabrik, das Block-Puzzle Tresor, Sudoku, das Wortlegespiel Wortschatz, das Schwing-Spiel Schwung und den Lauf-Shooter Ansturm mit Spielgeld. Kein Echtgeld, alles läuft lokal auf deinem Gerät.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxrg5o19">
-  <link rel="stylesheet" href="css/style.css?v=mxrg5o19">
-  <link rel="stylesheet" href="css/tresor.css?v=mxrg5o19">
-  <link rel="stylesheet" href="css/sudoku.css?v=mxrg5o19">
-  <link rel="stylesheet" href="css/schwung.css?v=mxrg5o19">
-  <link rel="stylesheet" href="css/wortschatz.css?v=mxrg5o19">
-  <script type="module" src="js/header.js?v=mxrg5o19"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/style.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/tresor.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/sudoku.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/schwung.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/wortschatz.css?v=mxrhc28g">
+  <link rel="stylesheet" href="css/ansturm.css?v=mxrhc28g">
+  <script type="module" src="js/header.js?v=mxrhc28g"></script>
   <script type="module">
-    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrg5o19';
-    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrg5o19';
+    import { SYMBOL_SVG, installSymbolDefs } from './js/symbols.js?v=mxrhc28g';
+    import { JETON, installiereDefs } from './js/chipfabrik-grafik.js?v=mxrhc28g';
     installSymbolDefs();
     installiereDefs();
     document.getElementById('chipfabrik-bild').innerHTML = JETON.replace('<svg', '<svg style="width:120px;height:120px"');
@@ -166,6 +167,14 @@
         <div class="text">
           <h2>Schwung</h2>
           <p>Halten, schwingen, loslassen: 12 Levels mit Flix bis zum Zielring.</p>
+          <span class="btn gold klein">Jetzt spielen</span>
+        </div>
+      </a>
+      <a class="karte" href="ansturm.html">
+        <div class="bild"><svg class="ansturm-mini" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="as-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa9ff"/><stop offset="1" stop-color="#bfe9ff"/></linearGradient><linearGradient id="as-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd4e6"/><stop offset="1" stop-color="#1590c9"/></linearGradient></defs><rect width="300" height="50" fill="url(#as-h)"/><rect y="50" width="300" height="110" fill="url(#as-w)"/><path d="M134 50 L166 50 L262 160 L38 160Z" fill="#ffd596"/><path d="M134 50 L130 50 L30 160 L38 160Z M166 50 L170 50 L270 160 L262 160Z" fill="#ff3b4f"/><path d="M118 66 L150 66 L150 94 L104 94Z" fill="#2f8bff" opacity=".75"/><path d="M150 66 L182 66 L196 94 L150 94Z" fill="#ff3b4f" opacity=".75"/><text x="129" y="86" font-family="Arial Black,Impact,sans-serif" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="#123a8a" stroke-width="3" paint-order="stroke">×2</text><text x="172" y="86" font-family="Arial Black,Impact,sans-serif" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="#7a0716" stroke-width="3" paint-order="stroke">−8</text><g fill="#ff4757"><circle cx="146" cy="56" r="3"/><circle cx="153" cy="57" r="3"/><circle cx="140" cy="58" r="3"/></g><g fill="#1b5bc4"><circle cx="128" cy="128" r="7"/><circle cx="146" cy="124" r="7"/><circle cx="164" cy="128" r="7"/><circle cx="137" cy="140" r="7"/><circle cx="155" cy="140" r="7"/><circle cx="120" cy="144" r="7"/><circle cx="173" cy="144" r="7"/></g><g stroke="#9be7ff" stroke-width="2.5" stroke-linecap="round"><path d="M146 116 L148 100"/><path d="M128 120 L132 104"/><path d="M164 120 L160 104"/></g></svg></div>
+        <div class="text">
+          <h2>Ansturm</h2>
+          <p>Truppe durch Rechen-Tore führen, Fässer zerschießen, Gegner und Bosse überrennen.</p>
           <span class="btn gold klein">Jetzt spielen</span>
         </div>
       </a>
