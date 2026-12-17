@@ -1,6 +1,6 @@
 // Kopfzeile mit Navigation und Guthaben, auf jeder Seite gleich.
-import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxrchp36';
-import { kontoKnopf, start as kontoStart } from './konto.js?v=mxrchp36';
+import { wallet, formatMuenzen, START_GUTHABEN } from './wallet.js?v=mxrcyb8y';
+import { kontoKnopf, start as kontoStart } from './konto.js?v=mxrcyb8y';
 
 // Konto-Abgleich so früh wie möglich starten (beobachtet ab jetzt alle Spielstand-Änderungen).
 kontoStart();

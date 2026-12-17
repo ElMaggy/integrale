@@ -9,11 +9,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#2a0812">
-  <link rel="stylesheet" href="css/header.css?v=mxrchp36">
-  <link rel="stylesheet" href="css/style.css?v=mxrchp36">
-  <link rel="stylesheet" href="css/sudoku.css?v=mxrchp36">
-  <script type="module" src="js/header.js?v=mxrchp36"></script>
-  <script type="module" src="js/sudoku.js?v=mxrchp36"></script>
+  <link rel="stylesheet" href="css/header.css?v=mxrcyb8y">
+  <link rel="stylesheet" href="css/style.css?v=mxrcyb8y">
+  <link rel="stylesheet" href="css/chat.css?v=mxrcyb8y">
+  <link rel="stylesheet" href="css/sudoku.css?v=mxrcyb8y">
+  <script type="module" src="js/header.js?v=mxrcyb8y"></script>
+  <script type="module" src="js/sudoku.js?v=mxrcyb8y"></script>
 </head>
 <body>
   <header class="site"></header>
@@ -30,9 +31,17 @@
           <button type="button" class="btn gold klein" id="su-neu">Neues Spiel</button>
         </div>
 
+        <div class="su-online" id="su-online" hidden>
+          <span class="su-raumcode" id="su-raumcode"></span>
+          <div class="su-spieler" id="su-spieler"></div>
+          <button type="button" class="btn klein" id="su-aufgeben">Aufgeben</button>
+          <button type="button" class="btn klein" id="su-verlassen">Verlassen</button>
+        </div>
+
         <div class="su-rahmen">
           <div class="su-brett" id="su-brett" aria-label="Sudoku-Spielfeld"></div>
           <div class="su-laden" id="su-laden" hidden><span class="su-kreisel"></span>Rätsel wird erzeugt …</div>
+          <div class="su-geloest" id="su-overlay" hidden></div>
           <div class="su-geloest" id="su-geloest" hidden>
             <div class="su-geloest-box">
               <div class="su-geloest-titel">Gelöst!</div>
@@ -71,7 +80,7 @@
         <p class="klein-text">
           Feld antippen, dann Zahl wählen. Im Notizmodus trägst du kleine Bleistiftzahlen ein. „Prüfen“ zeigt falsche Eingaben rot,
           „Hinweis“ deckt ein passendes Feld auf. Tastatur: Ziffern (beim 16×16 auch A–G), Pfeiltasten, Entf, N für Notizen, Strg+Z.
-          Der Spielstand wird gespeichert, mit Konto auch geräteübergreifend.
+          Der Spielstand wird gespeichert, mit Konto auch geräteübergreifend. Unter „Neues Spiel“ → „Online zu zweit“ spielst du im Wettrennen oder zusammen mit Freunden (mit Chat).
         </p>
       </aside>
     </div>
@@ -79,9 +88,31 @@
     <div class="su-auswahl" id="su-auswahl" hidden>
       <div class="su-auswahl-box panel" role="dialog" aria-modal="true" aria-labelledby="su-auswahl-titel">
         <h2 id="su-auswahl-titel">Neues Spiel</h2>
+        <div class="su-tabs" id="su-tabs">
+          <button type="button" class="btn klein aktiv" data-tab="allein">Allein</button>
+          <button type="button" class="btn klein" data-tab="online">Online zu zweit</button>
+        </div>
         <div class="su-varianten" id="su-varianten"></div>
         <div class="su-stufen" id="su-stufen"></div>
         <p class="su-vorschau" id="su-vorschau"></p>
+        <div class="su-online-wahl" id="su-online-wahl" hidden>
+          <div class="su-spielart" id="su-spielart">
+            <button type="button" class="su-var aktiv" data-modus="rennen"><strong>Wettrennen</strong><span>Gleiches Rätsel, jeder für sich. Wer zuerst fertig ist, gewinnt.</span></button>
+            <button type="button" class="su-var" data-modus="zusammen"><strong>Zusammen</strong><span>Ein gemeinsames Feld, ihr löst es im Team.</span></button>
+          </div>
+          <div class="su-online-zeile" id="su-name-zeile">
+            <label class="su-label" for="su-name-eingabe">Dein Name</label>
+            <input class="su-eingabe" id="su-name-eingabe" maxlength="16" placeholder="Name" autocomplete="nickname">
+          </div>
+          <div class="su-online-zeile" id="su-beitreten-zeile">
+            <label class="su-label" for="su-code">Oder einem Raum beitreten</label>
+            <div class="su-zeile">
+              <input class="su-eingabe su-code" id="su-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
+              <button type="button" class="btn" id="su-beitreten">Beitreten</button>
+            </div>
+          </div>
+          <p class="su-online-info" id="su-online-info"></p>
+        </div>
         <div class="su-auswahl-knoepfe">
           <button type="button" class="btn klein" id="su-abbrechen">Abbrechen</button>
           <button type="button" class="btn gold" id="su-start">Los geht's</button>

@@ -1,6 +1,6 @@
 // Oberfläche, Kessel-Animation und Spieltisch für Roulette.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrchp36';
-import { WHEEL_ORDER, BETS, colorOf, spinResult, settle } from './roulette-logic.js?v=mxrchp36';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrcyb8y';
+import { WHEEL_ORDER, BETS, colorOf, spinResult, settle } from './roulette-logic.js?v=mxrcyb8y';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);

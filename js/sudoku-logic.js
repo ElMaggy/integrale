@@ -610,3 +610,80 @@ function zufallsLoesungSchnell(m) {
   const r = loesen(m, new Array(m.zahl).fill(0), { grenze: 1, knoten: 20000, zufaellig: true });
   return r.loesung;
 }
+
+// ---------- Hinweise ----------
+/**
+ * Sucht einen Hinweis: zuerst eine falsche Eingabe, sonst ein leeres Feld mit möglichst wenigen Kandidaten.
+ * bevorzugt: Index der ausgewählten Zelle (wird genommen, wenn sie falsch oder leer ist).
+ * Rückgabe { i, w, text } oder null, wenn nichts mehr zu tun ist.
+ */
+export function hinweisFinden(p, m, werte, bevorzugt = -1) {
+  const L = p.loesung;
+  const fehler = m.aktiv.filter((i) => werte[i] && werte[i] !== L[i]);
+  if (fehler.length) {
+    const i = fehler.includes(bevorzugt) ? bevorzugt : fehler[0];
+    return { i, w: L[i], text: `Hier stand eine falsche Zahl. Richtig ist die ${zeichen(L[i])}.` };
+  }
+  const leer = m.aktiv.filter((i) => !werte[i]);
+  if (!leer.length) return null;
+  const kand = (i) => {
+    let mask = m.start[i];
+    for (const q of m.peers[i]) if (werte[q]) mask &= ~bit(werte[q]);
+    return anzahlBits(mask);
+  };
+  let i;
+  if (leer.includes(bevorzugt)) i = bevorzugt;
+  else {
+    let best = Infinity;
+    const liste = [];
+    for (const j of leer) {
+      const c = kand(j);
+      if (c < best) { best = c; liste.length = 0; }
+      if (c === best) liste.push(j);
+    }
+    i = liste[zufall(liste.length)];
+  }
+  const text = kand(i) === 1 ? `In dieses Feld passt nur noch die ${zeichen(L[i])}.` : `Hier gehört die ${zeichen(L[i])} hin.`;
+  return { i, w: L[i], text };
+}
+
+/** Prüft, ob ein übertragenes Rätsel in sich stimmig ist (für den Online-Server). */
+export function raetselPruefen(p) {
+  if (!p || typeof p !== 'object') return false;
+  const v = VARIANTEN.find((x) => x.id === p.v);
+  if (!v || !STUFEN.some((s) => s.id === p.s)) return false;
+  const { rows, cols } = rasterMasse(v);
+  const zahl = rows * cols;
+  const ganz = (a, lo, hi) => Array.isArray(a) && a.length === zahl && a.every((x) => Number.isInteger(x) && x >= lo && x <= hi);
+  if (!ganz(p.regionen, -1, 255) || !ganz(p.vorgaben, 0, v.n) || !ganz(p.loesung, 0, v.n)) return false;
+  // Regionen: gleiche aktive Zellen wie das Standardraster, jede Region mit n Zellen
+  const std = standardRegionen(v);
+  if (p.regionen.some((g, i) => (g < 0) !== (std[i] < 0))) return false;
+  const groesse = new Map();
+  p.regionen.forEach((g) => g >= 0 && groesse.set(g, (groesse.get(g) || 0) + 1));
+  if ([...groesse.values()].some((x) => x !== v.n)) return false;
+  if (!v.chaos && p.regionen.some((g, i) => g !== std[i])) return false;
+  if (v.killer) {
+    if (!Array.isArray(p.kaefige) || p.kaefige.length > zahl) return false;
+    const gesehen = new Set();
+    for (const k of p.kaefige) {
+      if (!k || !Array.isArray(k.z) || !k.z.length || k.z.length > 9 || !Number.isInteger(k.s)) return false;
+      for (const i of k.z) { if (!Number.isInteger(i) || p.regionen[i] < 0 || gesehen.has(i)) return false; gesehen.add(i); }
+    }
+  } else if (p.kaefige) return false;
+  if (v.groesser || v.kropki) {
+    if (!Array.isArray(p.rel) || p.rel.length > 2 * zahl) return false;
+    for (const r of p.rel) {
+      if (!Array.isArray(r) || r.length !== 3) return false;
+      const [a, b, t] = r;
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || a >= zahl || b >= zahl) return false;
+      if (!(v.groesser ? ['<'] : ['w', 's', 'o']).includes(t)) return false;
+      const d = Math.abs(a - b);
+      if (d !== 1 && d !== cols) return false;
+    }
+  } else if (p.rel) return false;
+  if (v.paritaet) { if (!ganz(p.par, 0, 2)) return false; } else if (p.par) return false;
+  const m = modell(p);
+  for (const i of m.aktiv) if (p.vorgaben[i] && p.vorgaben[i] !== p.loesung[i]) return false;
+  return gueltigeLoesung(p, p.loesung);
+}
