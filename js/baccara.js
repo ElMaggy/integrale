@@ -1,7 +1,7 @@
 // Oberfläche und Animation für Baccara.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrc9www';
-import { dealCard } from './cards.js?v=mxrc9www';
-import { Baccara, BET_TYPES, total, settle } from './baccara-logic.js?v=mxrc9www';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrcd7nx';
+import { dealCard } from './cards.js?v=mxrcd7nx';
+import { Baccara, BET_TYPES, total, settle } from './baccara-logic.js?v=mxrcd7nx';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));

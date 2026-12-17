@@ -1,5 +1,5 @@
 // Tresor: Block-Puzzle. Darstellung, Ziehen per Finger/Maus, Speichern.
-import { N, FORMEN, leeresFeld, passt, passtIrgendwo, volleLinien, ablegen, neueTeile, spielVorbei } from './tresor-logic.js?v=mxrc9www';
+import { N, FORMEN, leeresFeld, passt, passtIrgendwo, volleLinien, ablegen, neueTeile, spielVorbei } from './tresor-logic.js?v=mxrcd7nx';
 
 const KEY = 'integrale.tresor';
 const $ = (id) => document.getElementById(id);
