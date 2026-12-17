@@ -37,6 +37,27 @@ function text(v: unknown, max: number): string {
 
 const modusAus = (v: unknown): Modus => (v === 'zusammen' ? 'zusammen' : 'rennen');
 
+/** So lange bleibt ein leerer Raum erhalten (z. B. wenn beide Tablets kurz schlafen). */
+const LEER_HALTEN = 30 * 60 * 1000;
+
+/** Was im Speicher des Durable Objects liegt, damit ein Neustart (z. B. beim Veröffentlichen) den Raum nicht löscht. */
+interface Gespeichert {
+  plaetze: { id: string; name: string }[];
+  modus: Modus;
+  phase: Phase;
+  p: Raetsel | null;
+  werte: number[][];
+  wer: number[];
+  start: number;
+  dauer: number;
+  sieger: number | null;
+  meldung: string;
+  hinweise: number[];
+  runde: number;
+  chat: ChatNachricht[];
+  chatZaehler: number;
+}
+
 export class SudokuRaum extends DurableObject {
   private plaetze: Platz[] = [];
   private modus: Modus = 'rennen';
@@ -56,6 +77,58 @@ export class SudokuRaum extends DurableObject {
   private chat: ChatNachricht[] = [];
   private chatZeiten: number[][] = [[], []];
   private chatZaehler = 0;
+
+  constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
+    super(ctx, env);
+    ctx.blockConcurrencyWhile(async () => {
+      const g = await ctx.storage.get<Gespeichert>('raum');
+      if (!g) return;
+      this.plaetze = g.plaetze.map((x) => ({ ...x, ws: null }));
+      this.modus = g.modus;
+      this.phase = g.phase;
+      this.p = g.p;
+      this.m = g.p ? modell(g.p) : null;
+      this.werte = g.werte;
+      this.wer = g.wer;
+      this.start = g.start;
+      this.dauer = g.dauer;
+      this.sieger = g.sieger;
+      this.meldung = g.meldung;
+      this.hinweise = g.hinweise;
+      this.runde = g.runde;
+      this.chat = g.chat;
+      this.chatZaehler = g.chatZaehler;
+    });
+  }
+
+  /** Raum dauerhaft speichern (nach jeder Änderung). */
+  private sichern() {
+    if (!this.plaetze.length) return;
+    const g: Gespeichert = {
+      plaetze: this.plaetze.map(({ id, name }) => ({ id, name })),
+      modus: this.modus,
+      phase: this.phase,
+      p: this.p,
+      werte: this.werte,
+      wer: this.wer,
+      start: this.start,
+      dauer: this.dauer,
+      sieger: this.sieger,
+      meldung: this.meldung,
+      hinweise: this.hinweise,
+      runde: this.runde,
+      chat: this.chat,
+      chatZaehler: this.chatZaehler,
+    };
+    this.ctx.storage.put('raum', g).catch(() => {});
+  }
+
+  /** Nach längerer Zeit ohne Verbindung wird der Raum gelöscht und der Code wieder frei. */
+  async alarm() {
+    if (this.plaetze.some((x) => x.ws)) return;
+    this.zuruecksetzen();
+    await this.ctx.storage.deleteAll();
+  }
 
   async fetch(request: Request): Promise<Response> {
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
@@ -86,7 +159,8 @@ export class SudokuRaum extends DurableObject {
         p.ws = null;
         this.allenZustand();
       }
-      if (this.plaetze.every((x) => !x.ws)) this.zuruecksetzen();
+      // Leeren Raum nicht sofort löschen: Tablets trennen die Verbindung, sobald der Bildschirm ausgeht.
+      if (this.plaetze.every((x) => !x.ws)) this.ctx.storage.setAlarm(Date.now() + LEER_HALTEN).catch(() => {});
     };
     ws.addEventListener('close', weg);
     ws.addEventListener('error', weg);
@@ -135,6 +209,7 @@ export class SudokuRaum extends DurableObject {
     const id = text(msg.id, 64);
     const name = text(msg.name, 16) || 'Gast';
     if (!id) return -1;
+    this.ctx.storage.deleteAlarm().catch(() => {});
     let sitz = this.plaetze.findIndex((p) => p.id === id);
     if (sitz < 0) {
       const fehler = (code: string, t: string) => {
@@ -263,6 +338,7 @@ export class SudokuRaum extends DurableObject {
         zeiten.push(jetzt);
         const n: ChatNachricht = { id: `${jetzt.toString(36)}-${++this.chatZaehler}`, sitz, name: this.name(sitz), text: t, zeit: jetzt };
         this.chat = [...this.chat, n].slice(-CHAT_MERKEN);
+        this.sichern();
         this.an(0, { t: 'chat', nachricht: n });
         this.an(1, { t: 'chat', nachricht: n });
         return;
@@ -271,6 +347,7 @@ export class SudokuRaum extends DurableObject {
         const n = this.chat.find((x) => x.id === msg.id);
         if (!n || n.sitz !== sitz) return;
         this.chat = this.chat.filter((x) => x !== n);
+        this.sichern();
         this.an(0, { t: 'chatWeg', id: n.id });
         this.an(1, { t: 'chatWeg', id: n.id });
         return;
@@ -280,6 +357,7 @@ export class SudokuRaum extends DurableObject {
 
   /** Jeder bekommt das Rätsel ohne Lösung, die eigenen (bzw. gemeinsamen) Eingaben und vom Gegner nur die Anzahl. */
   private allenZustand() {
+    this.sichern();
     const p = this.p;
     const ohneLoesung = p ? { ...p, loesung: undefined } : null;
     const gefuellt = [0, 1].map((s) => (this.m ? this.m.aktiv.filter((i) => this.brett(s)[i]).length : 0));
