@@ -183,7 +183,7 @@ export const UPGRADE_MAP = Object.fromEntries(UPGRADES.map((u) => [u.id, u]));
 // ---------------------------------------------------------------- Diamant-Upgrades (bleiben bei Neueröffnung)
 export const DIAMANT_UPGRADES = [
   { id: 'pfennig', name: 'Glückspfennig', preis: 1, text: 'Glücksklee erscheint 5 % öfter.' },
-  { id: 'nacht1', name: 'Nachtschicht', preis: 3, text: 'Offline-Produktion steigt von 25 % auf 60 %.' },
+  { id: 'nacht1', name: 'Glanzpolitur', preis: 3, text: 'Die gesamte Produktion steigt um 10 %.' },
   { id: 'start', name: 'Startkapital', preis: 5, text: 'Jede neue Runde beginnt mit 10 Chip-Staplern und 1.000 Chips.' },
   { id: 'finger', name: 'Diamantfinger', preis: 10, text: 'Klicks bringen dauerhaft doppelt so viel.' },
   { id: 'schliff', name: 'Feiner Schliff', preis: 25, text: 'Jeder Diamant gibt +1,5 % statt +1 % Produktion.' },
@@ -193,7 +193,7 @@ export const DIAMANT_UPGRADES = [
   { id: 'magier', name: 'Kartenmagier', preis: 150, text: 'Konzentration lädt 50 % schneller.' },
   { id: 'ruhm', name: 'Diamantener Ruhm', preis: 300, text: 'Erfolge geben 50 % mehr Produktionsbonus.' },
   { id: 'rabatt', name: 'Baurabatt', preis: 500, text: 'Alle Gebäude kosten 5 % weniger.' },
-  { id: 'nacht2', name: 'Rund um die Uhr', preis: 1000, text: 'Offline-Produktion steigt auf 100 %.' },
+  { id: 'nacht2', name: 'Meisterwerk', preis: 1000, text: 'Die gesamte Produktion steigt um 25 %.' },
 ];
 export const DIAMANT_MAP = Object.fromEntries(DIAMANT_UPGRADES.map((u) => [u.id, u]));
 
@@ -309,7 +309,7 @@ export const ERFOLGE = [
   { id: 'boerse-1', gruppe: 'Minispiele', name: 'Erste Order', text: 'Handle an der Chipbörse.', pruef: (s) => s.boerseTrades >= 1 },
   { id: 'boerse-h', gruppe: 'Minispiele', name: 'Gutes Händchen', text: 'Mach an der Börse eine Stunde Produktion Gewinn.', pruef: (s) => s.boerseGewinn >= basisCps(s) * 3600 && s.boerseGewinn > 0 },
   { id: 'boerse-t', gruppe: 'Minispiele', name: 'Wolf der Chipstraße', text: 'Mach an der Börse einen Tag Produktion Gewinn.', pruef: (s) => s.boerseGewinn >= basisCps(s) * 86400 && s.boerseGewinn > 0 },
-  { id: 'offline', gruppe: 'Sonstiges', name: 'Die Fabrik schläft nie', text: 'Komm zurück und kassiere Offline-Produktion.', pruef: (s) => s.offlineKassiert >= 1 },
+  { id: 'offline', gruppe: 'Sonstiges', name: 'Dauerbetrieb', text: 'Hab die Chipfabrik insgesamt eine Stunde lang geöffnet.', pruef: (s) => s.offenSekunden >= 3600 },
   { id: 'sparsam', gruppe: 'Sonstiges', name: 'Sparfuchs', text: 'Habe 1 Million Chips, ohne ein Gebäude zu besitzen.', pruef: (s) => s.chips >= 1e6 && gebaeudeSumme(s) === 0 },
 ];
 export const ERFOLG_MAP = Object.fromEntries(ERFOLGE.map((e) => [e.id, e]));
@@ -345,6 +345,7 @@ export function neuerZustand(now = Date.now()) {
     boerseTrades: 0,
     boerseGewinn: 0,
     offlineKassiert: 0,
+    offenSekunden: 0,
     rundeStart: now,
     spielStart: now,
     zuletzt: now,
@@ -402,6 +403,8 @@ export function globalMulti(s) {
     const up = UPGRADE_MAP[u];
     if (up.art === 'global') m *= 1 + up.prozent / 100;
   }
+  if (hatDia(s, 'nacht1')) m *= 1.1;
+  if (hatDia(s, 'nacht2')) m *= 1.25;
   m *= 1 + s.prestige * (hatDia(s, 'schliff') ? 0.015 : 0.01);
   m *= 1 + s.erfolge.length * 0.01 * ruhmFaktor(s);
   return m;
@@ -698,7 +701,7 @@ export function neueroeffnung(s, now) {
   if (gewinn < 1) return 0;
   const behalten = [
     'gesamtVerdient', 'handgemachtGesamt', 'klicksGesamt', 'erfolge', 'diaUpgrades', 'kleeGeklickt', 'prestige', 'diamanten',
-    'tricksGesamt', 'pechGehabt', 'boerseTrades', 'boerseGewinn', 'offlineKassiert', 'spielStart', 'neueroeffnungen',
+    'tricksGesamt', 'pechGehabt', 'boerseTrades', 'boerseGewinn', 'offlineKassiert', 'offenSekunden', 'spielStart', 'neueroeffnungen',
   ];
   const alt = Object.fromEntries(behalten.map((k) => [k, s[k]]));
   Object.assign(s, neuerZustand(now), alt);
@@ -740,6 +743,7 @@ export function pruefeErfolge(s) {
 export function tick(s, dt, now) {
   const ev = {};
   verdiene(s, cps(s, now) * dt);
+  s.offenSekunden += dt;
   const b = basisCps(s);
   if (b > s.hoechsteCps) s.hoechsteCps = b;
   if (kartentricksOffen(s)) s.mana = Math.min(maxMana(s), s.mana + manaProSekunde(s) * dt);
@@ -764,28 +768,15 @@ export function tick(s, dt, now) {
   return ev;
 }
 
-export const offlineAnteil = (s) => (hatDia(s, 'nacht2') ? 1 : hatDia(s, 'nacht1') ? 0.6 : 0.25);
-export const OFFLINE_MAX_SEKUNDEN = 7 * 24 * 3600;
-
-/** Rechnet die Zeit seit dem letzten Speichern nach. Gibt die Offline-Chips zurück. */
-export function holeNach(s, now) {
-  const sek = Math.min(Math.max(0, (now - s.zuletzt) / 1000), OFFLINE_MAX_SEKUNDEN);
-  if (sek < 1) return { sek: 0, chips: 0 };
+/**
+ * Die Fabrik produziert nur, solange die Seite offen und sichtbar ist.
+ * Nach einer Pause (Hintergrund, geschlossen) geht es ohne Nachzahlung weiter.
+ */
+export function fortsetzen(s, now) {
   s.buffs = s.buffs.filter((x) => x.ende > now);
   if (s.klee && s.klee.ende <= now) s.klee = null;
-  if (now > s.naechsterKlee + 60000) s.naechsterKlee = now + kleeIntervall(s) * 1000;
-  const chips = sek >= 60 ? basisCps(s) * sek * offlineAnteil(s) : basisCps(s) * sek;
-  verdiene(s, chips);
-  if (sek >= 60 && chips > 0) s.offlineKassiert++;
-  if (kartentricksOffen(s)) s.mana = Math.min(maxMana(s), s.mana + manaProSekunde(s) * sek);
-  let takte = 0;
-  while (s.naechsterKurs <= now && takte < 200) {
-    boersenTakt(s);
-    s.naechsterKurs += BOERSE_TAKT * 1000;
-    takte++;
-  }
-  if (s.naechsterKurs <= now) s.naechsterKurs = now + BOERSE_TAKT * 1000;
+  if (now > s.naechsterKlee) s.naechsterKlee = now + kleeIntervall(s) * 1000;
+  if (now > s.naechsterKurs) s.naechsterKurs = now + BOERSE_TAKT * 1000;
   s.zuletzt = now;
-  return { sek, chips };
 }
 

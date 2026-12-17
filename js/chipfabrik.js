@@ -1,6 +1,6 @@
 // Chipfabrik: Oberfläche des Klickspiels.
-import * as L from './chipfabrik-logic.js?v=mxq4d75h';
-import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxq4d75h';
+import * as L from './chipfabrik-logic.js?v=mxra4pvb';
+import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxra4pvb';
 
 const KEY = 'integrale.chipfabrik';
 const f = L.formatZahl;
@@ -44,19 +44,28 @@ function toast(titel, text, art = '') {
   setTimeout(() => el.remove(), 4700);
 }
 
+/** Nach einer Pause ohne Nachzahlung weitermachen. */
 function nachholen() {
   const now = Date.now();
-  const r = L.holeNach(s, now);
+  L.fortsetzen(s, now);
   letzterTick = now;
-  if (r.sek >= 60 && r.chips > 0) toast('Willkommen zurück!', `Deine Fabrik hat in ${L.formatDauer(r.sek)} ${f(r.chips)} Chips produziert.`, 'gold');
-  pruefeErfolge();
 }
 
 // ---------------------------------------------------------------- Jeton
 const jeton = $('cf-jeton');
 jeton.innerHTML = JETON;
+// Nur ein Finger zählt: solange ein Finger auf dem Jeton liegt, werden weitere ignoriert.
+let fingerAufJeton = null;
+const fingerWeg = (e) => {
+  if (e.pointerId === fingerAufJeton) fingerAufJeton = null;
+};
+addEventListener('pointerup', fingerWeg);
+addEventListener('pointercancel', fingerWeg);
+jeton.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
 jeton.addEventListener('pointerdown', (e) => {
   e.preventDefault();
+  if (fingerAufJeton !== null || !e.isPrimary) return;
+  fingerAufJeton = e.pointerId;
   const w = L.klick(s, Date.now());
   jeton.classList.remove('tipp');
   void jeton.offsetWidth;
@@ -483,7 +492,7 @@ const TABS = {
       ['Neueröffnungen', f(s.neueroeffnungen)],
       ['Produktionsbonus durch Erfolge', `+${f(L.ruhmBonus(s), 1)} %`],
       ['Produktionsbonus durch Diamanten', `+${f(L.diamantBonus(s), 1)} %`],
-      ['Offline-Produktion', `${f(L.offlineAnteil(s) * 100)} %`],
+      ['Fabrik geöffnet (insgesamt)', L.formatDauer(s.offenSekunden)],
       ['Diese Runde läuft seit', L.formatDauer((now - s.rundeStart) / 1000)],
       ['Gespielt seit', new Date(s.spielStart).toLocaleDateString('de-DE')],
     ];
@@ -536,8 +545,8 @@ let zaehler = 0;
 setInterval(() => {
   const now = Date.now();
   const dt = (now - letzterTick) / 1000;
-  if (dt > 60) {
-    s.zuletzt = letzterTick;
+  // Im Hintergrund oder nach einer Pause (z. B. iPad gesperrt) wird nichts produziert.
+  if (document.hidden || dt > 2) {
     nachholen();
     return;
   }

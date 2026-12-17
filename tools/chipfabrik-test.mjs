@@ -93,11 +93,15 @@ const geladen = L.ladeZustand(json, 0);
 assert.equal(geladen.prestige, 2);
 assert.equal(L.ladeZustand(null, 0).chips, 0);
 
-// Offline
+// Keine Produktion während einer Pause
 const s9 = L.neuerZustand(0);
 s9.gebaeude.becher = 10;
-const o = L.holeNach(s9, 3600 * 1000);
-assert.ok(Math.abs(o.chips - 12 * 3600 * 0.25) < 1e-6);
+L.fortsetzen(s9, 3600 * 1000);
+assert.equal(s9.chips, 0);
+assert.equal(s9.zuletzt, 3600 * 1000);
+L.tick(s9, 1, 3601 * 1000);
+assert.ok(Math.abs(s9.chips - 12) < 1e-9);
+assert.equal(s9.offenSekunden, 1);
 
 console.log('Alle Chipfabrik-Tests bestanden.');
 
