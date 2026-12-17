@@ -105,7 +105,7 @@ export class BillardRaum extends DurableObject {
 
   private hallo(ws: WebSocket, msg: Record<string, unknown>): number {
     const id = text(msg.id, 64);
-    const name = text(msg.name, 16) || 'Gast';
+    const name = text(msg.name, 20) || 'Gast';
     if (!id) return -1;
     let sitz = this.plaetze.findIndex((p) => p.id === id);
     if (sitz < 0) {

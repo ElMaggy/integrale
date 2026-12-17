@@ -15,6 +15,21 @@ const IDENTITY_KEY = 'poker.identity';
 const ASKED_KEY = 'poker.nameAsked';
 const RECENT_KEY = 'poker.recent';
 const MUTED_KEY = 'poker.muted';
+/** Name des integrale-Kontos (gesetzt von js/konto.js, solange man angemeldet ist). */
+const KONTO_KEY = 'integrale-konto.name';
+
+/** Online-Name aus dem Kontonamen: Punkte sind am Tisch nicht erlaubt, höchstens 14 Zeichen. */
+export function nameFromAccount(): string | null {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(KONTO_KEY);
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  const name = raw.replace(/[^\p{L}\p{N} _-]/gu, '-').slice(0, 14).trim();
+  return name.length >= 3 ? name : null;
+}
 
 interface StoredIdentity extends Identity {
   token: string;
@@ -158,6 +173,9 @@ export const useOnline = create<OnlineStore>((set, get) => {
     if (!wasMyTurn && v.toAct === v.seat && v.phase !== 'handEnd' && update.events.length > 0) playSound('turn');
   };
 
+  let accountNameTried = false;
+  let accountNamePending = false;
+
   const afterIdentity = () => {
     const code = get().pendingCode;
     if (code && get().identity) {
@@ -174,6 +192,14 @@ export const useOnline = create<OnlineStore>((set, get) => {
         if (m.identity && stored) writeJson(IDENTITY_KEY, { ...m.identity, token: stored.token });
         set({ identity: m.identity });
         if (m.tableCode) get().onEnterTable?.();
+        // Angemeldet: automatisch unter dem Kontonamen spielen (einmal pro Verbindung versuchen).
+        const fromAccount = nameFromAccount();
+        if (fromAccount && !accountNameTried && (!m.identity || m.identity.name !== fromAccount)) {
+          accountNameTried = true;
+          accountNamePending = true;
+          send(m.identity ? { type: 'rename', name: fromAccount } : { type: 'register', name: fromAccount });
+          break;
+        }
         if (!m.identity) {
           if (get().pendingCode) set({ nameDialog: 'online' });
           else if (!readJson<boolean>(ASKED_KEY)) set({ nameDialog: 'first' });
@@ -185,11 +211,19 @@ export const useOnline = create<OnlineStore>((set, get) => {
         const token = m.token ?? stored?.token ?? '';
         writeJson(IDENTITY_KEY, { ...m.identity, token });
         writeJson(ASKED_KEY, true);
+        accountNamePending = false;
         set({ identity: m.identity, nameDialog: null, nameError: null });
         afterIdentity();
         break;
       }
       case 'error':
+        if (accountNamePending) {
+          // Kontoname passt nicht (z. B. zu oft umbenannt): wie bisher weitermachen.
+          accountNamePending = false;
+          if (get().identity) afterIdentity();
+          else if (get().pendingCode) set({ nameDialog: 'online' });
+          break;
+        }
         if (get().nameDialog) set({ nameError: fromServer(m.message) });
         else notify(fromServer(m.message), 'error');
         break;

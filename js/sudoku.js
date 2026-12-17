@@ -1,10 +1,11 @@
 // Sudoku: Seite, Eingabe, Notizen, Rückgängig, Prüfen, Hinweise, Speichern.
-import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrfmcr0';
-import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrfmcr0';
-import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrfmcr0';
-import { randomInt } from './rng.js?v=mxrfmcr0';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrfmcr0';
-import { Chat } from './chat.js?v=mxrfmcr0';
+import { VARIANTEN, STUFEN, variante, modell, konflikte, zeichen, erzeugen, setzeZufall, rasterMasse, hinweisFinden } from './sudoku-logic.js?v=mxrg5o19';
+import { zeichneBrett, S } from './sudoku-zeichnen.js?v=mxrg5o19';
+import { ANLEITUNG } from './sudoku-anleitung.js?v=mxrg5o19';
+import { randomInt } from './rng.js?v=mxrg5o19';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './sudoku-online.js?v=mxrg5o19';
+import { Chat } from './chat.js?v=mxrg5o19';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrg5o19';
 
 setzeZufall(randomInt);
 
@@ -445,13 +446,13 @@ let endeGezeigt = -1;
 const NAME_KEY = 'integrale.sudoku.name';
 
 function nameLesen() {
-  meinName = el.nameEingabe.value.trim().slice(0, 16);
+  meinName = el.nameEingabe.value.trim().slice(0, NAME_MAX);
   if (!meinName) {
     el.onlineInfo.textContent = 'Bitte gib zuerst deinen Namen ein.';
     el.nameEingabe.focus();
     return false;
   }
-  localStorage.setItem(NAME_KEY, meinName);
+  if (!el.nameEingabe.readOnly) localStorage.setItem(NAME_KEY, meinName); // Kontoname nicht als eigenen Namen merken
   return true;
 }
 
@@ -780,7 +781,8 @@ setInterval(() => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && spiel) speichern(); });
 
 // ---------- Start ----------
-el.nameEingabe.value = localStorage.getItem(NAME_KEY) ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name') ?? '';
+el.nameEingabe.value = (() => localStorage.getItem(NAME_KEY) ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name'))() ?? '';
+nameFeldMitKonto(el.nameEingabe, () => localStorage.getItem(NAME_KEY) ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name'));
 const raumAusLink = new URLSearchParams(location.search).get('raum')?.toUpperCase();
 if (spiel) {
   kopfZeigen();
@@ -797,7 +799,7 @@ if (spiel) {
   if (!onlineOk) { history.replaceState(null, '', location.pathname); return; }
   // Nach dem Neuladen im selben Tab direkt wieder in den Raum
   if (sessionStorage.getItem('integrale.sudoku.raum') === raumAusLink && el.nameEingabe.value) {
-    meinName = el.nameEingabe.value.trim().slice(0, 16);
+    meinName = el.nameEingabe.value.trim().slice(0, NAME_MAX);
     onlineStarten(raumAusLink, null);
     return;
   }

@@ -207,7 +207,7 @@ export class SudokuRaum extends DurableObject {
 
   private hallo(ws: WebSocket, msg: Record<string, unknown>): number {
     const id = text(msg.id, 64);
-    const name = text(msg.name, 16) || 'Gast';
+    const name = text(msg.name, 20) || 'Gast';
     if (!id) return -1;
     this.ctx.storage.deleteAlarm().catch(() => {});
     let sitz = this.plaetze.findIndex((p) => p.id === id);

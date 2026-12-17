@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DIFFICULTIES, difficultyName, fromServer, getLang, t } from '../i18n';
 import type { Difficulty } from '../ai/profiles';
-import { myLabel, useOnline } from '../online/onlineStore';
+import { myLabel, nameFromAccount, useOnline } from '../online/onlineStore';
 import { REACTIONS, REACTIONS_EN } from '../online/protocol';
 import type { LobbyState, TableSettings } from '../online/protocol';
 import { useGameStore } from '../state/gameStore';
@@ -73,7 +73,11 @@ function Lobby() {
         <span>{t('Du spielst als', 'You are playing as')}</span>
         <strong>{myLabel(identity)}</strong>
         <small>
-          <button className="btn btn-small btn-ghost" onClick={() => openNameDialog('rename')}>{t('Umbenennen', 'Rename')}</button>
+          {identity.name === nameFromAccount() ? (
+            t('Name von deinem Konto', 'Name from your account')
+          ) : (
+            <button className="btn btn-small btn-ghost" onClick={() => openNameDialog('rename')}>{t('Umbenennen', 'Rename')}</button>
+          )}
         </small>
       </div>
       <div className="start-form">

@@ -144,7 +144,7 @@ export class WortschatzRaum extends DurableObject<WortEnv> {
 
   private hallo(ws: WebSocket, msg: Record<string, unknown>): string {
     const id = text(msg.id, 64);
-    const name = text(msg.name, 16) || 'Gast';
+    const name = text(msg.name, 20) || 'Gast';
     if (!id) return '';
     let sitz = this.plaetze.findIndex((p) => p.id === id);
     if (sitz < 0) {
