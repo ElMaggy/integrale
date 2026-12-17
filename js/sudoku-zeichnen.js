@@ -1,5 +1,5 @@
 // Sudoku: Spielfeld als SVG (Regionen, Käfige, Punkte, Zeichen, Ziffern, Notizen).
-import { variante, rasterMasse, hyperFenster, diagonalen, zeichen } from './sudoku-logic.js?v=mxrese5a';
+import { variante, rasterMasse, hyperFenster, diagonalen, zeichen } from './sudoku-logic.js?v=mxrfjtbi';
 
 export const S = 100; // Zellgröße im SVG
 const RAND = 5;

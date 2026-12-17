@@ -7,12 +7,12 @@
 export const PHYSIK = {
   zeile: 0.86, // senkrechter Abstand der Reihen
   nagelR: 0.09,
-  kugelR: 0.22,
+  kugelR: 0.15,
   schwerkraft: 32,
-  abprall: 0.7, // Stoßzahl am Nagel
+  abprall: 0.8, // Stoßzahl am Nagel
   reibung: 0.5, // Reibungszahl beim Stoß (Coulomb: Tangentialimpuls höchstens reibung × Normalimpuls)
   streuung: 0.16, // maximale zufällige Drehung der Stoßnormale (Bogenmaß)
-  luft: 2, // Luftwiderstand pro Sekunde
+  luft: 2.4, // Luftwiderstand pro Sekunde
   startHoehe: 0.9, // Start über der ersten Reihe
   startStreuung: 0.08,
   dt: 1 / 480,
