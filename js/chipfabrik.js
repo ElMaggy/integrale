@@ -1,6 +1,6 @@
 // Chipfabrik: Oberfläche des Klickspiels.
-import * as L from './chipfabrik-logic.js?v=mxra4pvb';
-import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxra4pvb';
+import * as L from './chipfabrik-logic.js?v=mxrbb060';
+import { ICONS, UPGRADE_ICONS, KLEE, JETON, installiereDefs } from './chipfabrik-grafik.js?v=mxrbb060';
 
 const KEY = 'integrale.chipfabrik';
 const f = L.formatZahl;
@@ -73,12 +73,27 @@ jeton.addEventListener('pointerdown', (e) => {
   schwebeText(`+${f(w, 1)}`, e.clientX, e.clientY);
   zeichneZaehler();
 });
-jeton.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    const r = jeton.getBoundingClientRect();
-    schwebeText(`+${f(L.klick(s, Date.now()), 1)}`, r.left + r.width / 2, r.top + r.height / 2);
-  }
+// Leertaste klickt den Jeton, egal wo der Fokus gerade liegt (gedrückt halten zählt nur einmal).
+function tastenKlick() {
+  const w = L.klick(s, Date.now());
+  jeton.classList.remove('tipp');
+  void jeton.offsetWidth;
+  jeton.classList.add('tipp');
+  const r = jeton.getBoundingClientRect();
+  schwebeText(`+${f(w, 1)}`, r.left + r.width / 2, r.top + r.height / 3);
+  zeichneZaehler();
+}
+const istEingabe = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+addEventListener('keydown', (e) => {
+  const leer = e.code === 'Space' || e.key === ' ';
+  const enterAufJeton = e.key === 'Enter' && document.activeElement === jeton;
+  if ((!leer && !enterAufJeton) || istEingabe(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault();
+  if (!e.repeat) tastenKlick();
+});
+// Verhindert, dass die Leertaste zusätzlich einen fokussierten Knopf (z. B. Gebäude kaufen) auslöst.
+addEventListener('keyup', (e) => {
+  if ((e.code === 'Space' || e.key === ' ') && !istEingabe(e.target)) e.preventDefault();
 });
 
 function schwebeText(text, x, y, art = '') {
