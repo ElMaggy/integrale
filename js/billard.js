@@ -1,12 +1,13 @@
 // Billard (8-Ball): Spielablauf, Eingabe, Bot, zu zweit an einem Gerät und online.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrfmcr0';
-import { randomInt } from './rng.js?v=mxrfmcr0';
-import { Simulation, R, W, H, kopie, platzFrei, zielLinie, gruppeVon } from './billard-physik.js?v=mxrfmcr0';
-import { neuesSpiel, auswerten, erlaubteZiele, restKugeln, GRUPPEN_NAME } from './billard-regeln.js?v=mxrfmcr0';
-import { botZug } from './billard-bot.js?v=mxrfmcr0';
-import { Zeichner, miniKugel } from './billard-zeichnen.js?v=mxrfmcr0';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './billard-online.js?v=mxrfmcr0';
-import { Chat } from './chat.js?v=mxrfmcr0';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrg5o19';
+import { randomInt } from './rng.js?v=mxrg5o19';
+import { Simulation, R, W, H, kopie, platzFrei, zielLinie, gruppeVon } from './billard-physik.js?v=mxrg5o19';
+import { neuesSpiel, auswerten, erlaubteZiele, restKugeln, GRUPPEN_NAME } from './billard-regeln.js?v=mxrg5o19';
+import { botZug } from './billard-bot.js?v=mxrg5o19';
+import { Zeichner, miniKugel } from './billard-zeichnen.js?v=mxrg5o19';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './billard-online.js?v=mxrg5o19';
+import { Chat } from './chat.js?v=mxrg5o19';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrg5o19';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -444,13 +445,13 @@ function starteLokal() {
 
 // ---------- Online ----------
 function starteOnline(code, neu) {
-  meinName = el.nameOnline.value.trim().slice(0, 16);
+  meinName = el.nameOnline.value.trim().slice(0, NAME_MAX);
   if (!meinName) {
     el.onlineInfo.textContent = 'Bitte gib zuerst deinen Namen ein.';
     el.nameOnline.focus();
     return;
   }
-  localStorage.setItem('integrale.billard.name', meinName);
+  if (!el.nameOnline.readOnly) localStorage.setItem('integrale.billard.name', meinName); // Kontoname nicht als eigenen Namen merken
   grundstellung();
   modus = 'online';
   stand = null;
@@ -774,7 +775,8 @@ $('bil-beitreten').addEventListener('click', beitreten);
 el.code.addEventListener('keydown', (e) => e.key === 'Enter' && beitreten());
 el.code.addEventListener('input', () => (el.code.value = el.code.value.toUpperCase()));
 
-el.nameOnline.value = localStorage.getItem('integrale.billard.name') ?? '';
+el.nameOnline.value = (() => localStorage.getItem('integrale.billard.name'))() ?? '';
+nameFeldMitKonto(el.nameOnline, () => localStorage.getItem('integrale.billard.name'));
 const raumAusLink = new URLSearchParams(location.search).get('raum')?.toUpperCase();
 
 (async () => {

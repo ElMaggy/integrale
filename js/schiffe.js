@@ -1,14 +1,15 @@
 // Schiffe versenken: Aufstellen, Schießen, Bot, zu zweit an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrfmcr0';
-import { randomInt } from './rng.js?v=mxrfmcr0';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrg5o19';
+import { randomInt } from './rng.js?v=mxrg5o19';
 import {
   FLOTTE, GROESSE, SPALTEN, STANDARD_REGELN, felder, passt, zufallsFlotte, neuesBrett, schiessen,
   naechsterAmZug, sicht, sicherFrei, feldName, istVersenkt,
-} from './schiffe-regeln.js?v=mxrfmcr0';
-import { schiffSvg } from './schiffe-grafik.js?v=mxrfmcr0';
-import { botSchuss } from './schiffe-bot.js?v=mxrfmcr0';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxrfmcr0';
-import { Chat } from './chat.js?v=mxrfmcr0';
+} from './schiffe-regeln.js?v=mxrg5o19';
+import { schiffSvg } from './schiffe-grafik.js?v=mxrg5o19';
+import { botSchuss } from './schiffe-bot.js?v=mxrg5o19';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './schiffe-online.js?v=mxrg5o19';
+import { Chat } from './chat.js?v=mxrg5o19';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrg5o19';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -776,13 +777,13 @@ function starteLokal() {
 
 // ---------- Online ----------
 function starteOnline(code, neu) {
-  meinName = el.nameOnline.value.trim().slice(0, 16);
+  meinName = el.nameOnline.value.trim().slice(0, NAME_MAX);
   if (!meinName) {
     el.onlineInfo.textContent = 'Bitte gib zuerst deinen Namen ein.';
     el.nameOnline.focus();
     return;
   }
-  localStorage.setItem('integrale.schiffe.name', meinName);
+  if (!el.nameOnline.readOnly) localStorage.setItem('integrale.schiffe.name', meinName); // Kontoname nicht als eigenen Namen merken
   regelnLesen();
   grundstellung();
   modus = 'online';
@@ -960,7 +961,8 @@ try {
 } catch {
   // Standard
 }
-el.nameOnline.value = localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name') ?? '';
+el.nameOnline.value = (() => localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name'))() ?? '';
+nameFeldMitKonto(el.nameOnline, () => localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name'));
 
 const raumAusLink = new URLSearchParams(location.search).get('raum')?.toUpperCase();
 (async () => {

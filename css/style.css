@@ -1236,3 +1236,8 @@ a.karte:hover { transform: translateY(-4px); border-color: var(--gold); box-shad
 .schiffe-raster .sv-k.wasser::after { content: ''; position: absolute; inset: 32%; border-radius: 50%; border: 2px solid #d9efffcc; }
 .schiffe-raster .sv-k.treffer::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, #fff6cf 0 14%, #ffc23a 28%, #f0521e 52%, #a5100c 66%, transparent 72%); }
 .karte .bild svg.schiffe-rumpf { position: absolute; left: 2px; top: 69px; width: 100px; height: 32px; filter: drop-shadow(0 4px 4px #000c); }
+
+/* Namensfeld, das vom Konto übernommen wird */
+.konto-name-hinweis { font-size: 0.75rem; color: var(--muted); }
+.konto-name-hinweis::before { content: '●'; color: #5dff8a; margin-right: 0.35em; font-size: 0.7em; vertical-align: 0.15em; }
+input[readonly].bil-eingabe, input[readonly].su-eingabe { opacity: 0.85; cursor: default; }

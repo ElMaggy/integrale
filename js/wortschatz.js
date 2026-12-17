@@ -1,13 +1,14 @@
 // Wortschatz: Wortlegespiel gegen den Computer, an einem Gerät und online mit Chat.
-import { wallet, formatMuenzen } from './wallet.js?v=mxrfmcr0';
-import { woerterbuchLaden, ALPHABET } from './wortschatz-woerter.js?v=mxrfmcr0';
+import { wallet, formatMuenzen } from './wallet.js?v=mxrg5o19';
+import { woerterbuchLaden, ALPHABET } from './wortschatz-woerter.js?v=mxrg5o19';
 import {
   GROESSE, BANK, JOKER, BONUS, wert, neuesSpiel, legungPruefen, legen, tauschen, passen, aufgeben,
   tauschenMoeglich, mischen,
-} from './wortschatz-regeln.js?v=mxrfmcr0';
-import { botZug } from './wortschatz-bot.js?v=mxrfmcr0';
-import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './wortschatz-online.js?v=mxrfmcr0';
-import { Chat } from './chat.js?v=mxrfmcr0';
+} from './wortschatz-regeln.js?v=mxrg5o19';
+import { botZug } from './wortschatz-bot.js?v=mxrg5o19';
+import { OnlineRaum, neuerCode, codeGueltig, onlineVerfuegbar } from './wortschatz-online.js?v=mxrg5o19';
+import { Chat } from './chat.js?v=mxrg5o19';
+import { nameFeldMitKonto, NAME_MAX } from './kontoname.js?v=mxrg5o19';
 
 const SPEICHER = 'integrale.wortschatz';
 const WB_URL = new URL('../daten/wortschatz.bin?v=1', import.meta.url);
@@ -973,13 +974,13 @@ function aufgebenAusfuehren() {
 
 // ---------- Online ----------
 function starteOnline(code, neu) {
-  meinName = el.nameOnline.value.trim().slice(0, 16);
+  meinName = el.nameOnline.value.trim().slice(0, NAME_MAX);
   if (!meinName) {
     el.onlineInfo.textContent = 'Bitte gib zuerst deinen Namen ein.';
     el.nameOnline.focus();
     return;
   }
-  localStorage.setItem('integrale.wortschatz.name', meinName);
+  if (!el.nameOnline.readOnly) localStorage.setItem('integrale.wortschatz.name', meinName); // Kontoname nicht als eigenen Namen merken
   grundstellung();
   modus = 'online';
   z = null;
@@ -1169,8 +1170,8 @@ el.code.addEventListener('keydown', (e) => e.key === 'Enter' && $('ws-beitreten'
   namenFelder();
   fortsetzenZeigen();
 }
-el.nameOnline.value =
-  localStorage.getItem('integrale.wortschatz.name') ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name') ?? '';
+el.nameOnline.value = (() => localStorage.getItem('integrale.wortschatz.name') ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name'))() ?? '';
+nameFeldMitKonto(el.nameOnline, () => localStorage.getItem('integrale.wortschatz.name') ?? localStorage.getItem('integrale.schiffe.name') ?? localStorage.getItem('integrale.billard.name'));
 
 const raumAusLink = new URLSearchParams(location.search).get('raum')?.toUpperCase();
 (async () => {
